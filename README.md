@@ -1,57 +1,29 @@
-# CloudXP — Plataforma Gamificada AWS para Alunos com TDAH
+# ☁️ CloudXP
 
-Plataforma educacional desenvolvida em **React + TypeScript + Vite** que une a preparação para certificação AWS com gamificação (ganho de XP) e acessibilidade cognitiva para alunos com TDAH.
+> **Aprenda AWS com foco, pratique com simulados e evolua no seu ritmo.**
 
-## Recursos principais
+O **CloudXP** é uma plataforma interativa de estudos projetada para otimizar a preparação para certificações AWS. Combinando teoria objetiva, exercícios visuais dinâmicos e simulados realistas, o ambiente foi construído para maximizar a retenção de conhecimento e manter o foco do estudante.
 
-- **Design System AWS acessível:** tema claro e tema escuro salvos no `localStorage`, fonte base de `18px` (`Poppins` e `Inter`), botões com altura mínima de `48px` e suporte a `prefers-reduced-motion`.
-- **Modo Foco:** oculta barra lateral, cabeçalho auxiliar e rodapé para reduzir distrações durante a leitura ou simulados.
-- **14 Módulos interativos:** teoria em parágrafos curtos, flashcards 3D (`FlashcardFlip`), associação de pares (`MatchPairs`), resumo e checkpoint valendo **+ 150 XP**.
-- **3 Simulados completos (120 questões):** 20, 40 e 60 questões com cronômetro, mapa lateral de navegação, marcação para revisão, gráfico de desempenho por domínio (Recharts), gabarito comentado e recompensa de **XP** ao finalizar.
-- **Progresso persistido:** módulos concluídos e melhores notas dos simulados são salvos localmente no navegador (`localStorage`).
+## ✨ Funcionalidades
 
----
+- **🎮 Gamificação e Recompensas:** Sistema de Streak (dias consecutivos de estudo), Badges de conquista e ganho de XP ao concluir módulos e simulados.
+- **🎨 UI/UX Otimizada para Foco:** Interface limpa, alto contraste, micro-animações fluidas (≤300ms), feedback imediato e "Modo Foco" para eliminar distrações visuais.
+- **📚 Módulos de Estudo:** Teoria dividida em blocos curtos, exercícios visuais (arrastar-e-soltar, flashcards 3D, associação de pares) e checkpoints de revisão.
+- **📝 Simulados de Certificação:** 3 simulados independentes (20, 40 e 60 questões) com cenários de casos de uso real, timer regressivo, grid de navegação e análise de desempenho detalhada por domínio.
+- **🌗 Temas Claro e Escuro:** Alternância de tema com persistência no `localStorage`, utilizando a paleta de cores oficial da AWS.
 
-## Como rodar localmente
+## 🚀 Tecnologias Utilizadas
 
-Pré-requisitos: **Node.js 20+** e **npm**.
+- [React](https://reactjs.org/) (via Vite)
+- [TypeScript](https://www.typescriptlang.org/)
+- CSS Puro (CSS Modules / Variáveis nativas)
+- [React Router DOM](https://reactrouter.com/)
+- [Framer Motion](https://www.framer.com/motion/) (micro-animações)
+- [Recharts](https://recharts.org/) (gráficos de desempenho)
+- [@dnd-kit](https://dndkit.com/) (exercícios de arrastar e soltar)
 
-```bash
-# 1. Instale as dependências
-npm install
+## 🛠️ Como rodar o projeto localmente
 
-# 2. Inicie o servidor de desenvolvimento
-npm run dev
-
-# 3. Gere o build de produção (opcional)
-npm run build
-```
-
-Acesse o endereço exibido no terminal (geralmente `http://localhost:5173/cloudxp/`).
-
----
-
-## Como publicar no GitHub Pages
-
-O repositório já inclui o workflow automático em `.github/workflows/deploy.yml`.
-
-1. **Ajuste o `base` no `vite.config.ts`** caso o nome do seu repositório no GitHub não seja `cloudxp`:
-   ```ts
-   export default defineConfig({
-     plugins: [react()],
-     base: '/NOME-DO-SEU-REPOSITORIO/',
-   });
-   ```
-2. **Crie o repositório no GitHub** e envie o código para a branch `main`:
+1. Clone este repositório:
    ```bash
-   git init
-   git add .
-   git commit -m "chore: prepara plataforma CloudXP para GitHub Pages"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/NOME-DO-SEU-REPOSITORIO.git
-   git push -u origin main
-   ```
-3. **Ative o GitHub Pages via GitHub Actions:**
-   - No GitHub, abra o repositório e vá em **Settings → Pages**.
-   - Em **Build and deployment → Source**, selecione **GitHub Actions**.
-4. A cada novo `push` na branch `main`, o workflow compila o projeto e publica automaticamente a pasta `dist/`.
+   git clone https://github.com/seu-usuario/cloudxp.git
