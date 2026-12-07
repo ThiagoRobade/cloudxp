@@ -1,0 +1,54 @@
+.progress-bar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.progress-bar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.progress-bar__label {
+  color: var(--text-primary);
+}
+
+.progress-bar__value {
+  color: var(--aws-orange);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress-bar__track {
+  width: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar__track--sm {
+  height: 8px;
+}
+
+.progress-bar__track--md {
+  height: 14px;
+}
+
+.progress-bar__track--lg {
+  height: 20px;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--aws-orange);
+  transition: width 240ms ease, background-color 240ms ease;
+}
+
+.progress-bar__fill--complete {
+  background-color: var(--color-success);
+}

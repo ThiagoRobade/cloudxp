@@ -1,0 +1,37 @@
+.focus-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  gap: var(--space-2);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.focus-toggle:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--aws-blue);
+}
+
+.focus-toggle--active {
+  background-color: var(--aws-blue);
+  border-color: var(--aws-blue);
+  color: #FFFFFF;
+}
+
+.focus-toggle--active:hover {
+  background-color: var(--aws-blue-hover);
+}
+
+@media (max-width: 640px) {
+  .focus-toggle__label {
+    display: none;
+  }
+}

@@ -1,0 +1,228 @@
+/* ==========================================================================
+   Design System — CloudXP (AWS + Acessibilidade TDAH)
+   ========================================================================== */
+
+:root {
+  /* Cores da marca AWS */
+  --aws-orange: #FF9900;
+  --aws-orange-hover: #E68A00;
+  --aws-orange-text: #9A4D00;
+  --aws-squid-ink: #232F3E;
+  --aws-blue: #1A73E8;
+  --aws-blue-hover: #1557B0;
+  --link-color: #1557B0;
+  --aws-gray-100: #F2F3F3;
+  --aws-gray-200: #D5DBDB;
+
+  /* Cores de feedback (acessíveis para TDAH) */
+  --color-success: #1E8E3E;
+  --color-success-bg: rgba(30, 142, 62, 0.12);
+  --color-error: #D93025;
+  --color-error-bg: rgba(217, 48, 37, 0.12);
+  --color-warning: #B06000;
+  --color-warning-bg: rgba(255, 153, 0, 0.16);
+
+  /* Tema Claro (padrão) */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F2F3F3;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F2F3F3;
+  --text-primary: #232F3E;
+  --text-secondary: #4A5568;
+  --border-color: #D5DBDB;
+
+  /* Tipografia */
+  --font-heading: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-base: 18px;
+  --line-height-base: 1.65;
+  --line-height-heading: 1.3;
+
+  /* Espaçamento (ritmo confortável para leitura TDAH) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+
+  /* Bordas e Raios */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Sombras sutis */
+  --shadow-sm: 0 1px 3px rgba(35, 47, 62, 0.08);
+  --shadow-md: 0 4px 12px rgba(35, 47, 62, 0.1);
+
+  /* Acessibilidade & Foco */
+  --focus-ring: 0 0 0 3px rgba(26, 115, 232, 0.45);
+  --transition-fast: 180ms ease;
+
+  /* Dimensões do Layout */
+  --header-height: 68px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 76px;
+  --content-max-width: 960px;
+}
+
+/* Tema Escuro */
+[data-theme='dark'] {
+  --aws-orange-text: #FFB74D;
+  --link-color: #60A5FA;
+
+  --color-success: #34A853;
+  --color-success-bg: rgba(52, 168, 83, 0.18);
+  --color-error: #F28B82;
+  --color-error-bg: rgba(242, 139, 130, 0.18);
+  --color-warning: #FFB74D;
+  --color-warning-bg: rgba(255, 183, 77, 0.18);
+
+  --bg-primary: #0F1B2D;
+  --bg-secondary: #152235;
+  --bg-surface: #1B2A3D;
+  --bg-surface-hover: #23354C;
+  --text-primary: #F2F3F3;
+  --text-secondary: #CBD5E1;
+  --border-color: #2B3D54;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --focus-ring: 0 0 0 3px rgba(255, 153, 0, 0.5);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: var(--line-height-base);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-heading);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: var(--space-4);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-3);
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: var(--space-2);
+}
+
+p {
+  margin-bottom: var(--space-4);
+  max-width: 68ch;
+  color: var(--text-secondary);
+}
+
+a {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Utilitários de Card, Skip Link e Destaque */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-2);
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--aws-squid-ink);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: var(--space-4);
+}
+
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background-color: rgba(255, 153, 0, 0.16);
+  color: var(--aws-orange-text);
+  border: 1px solid rgba(255, 153, 0, 0.45);
+}
+
+/* Redução de movimento para conforto cognitivo */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
