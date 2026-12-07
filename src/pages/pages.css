@@ -251,7 +251,7 @@
   gap: var(--space-3);
 }
 
-/* Parágrafos curtos com respiro visual: leitura mais confortável para TDAH */
+/* Parágrafos curtos com respiro visual para leitura confortável */
 .module-theory__paragraph {
   margin: 0;
   padding: var(--space-3) var(--space-4);

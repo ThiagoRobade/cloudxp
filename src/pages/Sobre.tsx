@@ -5,7 +5,7 @@ export function Sobre() {
       <h1>Sobre o CloudXP</h1>
       <p>
         Plataforma educacional gamificada criada para tornar o aprendizado da
-        certificação AWS mais acessível, calmo, direto e motivador para estudantes com TDAH.
+        certificação AWS mais acessível, calmo, direto e motivador.
       </p>
     </section>
   );
