@@ -77,7 +77,7 @@
 
 .simulator__workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 240px;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: var(--space-4);
   align-items: start;
 }
@@ -168,14 +168,14 @@
 
 .simulator__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
 }
 
 .simulator__grid-btn {
   position: relative;
+  width: 100%;
   min-height: 48px;
-  min-width: 48px;
   border-radius: var(--radius-sm);
   border: 2px solid var(--border-color);
   background-color: var(--bg-primary);

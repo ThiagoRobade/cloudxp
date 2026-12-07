@@ -4,12 +4,12 @@ import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout/Layout';
 import { FocusModeProvider } from './context/FocusModeContext';
 import { ThemeProvider } from './context/ThemeContext';
-import { Certificados } from './pages/Certificados';
+import { EncontroPage } from './pages/EncontroPage';
 import { Home } from './pages/Home';
-import { ModulePage } from './pages/ModulePage';
+import { LessonPage } from './pages/LessonPage';
 import { Modulos } from './pages/Modulos';
+import { Perfil } from './pages/Perfil';
 import { SimulatorsList } from './pages/SimulatorsList';
-import { Sobre } from './pages/Sobre';
 
 // Carregada sob demanda: mantém o Recharts fora do bundle inicial
 const SimulatorPage = lazy(() => import('./pages/SimulatorPage'));
@@ -25,11 +25,13 @@ export function App() {
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/modulos" element={<Modulos />} />
-                  <Route path="/modulo/:id" element={<ModulePage />} />
+                  <Route path="/encontro/:id" element={<EncontroPage />} />
+                  <Route path="/encontro/:encontroId/licao/:licaoId" element={<LessonPage />} />
+                  <Route path="/modulo/:id" element={<Navigate to="/" replace />} />
                   <Route path="/simulados" element={<SimulatorsList />} />
                   <Route path="/simulados/:id" element={<SimulatorPage />} />
-                  <Route path="/certificados" element={<Certificados />} />
-                  <Route path="/sobre" element={<Sobre />} />
+                  <Route path="/perfil" element={<Perfil />} />
+                  <Route path="/certificados" element={<Navigate to="/perfil" replace />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
               </Suspense>

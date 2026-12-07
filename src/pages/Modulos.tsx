@@ -1,57 +1,79 @@
-import { FiArrowRight, FiCheckCircle, FiCircle } from 'react-icons/fi';
+import { FiArrowRight, FiCheckCircle, FiCircle, FiClock } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { ProgressBar } from '../components/ProgressBar/ProgressBar';
-import { MODULES } from '../data/modules';
+import { encontros } from '../data/cursos';
+import { getEncontroIcon } from '../utils/encontroIcons';
 import { useProgress } from '../utils/progress';
 import './pages.css';
 
 export function Modulos() {
-  const { completedModules } = useProgress();
-  const nextModule = MODULES.find((m) => !completedModules.includes(m.id));
+  const { completedModules, completedLessons } = useProgress();
+  const firstAvailable =
+    encontros.find((e) => e.licoes.length > 0 && !completedModules.includes(e.id)) ??
+    encontros.find((e) => e.licoes.length > 0);
 
   return (
     <div className="page">
       <section className="card">
-        <span className="badge">Trilha de Aprendizado</span>
+        <span className="badge">Trilha de Aprendizado · 15 Módulos</span>
         <h1>Módulos</h1>
         <p>
-          Estude no seu ritmo: cada módulo tem teoria curta, exercícios visuais, resumo e um
-          checkpoint.
+          Escolha um módulo para abrir a trilha de lições interativas e avançar passo a passo.
         </p>
         <ProgressBar
           value={completedModules.length}
-          max={MODULES.length}
-          label={`Módulos concluídos (${completedModules.length}/${MODULES.length})`}
+          max={encontros.length}
+          label={`Módulos concluídos (${completedModules.length}/${encontros.length})`}
         />
-        {nextModule && (
-          <Link to={`/modulo/${nextModule.id}`} className="btn btn--primary page-cta">
-            {completedModules.length === 0 ? 'Começar a trilha' : 'Continuar de onde parei'}
+        {firstAvailable && (
+          <Link to={`/encontro/${firstAvailable.id}`} className="btn btn--primary page-cta">
+            {completedModules.length === 0 ? 'Começar pelo Módulo 1' : 'Continuar trilha'}
             <FiArrowRight size={20} aria-hidden="true" />
           </Link>
         )}
       </section>
 
       <ol className="module-list">
-        {MODULES.map((module, index) => {
-          const done = completedModules.includes(module.id);
+        {encontros.map((encontro) => {
+          const Icon = getEncontroIcon(encontro.icone);
+          const totalLicoes = encontro.licoes.length;
+          const doneLicoes = encontro.licoes.filter((l) => completedLessons.includes(l.id)).length;
+          const isDone =
+            completedModules.includes(encontro.id) ||
+            (totalLicoes > 0 && doneLicoes === totalLicoes);
+          const isPlaceholder = totalLicoes === 0;
+
           return (
-            <li key={module.id}>
+            <li key={encontro.id}>
               <Link
-                to={`/modulo/${module.id}`}
-                className={`module-list__item card ${done ? 'module-list__item--done' : ''}`}
+                to={`/encontro/${encontro.id}`}
+                className={`module-list__item card ${isDone ? 'module-list__item--done' : ''} ${
+                  isPlaceholder ? 'module-list__item--placeholder' : ''
+                }`}
               >
-                <span className="module-list__number" aria-hidden="true">
-                  {index + 1}
+                <span
+                  className="module-list__number"
+                  style={{ color: encontro.corDestaque }}
+                  aria-hidden="true"
+                >
+                  <Icon size={20} />
                 </span>
                 <span className="module-list__text">
-                  <strong>{module.titulo}</strong>
-                  <small>{module.objetivo}</small>
+                  <strong>{encontro.titulo}</strong>
+                  <small>{encontro.descricao}</small>
+                  <span className="module-list__meta">
+                    {isPlaceholder
+                      ? 'Em breve'
+                      : `${doneLicoes}/${totalLicoes} lições concluídas`}
+                  </span>
                 </span>
                 <span className="module-list__status">
-                  {done ? (
+                  {isDone ? (
                     <FiCheckCircle size={24} aria-label="Concluído" />
+                  ) : isPlaceholder ? (
+                    <FiClock size={22} aria-label="Em breve" />
                   ) : (
-                    <FiCircle size={24} aria-label="Não concluído" />
+                    <FiCircle size={24} aria-label="Disponível" />
                   )}
                 </span>
               </Link>

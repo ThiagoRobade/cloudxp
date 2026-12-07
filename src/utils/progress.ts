@@ -24,10 +24,15 @@ export interface SimulatorProgress {
 
 export interface ProgressState {
   completedModules: string[];
+  completedLessons: string[];
   simulators: Record<string, SimulatorProgress>;
 }
 
-const EMPTY_STATE: ProgressState = { completedModules: [], simulators: {} };
+const EMPTY_STATE: ProgressState = {
+  completedModules: [],
+  completedLessons: [],
+  simulators: {},
+};
 
 let cachedRaw: string | null | undefined;
 let cachedState: ProgressState = EMPTY_STATE;
@@ -53,6 +58,7 @@ function readState(): ProgressState {
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     cachedState = {
       completedModules: Array.isArray(parsed.completedModules) ? parsed.completedModules : [],
+      completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
       simulators:
         parsed.simulators && typeof parsed.simulators === 'object' ? parsed.simulators : {},
     };
@@ -98,6 +104,19 @@ export function setModuleCompleted(moduleId: string, completed = true) {
     completedModules: completed
       ? [...state.completedModules, moduleId]
       : state.completedModules.filter((id) => id !== moduleId),
+  });
+}
+
+export function setLessonCompleted(lessonId: string, completed = true) {
+  const state = readState();
+  const has = state.completedLessons.includes(lessonId);
+  if (completed === has) return;
+
+  writeState({
+    ...state,
+    completedLessons: completed
+      ? [...state.completedLessons, lessonId]
+      : state.completedLessons.filter((id) => id !== lessonId),
   });
 }
 

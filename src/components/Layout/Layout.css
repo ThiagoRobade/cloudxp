@@ -73,6 +73,25 @@
   color: var(--aws-orange-text);
 }
 
+.layout-header__profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.layout-header__profile-btn:hover {
+  background-color: var(--bg-surface-hover);
+  border-color: var(--aws-orange);
+  text-decoration: none;
+}
+
 /* Body & Content */
 .layout__body {
   flex: 1;
@@ -258,5 +277,13 @@ body.focus-mode .layout__main {
     inset: var(--header-height) 0 0 0;
     z-index: 35;
     background-color: rgba(15, 27, 45, 0.55);
+  }
+}
+
+/* Mobile 100% largura com 16px de padding lateral */
+@media (max-width: 640px) {
+  .layout__main {
+    max-width: 100%;
+    padding: var(--space-4) 16px var(--space-6);
   }
 }

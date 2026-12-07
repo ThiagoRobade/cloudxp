@@ -1,11 +1,10 @@
 import {
-  FiAward,
   FiBookOpen,
   FiCheckSquare,
   FiChevronLeft,
   FiChevronRight,
   FiHome,
-  FiInfo,
+  FiUser,
 } from 'react-icons/fi';
 import { NavLink } from 'react-router-dom';
 
@@ -20,8 +19,7 @@ const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: FiHome, end: true },
   { to: '/modulos', label: 'Módulos', icon: FiBookOpen, end: false },
   { to: '/simulados', label: 'Simulados', icon: FiCheckSquare, end: false },
-  { to: '/certificados', label: 'Certificados', icon: FiAward, end: false },
-  { to: '/sobre', label: 'Sobre', icon: FiInfo, end: false },
+  { to: '/perfil', label: 'Perfil', icon: FiUser, end: false },
 ];
 
 export function Sidebar({

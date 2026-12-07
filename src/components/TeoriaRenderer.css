@@ -1,0 +1,161 @@
+.teoria-renderer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.teoria-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  border-left-width: 4px;
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.teoria-block__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.teoria-block__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.teoria-block__tag {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.teoria-block__text {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 400;
+  line-height: var(--line-height-base);
+  max-width: 68ch;
+}
+
+/* Cores semânticas por tipo de bloco */
+.teoria-block--conceito {
+  border-left-color: var(--aws-blue);
+}
+
+.teoria-block--conceito .teoria-block__icon {
+  background-color: rgba(26, 115, 232, 0.14);
+  color: var(--link-color);
+}
+
+.teoria-block--conceito .teoria-block__tag {
+  color: var(--link-color);
+}
+
+.teoria-block--analogia {
+  border-left-color: var(--aws-orange);
+  background-color: var(--color-warning-bg);
+}
+
+.teoria-block--analogia .teoria-block__icon {
+  background-color: rgba(255, 153, 0, 0.22);
+  color: var(--aws-orange-text);
+}
+
+.teoria-block--analogia .teoria-block__tag {
+  color: var(--aws-orange-text);
+}
+
+.teoria-block--exemplo_visual {
+  border-left-color: #7C3AED;
+}
+
+.teoria-block--exemplo_visual .teoria-block__icon {
+  background-color: rgba(124, 58, 237, 0.14);
+  color: #7C3AED;
+}
+
+.teoria-block--exemplo_visual .teoria-block__tag {
+  color: #7C3AED;
+}
+
+[data-theme='dark'] .teoria-block--exemplo_visual .teoria-block__icon,
+[data-theme='dark'] .teoria-block--exemplo_visual .teoria-block__tag {
+  color: #C4B5FD;
+}
+
+.teoria-block--resumo {
+  border-left-color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.teoria-block--resumo .teoria-block__icon {
+  background-color: rgba(30, 142, 62, 0.2);
+  color: var(--color-success);
+}
+
+.teoria-block--resumo .teoria-block__tag {
+  color: var(--color-success);
+}
+
+/* Placeholder visual para imagens e diagramas */
+.teoria-block--imagem {
+  margin: 0;
+  padding: 0;
+  border: 2px dashed var(--border-color);
+  background-color: var(--bg-secondary);
+  box-shadow: none;
+}
+
+.teoria-block__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-5);
+  min-height: 170px;
+}
+
+.teoria-block__placeholder-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.teoria-block__placeholder-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.teoria-block__placeholder-text {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  max-width: 56ch;
+}
+
+.teoria-block__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius-md);
+}

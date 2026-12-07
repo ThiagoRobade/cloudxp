@@ -864,3 +864,514 @@
   align-items: center;
   gap: var(--space-2);
 }
+
+/* ---------- Tela de Celebração de Conclusão ---------- */
+.celebration-page {
+  align-items: center;
+}
+
+.celebration-card {
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-6);
+  border-top: 5px solid var(--aws-orange);
+}
+
+.celebration-card__badge {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-warning-bg);
+  border: 3px solid var(--aws-orange);
+  color: var(--aws-orange-text);
+}
+
+.celebration-card__xp {
+  font-size: 1.05rem;
+  padding: 0.45rem 1.2rem;
+}
+
+.celebration-card__title {
+  margin: 0;
+}
+
+.celebration-card__subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.celebration-card__progress {
+  width: 100%;
+}
+
+.celebration-card__actions {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.celebration-card__cta {
+  width: 100%;
+}
+
+/* ---------- Página Perfil (/perfil) ---------- */
+.perfil-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-5);
+}
+
+.perfil-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.perfil-stat__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.perfil-stat__icon--xp {
+  background-color: var(--color-warning-bg);
+  color: var(--aws-orange-text);
+}
+
+.perfil-stat__icon--streak {
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+}
+
+.perfil-stat__icon--badges {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.perfil-stat__value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.perfil-stat__label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.perfil-section-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.badges-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+}
+
+.badge-card--unlocked {
+  border-color: var(--color-success);
+  background-color: var(--color-success-bg);
+}
+
+.badge-card--unlocked .badge-card__icon {
+  color: var(--color-success);
+}
+
+.badge-card--locked {
+  opacity: 0.65;
+  background-color: var(--bg-secondary);
+}
+
+.badge-card__icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--text-secondary);
+}
+
+.badge-card__title {
+  margin: 0 0 var(--space-1);
+  font-size: 1rem;
+}
+
+.badge-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.perfil-sim-list {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.perfil-sim-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.perfil-sim-item strong {
+  display: block;
+}
+
+.perfil-sim-item small {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+}
+
+.status-pill--neutral {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+/* ---------- Trilha de Módulo (/modulo/:id) e Lição (/modulo/:moduloId/licao/:licaoId) ---------- */
+.module-list__item--placeholder {
+  opacity: 0.78;
+}
+
+.module-list__meta {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--link-color);
+  margin-top: 2px;
+}
+
+.module-trail__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.module-trail__title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.module-trail__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-bg);
+  border: 1px solid rgba(255, 153, 0, 0.35);
+  color: var(--aws-orange-text);
+  flex-shrink: 0;
+}
+
+.module-trail__title {
+  margin: var(--space-2) 0 0;
+}
+
+.module-trail__desc {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.module-trail__section-title {
+  margin-bottom: var(--space-4);
+}
+
+.module-trail__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-5);
+  color: var(--text-secondary);
+}
+
+.module-trail__empty h2,
+.module-trail__empty p {
+  margin: 0;
+}
+
+/* Mobile-first: 1 coluna no celular, 2 no tablet, 3 no desktop */
+.lesson-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .lesson-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lesson-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 4px solid var(--border-color);
+}
+
+.lesson-card--disponivel {
+  border-top-color: var(--aws-orange);
+}
+
+.lesson-card--concluida {
+  border-top-color: var(--color-success);
+}
+
+.lesson-card--bloqueada {
+  opacity: 0.68;
+  background-color: var(--bg-secondary);
+}
+
+.lesson-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.lesson-card__step {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.lesson-card__status--concluida {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.lesson-card__status--disponivel {
+  background-color: var(--color-warning-bg);
+  color: var(--aws-orange-text);
+}
+
+.lesson-card__status--bloqueada {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.lesson-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.lesson-card__objective {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.lesson-card__footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.lesson-card__xp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--aws-orange-text);
+}
+
+.lesson-card__btn {
+  width: 100%;
+}
+
+/* Página da Lição */
+.lesson-page {
+  width: 100%;
+}
+
+.lesson-page__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lesson-page__header .badge {
+  align-self: flex-start;
+}
+
+.lesson-page__title {
+  margin: 0;
+}
+
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-color);
+}
+
+.lesson-nav__btn {
+  flex: 1 1 220px;
+}
+
+@media (max-width: 640px) {
+  .lesson-nav {
+    flex-direction: column-reverse;
+  }
+
+  .lesson-nav__btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Vitrine de Encontros na Home (/) ---------- */
+.encontros-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.encontros-section__header h2 {
+  margin-bottom: var(--space-1);
+}
+
+/* Mobile-first: 1 coluna mobile, 2 tablet, 3 desktop sem espremer os cards */
+.encontros-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+@media (min-width: 640px) {
+  .encontros-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .encontros-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.encontro-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 4px solid var(--aws-orange);
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.encontro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.encontro-card--soon {
+  opacity: 0.85;
+}
+
+.encontro-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.encontro-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.encontro-card__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.encontro-card__title {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.35;
+}
+
+.encontro-card__desc {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  flex: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.encontro-card__progress {
+  padding-top: var(--space-1);
+}
+
+.encontro-card__cta {
+  width: 100%;
+  min-height: 48px;
+}

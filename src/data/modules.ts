@@ -1,3 +1,11 @@
+export type ConteudoTipo = 'conceito' | 'analogia' | 'exemplo_visual' | 'resumo' | 'imagem';
+
+export interface ConteudoBloco {
+  tipo: ConteudoTipo;
+  texto: string;
+  urlImagem?: string;
+}
+
 export interface ModuleCheckpoint {
   pergunta: string;
   opcoes: string[];
@@ -9,7 +17,7 @@ export interface ModuleItem {
   id: string;
   titulo: string;
   objetivo: string;
-  teoria: string[];
+  conteudo: ConteudoBloco[];
   resumo: string[];
   checkpoint: ModuleCheckpoint;
 }
@@ -20,14 +28,41 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 1: Fundamentos de IA, ML, DL e IA Generativa',
     objetivo:
       'Compreender a hierarquia entre Inteligência Artificial, Machine Learning, Deep Learning e IA Generativa, além do funcionamento básico de redes neurais, LLMs, SLMs e embeddings.',
-    teoria: [
-      'A Inteligência Artificial (IA) é o campo amplo que engloba sistemas capazes de realizar tarefas que normalmente exigem inteligência humana. Dentro dela está o Machine Learning (ML), em que algoritmos aprendem padrões a partir de dados sem programação explícita de cada regra.',
-      'O aprendizado de máquina divide-se em três abordagens principais: aprendizado supervisionado (com exemplos rotulados), aprendizado não supervisionado (encontra padrões sem rótulos) e aprendizado por reforço (aprende por tentativa e erro usando recompensas e penalidades).',
-      'O Deep Learning (DL) é um subconjunto do ML baseado em redes neurais profundas com múltiplas camadas ocultas, muito eficaz para imagens, áudio, vídeo e texto. Já a IA Generativa cria conteúdo novo, como textos, imagens, áudio, vídeo, código e dados sintéticos.',
-      'Uma rede neural possui camada de entrada, camadas ocultas e camada de saída com pesos ajustáveis. Seu ciclo de aprendizado ocorre em quatro etapas: recebe dados, faz uma previsão, compara com o valor esperado e ajusta os pesos para reduzir o erro. Entre os tipos estão redes Feedforward, CNNs (imagens/dados espaciais), RNNs (sequências) e Transformers (linguagem natural).',
-      'Cinco conceitos centrais conectam a prática: Modelo (a receita aprendida), Algoritmo (o método usado, como regressão, árvores ou redes neurais), Treinamento (etapa pontual de alto custo com GPUs e dados massivos), Inferência (uso contínuo do modelo após o treino, em tempo real ou lote) e LLMs.',
-      'Modelos de Linguagem Grandes (LLMs) têm bilhões de parâmetros treinados em trilhões de tokens, preveem o próximo token e não pesquisam na internet em tempo real por conta própria. Suas limitações incluem alucinação, data de corte do treinamento, custo e riscos de privacidade/viés. Modelos Pequenos (SLMs) têm de milhões a poucos bilhões de parâmetros, são rápidos, baratos e ideais para tarefas focadas, baixa latência, privacidade e hardware limitado ou local.',
-      'A arquitetura Transformer (2017) trouxe atenção seletiva (pondera a relevância de tokens anteriores) e processamento paralelo. Embeddings representam conceitos como vetores numéricos: significados semelhantes ficam próximos no espaço vetorial (por exemplo, rei, rainha e trono próximos entre si e distantes de carro).',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Inteligência Artificial (IA) é o campo amplo de sistemas inteligentes. Dentro dela está o Machine Learning (ML), onde algoritmos aprendem padrões direto dos dados sem regras fixas.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama da hierarquia: IA → Machine Learning → Deep Learning → IA Generativa.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Pense no Treinamento como estudar meses para uma prova usando muitos livros (alto custo com GPUs). A Inferência é o dia da prova: usar o que já aprendeu para responder rápido.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'O ML se divide em 3 tipos: Supervisionado (com rótulos), Não Supervisionado (descobre padrões sem rótulos) e Por Reforço (aprende por tentativa e erro com recompensas).',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Rede Neural em 4 passos: 1) Recebe dados → 2) Faz previsão → 3) Compara com o valor real → 4) Ajusta pesos. CNN foca em imagens; RNN em sequências; Transformer em linguagem.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'LLMs têm bilhões de parâmetros e preveem o próximo token, mas podem alucinar e têm data de corte. Já os SLMs são menores, mais baratos e rodam em borda com baixa latência e privacidade.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Transformers (2017) trouxeram atenção seletiva e paralelismo. Embeddings transformam palavras em vetores: "rei" e "rainha" ficam próximos, longe de "carro".',
+      },
     ],
     resumo: [
       'Hierarquia: IA > Machine Learning > Deep Learning > IA Generativa.',
@@ -55,13 +90,36 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 2: Embeddings, Dados e Aprendizado de Máquina',
     objetivo:
       'Entender modelos de embeddings, processamento de texto, janela de contexto, armazenamento vetorial, serviços de rotulagem e modalidades avançadas de ML.',
-    teoria: [
-      'Modelos de embedding transformam entradas em vetores numéricos. Existem embeddings de texto, de imagem e embeddings multimodais, que colocam texto e imagem no mesmo espaço vetorial para permitir comparações e buscas entre modalidades. Já a geração multimodal produz conteúdo novo em outra modalidade.',
-      'No processamento de texto, o conteúdo passa por tokenização (quebra em palavras, subpalavras ou unidades linguísticas). Técnicas clássicas incluem Bag-of-words (ignora a ordem das palavras) e contagem de frequência (TF-IDF).',
-      'A janela de contexto é a memória de curto prazo do modelo, limitando a soma de tokens de entrada e saída em uma única requisição. Para documentos maiores que a janela, divide-se o texto em intervalos (chunks), base da técnica de RAG.',
-      'Dados estruturados seguem formato tabular e usam bancos relacionais com SQL. Dados não estruturados (textos, áudios, imagens e vídeos) costumam ficar em data lakes ou armazenamento de objetos e utilizam busca semântica por embeddings. O Amazon Aurora PostgreSQL com extensão pgvector permite armazenar vetores e consultar dados SQL juntos.',
-      'Para rotular dados supervisionados, a AWS oferece o Amazon SageMaker Ground Truth (serviço gerenciado que combina rotuladores humanos e automação) e o Amazon Mechanical Turk (força de trabalho humana sob demanda paga por tarefa, chamada de human intelligence tasks).',
-      'Além dos três tipos clássicos de ML, há o aprendizado federado (treina de forma distribuída sem mover os dados locais, preservando privacidade) e o aprendizado por transferência (reaproveita conhecimento de um modelo pré-treinado para nova tarefa sem começar do zero).',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Embeddings transformam texto ou imagem em vetores numéricos. Embeddings multimodais colocam texto e imagem no mesmo espaço vetorial para buscas cruzadas.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'A Janela de Contexto funciona como a memória de curto prazo do modelo: ela limita a soma de tokens (entrada + saída) em um único prompt. Textos longos são cortados em chunks (base de RAG).',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama de chunking de PDFs e busca vetorial com Amazon Aurora PostgreSQL (pgvector).',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Estruturados (tabelas SQL) vs. Não estruturados (áudio, vídeo, texto em data lakes). Com Aurora PostgreSQL + pgvector, você guarda vetores e faz consultas SQL no mesmo banco.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'Para rotular dados: SageMaker Ground Truth une humanos e automação; Mechanical Turk oferece força de trabalho humana sob demanda paga por tarefa.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Aprendizado por transferência reaproveita modelos prontos sem começar do zero. Aprendizado federado treina de forma distribuída sem mover os dados locais.',
+      },
     ],
     resumo: [
       'Embedding multimodal compara texto e imagem no mesmo espaço vetorial.',
@@ -89,12 +147,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 3: Técnicas de Machine Learning',
     objetivo:
       'Diferenciar problemas de regressão, classificação e clustering, conhecendo seus principais algoritmos e comportamentos.',
-    teoria: [
-      'As tarefas clássicas de Machine Learning agrupam-se em três famílias principais: Regressão (responde "Quanto?", prevendo valores numéricos contínuos), Classificação (responde "Qual categoria?") e Clustering (responde "Quem se parece com quem?", agrupando sem rótulos).',
-      'Na Regressão, a Regressão Linear busca a reta que minimiza o erro entre previsão e valor real. Já as Árvores de Decisão usam nós (perguntas), ramos e folhas, capturando relações não lineares, embora árvores muito profundas corram risco de sobreajuste.',
-      'Na Classificação binária (duas classes), o limiar de decisão controla a sensibilidade: um limiar baixo torna o modelo mais sensível (mais alarmes falsos) e um limiar alto o torna mais conservador. Na classificação multiclasse (três ou mais classes), escolhe-se a classe com maior probabilidade.',
-      'O algoritmo K-NN classifica um ponto observando seus K vizinhos mais próximos: um K pequeno fica sensível a ruídos, enquanto um K grande perde sensibilidade local. O XGBoost constrói árvores em sequência em que cada nova árvore corrige os erros das anteriores, oferecendo alta precisão em dados tabulares e também sendo aplicado em problemas de Ranking.',
-      'No Clustering, o algoritmo K-means cria K grupos baseados em centróides. O processo segue cinco passos: definir K, escolher posições iniciais, atribuir pontos ao centróide mais próximo, atualizar centróides e repetir até estabilizar. Ele é sensível à escala dos dados e à escolha de K.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'As 3 famílias clássicas respondem perguntas simples: Regressão ("Quanto?"), Classificação ("Qual categoria?") e Clustering ("Quem se parece com quem?").',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o comparativo visual entre reta de Regressão Linear, Árvore de Decisão e grupos do K-means.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'No classificador binário, o limiar de decisão é como o detector de fumaça: limiar baixo dispara fácil (mais alarmes falsos); limiar alto é mais conservador.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'K-NN olha os K vizinhos mais próximos (K pequeno sofre com ruído; K grande perde foco local). XGBoost empilha árvores onde cada nova árvore corrige os erros da anterior.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'K-means agrupa dados sem rótulos em K centróides até estabilizar — sempre normalize a escala dos dados antes de escolher o valor de K.',
+      },
     ],
     resumo: [
       'Regressão prevê valores numéricos contínuos ("Quanto?").',
@@ -116,13 +193,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 4: Tipos de Inferência e Métricas de Performance',
     objetivo:
       'Escolher o modo de inferência ideal para cada carga de trabalho e interpretar corretamente métricas de classificação, regressão e negócio.',
-    teoria: [
-      'A AWS e o SageMaker oferecem quatro modos principais de inferência. A inferência em lote (Batch Transform) processa grandes volumes de forma agendada, sem necessidade de resposta imediata, com menor custo por previsão.',
-      'A inferência em tempo real mantém um endpoint contínuo para respostas em milissegundos, com custo mais alto. A inferência assíncrona processa requisições em segundo plano, sendo indicada para payloads grandes (como arquivos de até 1 GB) e tempos longos de processamento.',
-      'A inferência Serverless (SageMaker Serverless Inference) escala automaticamente conforme a demanda e não cobra quando ociosa, sendo ideal para workloads intermitentes ou de baixo volume, embora possa apresentar cold start.',
-      'Na avaliação de classificação, a Matriz de Confusão organiza Verdadeiro Positivo (VP), Falso Positivo (FP), Falso Negativo (FN) e Verdadeiro Negativo (VN). A Acurácia (VP+VN)/total pode enganar quando as classes são desbalanceadas.',
-      'A Precisão = VP/(VP+FP) foca em reduzir falsos positivos. O Recall = VP/(VP+FN) foca em reduzir falsos negativos. O F1 Score é a média harmônica entre Precisão e Recall, ideal para dados desbalanceados. A curva AUC varia de 0,5 (aleatório) a 1,0 (excelente).',
-      'Para regressão, o MAE mede o erro absoluto médio na mesma unidade dos dados. Além das métricas técnicas, avaliam-se métricas de negócio como ROI, custo e impacto operacional.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Escolha a inferência pelo ritmo do seu app: Tempo Real (milissegundos), Lote/Batch (grandes volumes sem pressa), Assíncrona (arquivos grandes/demorados) ou Serverless (tráfego intermitente sem custo ocioso).',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o fluxograma de decisão dos 4 modos de inferência do Amazon SageMaker.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Precisão evita alarmes falsos (reduz Falsos Positivos). Recall evita deixar passar um caso grave (reduz Falsos Negativos). O F1 Score equilibra os dois.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Acurácia engana quando 99% dos casos são normais. Prefira F1 Score e AUC (0,5 = chute aleatório; 1,0 = excelente). Para regressão, MAE mede o erro na mesma unidade original.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Nunca olhe só métricas técnicas: combine Matriz de Confusão, F1 e AUC com métricas de negócio como ROI, custo e impacto operacional.',
+      },
     ],
     resumo: [
       'Tempo real: milissegundos; Lote: grandes volumes sem urgência; Assíncrona: arquivos grandes e processamento longo; Serverless: tráfego intermitente sem custo ocioso.',
@@ -149,12 +244,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 5: Avaliação de Modelos e Infraestrutura AWS',
     objetivo:
       'Interpretar métricas de regressão (MSE, RMSE, R²), usar gráficos de dependência parcial para explicabilidade e escolher instâncias EC2 Trainium e Inferentia.',
-    teoria: [
-      'Em modelos de regressão, o erro é a diferença entre o valor previsto e o valor real. O MSE (Erro Quadrático Médio) eleva o erro ao quadrado, tornando-se muito sensível a outliers e ficando na unidade ao quadrado.',
-      'O RMSE é a raiz quadrada do MSE. Por retornar o erro na mesma unidade original da variável prevista, é frequentemente preferido em relatórios executivos e técnicos.',
-      'O R² (coeficiente de determinação) indica o quanto o modelo explica a variância dos dados: 1 representa ajuste perfeito, 0 equivale a prever sempre a média e valores menores que 0 indicam desempenho pior que a média. Ele deve ser analisado em conjunto com o RMSE.',
-      'Para explicabilidade de modelos, os Gráficos de Dependência Parcial (PDPs) mostram o efeito médio de uma variável específica nas previsões do modelo, aumentando a transparência em relatórios.',
-      'Em infraestrutura AWS dedicada a IA, as instâncias Amazon EC2 série Trainium (Trn) são projetadas para treinamento em larga escala com eficiência energética e menor custo. Já as instâncias Amazon EC2 série Inferentia (Inf) são otimizadas para inferência em produção com baixa latência e menor custo.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Na regressão, o MSE eleva o erro ao quadrado (muito sensível a outliers). O RMSE tira a raiz do MSE e devolve o erro na mesma unidade original — ideal para relatórios.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Escala do R²: 1 = ajuste perfeito | 0 = igual a chutar a média | menor que 0 = pior que a média. Sempre analise o R² junto com o RMSE.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'Gráficos de Dependência Parcial (PDPs) aumentam a transparência mostrando o efeito médio de uma única variável nas previsões do modelo.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o comparativo entre instâncias AWS EC2 Trainium (Trn) para treino e Inferentia (Inf) para produção.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Guarde pelo nome: EC2 Trainium (Trn) = Treinamento em larga escala com eficiência energética. EC2 Inferentia (Inf) = Inferência em produção com baixa latência.',
+      },
     ],
     resumo: [
       'RMSE devolve o erro na unidade original e facilita a leitura em relatórios; MSE amplifica outliers.',
@@ -176,12 +290,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 6: Engenharia de Prompt, Alucinação e Valor da IA',
     objetivo:
       'Identificar quando usar ou evitar IA, aplicar técnicas de engenharia de prompt e mitigar alucinações em modelos generativos.',
-    teoria: [
-      'A IA agrega valor real quando há grande volume de dados, necessidade de decisões rápidas ou em escala, problemas em que regras fixas não bastam e retorno sobre investimento (ROI) claro.',
-      'Por outro lado, não se deve usar IA quando uma regra fixa bem definida resolve o problema, o ROI é baixo, os dados são insuficientes ou ruins, ou há decisões críticas sem supervisão humana.',
-      'A Engenharia de Prompt guia a resposta do modelo sem alterar seus pesos. As técnicas incluem Zero-shot (sem exemplos), One-shot (um exemplo) e Few-shot (poucos exemplos rotulados no prompt para ensinar o padrão esperado).',
-      'Para raciocínio complexo, usa-se Chain-of-Thought ("pense passo a passo"). Já o encadeamento de prompts divide uma tarefa grande em etapas sequenciais (como Extrair -> Resumir -> Traduzir -> Formatar). O padrão ReAct combina Pensar, Agir e Observar em ciclos.',
-      'Alucinação ocorre quando o modelo gera respostas plausíveis na forma, porém factualmente incorretas ou inventadas. Para mitigar alucinações, forneça contexto rico, crie prompts específicos, aplique validação humana e utilize padrões como ReAct.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Use IA quando há grande volume de dados, escala e ROI claro. Evite IA se uma regra fixa resolve o problema, faltam dados de qualidade ou há risco crítico sem revisão humana.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Engenharia de Prompt é como passar um briefing claro a um estagiário: Zero-shot não dá exemplos; One-shot dá 1; Few-shot mostra poucos exemplos rotulados do padrão esperado.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Chain-of-Thought pede "pense passo a passo". Encadeamento quebra em etapas (Extrair → Resumir → Traduzir). ReAct repete ciclos de Pensar → Agir → Observar.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama do ciclo ReAct (Pensar → Agir → Observar) e encadeamento de prompts.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Alucinação é uma resposta convincente, porém inventada. Mitigue fornecendo contexto confiável, prompts específicos, padrão ReAct e revisão humana.',
+      },
     ],
     resumo: [
       'Evite IA se regras determinísticas resolvem o problema ou se faltam dados de qualidade.',
@@ -203,13 +336,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 7: Visão Computacional, NLP e Credenciais AWS',
     objetivo:
       'Conhecer os subcampos da IA, aplicações de GANs e visão computacional com Amazon Rekognition e boas práticas de distribuição de credenciais.',
-    teoria: [
-      'A IA abrange subcampos como Machine Learning, Deep Learning, Visão Computacional, Processamento de Linguagem Natural (NLP), Robótica e Sistemas Especialistas.',
-      'Redes Adversariais Generativas (GANs) colocam um Gerador e um Discriminador em competição para criar dados sintéticos realistas, úteis em aumento de dados (data augmentation) e restauração de imagens.',
-      'Na Visão Computacional, tarefas comuns incluem classificação de imagens, detecção de objetos, reconhecimento facial, segmentação, análise de cenas e reconhecimento de texto.',
-      'O Amazon Rekognition oferece análise visual pronta via API (objetos, rostos, emoções, moderação, texto e vídeo). Quando a empresa precisa identificar itens específicos do seu negócio, o Rekognition Custom Labels permite coletar imagens, rotular, treinar, avaliar e publicar modelos customizados.',
-      'O NLP e a Análise de Sentimento identificam polaridade (positiva, negativa ou neutra) seguindo o fluxo: pré-processamento -> classificação -> saída -> agregação.',
-      'Na segurança de acesso aos serviços de IA da AWS, siga o princípio do menor privilégio, utilize credenciais temporárias, separe responsabilidades, garanta rastreabilidade, faça rotação periódica, mantenha revogação rápida, use IAM Roles e habilite MFA — nunca salvando chaves fixas no código.',
+    conteudo: [
+      {
+        tipo: 'analogia',
+        texto:
+          'Uma GAN coloca dois rivais em treino: o Gerador cria imagens falsas cada vez melhores, enquanto o Discriminador tenta flagrá-las — ótimo para gerar dados sintéticos realistas.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'O Amazon Rekognition oferece visão computacional pronta via API (objetos, rostos, moderação, texto e vídeo). Para defeitos ou itens próprios do negócio, use Rekognition Custom Labels.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama do fluxo do Rekognition Custom Labels (Coletar → Rotular → Treinar → Avaliar → Publicar).',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Análise de Sentimento em NLP segue 4 passos: Pré-processamento → Classificação (positivo, negativo ou neutro) → Saída → Agregação.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Credenciais AWS seguras: menor privilégio, IAM Roles temporárias, MFA, rotação periódica e revogação rápida — nunca salve chaves fixas no código.',
+      },
     ],
     resumo: [
       'GANs combinam Gerador e Discriminador em competição para gerar dados realistas.',
@@ -236,12 +387,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 8: Serviços de IA da AWS para Linguagem e Áudio',
     objetivo:
       'Aplicar Amazon Comprehend, Comprehend Medical, AWS HealthScribe, Amazon Polly e Amazon Transcribe em fluxos de texto e voz.',
-    teoria: [
-      'O Amazon Comprehend realiza análise de texto para extrair entidades, sentimento, frases-chave, tópicos recorrentes e classificação personalizada sem exigir treinamento prévio de modelos.',
-      'Para o setor de saúde, o Amazon Comprehend Medical extrai condições clínicas (padrões ICD-10 e SNOMED CT), medicamentos (RxNorm), anatomia, procedimentos e dados sensíveis de pacientes (PHI, apoiando conformidade com LGPD e HIPAA). Já o AWS HealthScribe transcreve consultas e gera notas clínicas estruturadas (com foco em inglês e exigindo revisão clínica).',
-      'O Amazon Polly converte texto em fala realista (Text-to-Speech), gerando áudios nos formatos MP3, OGG e PCM, com opções de motores Standard e Neural.',
-      'O Amazon Transcribe realiza reconhecimento automático de fala para texto (Speech-to-Text), com recursos de identificação de falantes, vocabulário personalizado, filtros de conteúdo e marcações de tempo (timestamps).',
-      'Esses serviços podem ser encadeados em pipelines completos: Áudio -> Amazon Transcribe -> Amazon Comprehend -> Amazon Polly.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Amazon Comprehend lê textos e extrai sentimentos, entidades, frases-chave e tópicos recorrentes automaticamente, sem precisar treinar modelos do zero.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'Na saúde, o Comprehend Medical extrai condições (ICD-10, SNOMED CT), medicamentos (RxNorm) e dados sensíveis (PHI). Já o AWS HealthScribe transcreve consultas em inglês e gera notas clínicas.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama do pipeline de voz: Áudio → Amazon Transcribe → Amazon Comprehend → Amazon Polly.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Amazon Transcribe converte fala em texto (com falantes e timestamps). Amazon Polly faz o inverso: converte texto em fala realista (MP3, OGG, PCM) com motores Standard ou Neural.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Memorize a direção: Transcribe = Áudio → Texto | Comprehend = Entende o Texto | Polly = Texto → Voz.',
+      },
     ],
     resumo: [
       'Amazon Comprehend extrai sentimentos, entidades, tópicos e frases-chave de textos.',
@@ -267,13 +437,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 9: Serviços de IA da AWS na Prática',
     objetivo:
       'Selecionar serviços gerenciados da AWS para documentos, tradução, recomendação, fraude, chatbots, busca vetorial e assistentes generativos.',
-    teoria: [
-      'O Amazon Textract extrai texto impresso, escrita manuscrita, formulários chave-valor, tabelas e respostas via Queries a partir de arquivos PDF, JPEG, PNG e TIFF.',
-      'O Amazon Translate fornece tradução neural em tempo real ou em lote via S3, suportando terminologia personalizada e tradução ativa personalizada.',
-      'O Amazon Personalize gera recomendações personalizadas usando interações de usuários e itens por filtragem colaborativa ou por conteúdo, com receitas prontas como User-Personalization, Similar-Items e Personalized-Ranking.',
-      'O Amazon Fraud Detector combina Machine Learning e regras de negócio para avaliar transações em tempo real com pontuação de risco e detecção de anomalias.',
-      'A família Amazon Q oferece o Amazon Q Developer (gera código, testes, refatoração em IDEs/CLI e rastreia referências e licenças open source) e o Amazon Q em QuickSight (cria análises e responde perguntas sobre dashboards em linguagem natural).',
-      'O Amazon Lex cria chatbots de voz e texto usando tecnologia da Alexa baseada em intenções e slots. No Amazon Bedrock, os modelos Amazon Titan atendem texto, embeddings e imagens, enquanto a família Amazon Nova oferece modelos multimodais (Micro, Lite e Pro) para texto, imagem e vídeo. Para buscas combinadas (palavra-chave, semântica e vetorial) e logs com painéis e RAG, usa-se o Amazon OpenSearch Service.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Amazon Textract lê PDFs e imagens extraindo tabelas, manuscritos e formulários chave-valor. Amazon Translate faz tradução neural (tempo real ou lote S3) com terminologia personalizada.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Amazon Personalize recomenda itens (User-Personalization, Similar-Items). Amazon Fraud Detector pontua risco de transações em tempo real combinando ML e regras de negócio.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o mapa visual dos serviços práticos: Textract, Personalize, Fraud Detector, Lex, Amazon Q e OpenSearch.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'Amazon Q Developer gera código, testes e rastreia licenças open source na IDE. Amazon Q em QuickSight responde perguntas sobre dashboards em linguagem natural.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Amazon Lex cria chatbots (intenções e slots). No Bedrock, Titan atende texto/embeddings/imagens e Nova é multimodal (Micro, Lite, Pro). OpenSearch combina busca vetorial e RAG.',
+      },
     ],
     resumo: [
       'Textract extrai texto, tabelas e formulários (chave-valor) de documentos e imagens.',
@@ -300,12 +488,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 10: Amazon Kendra e MLOps',
     objetivo:
       'Aplicar busca corporativa inteligente com Amazon Kendra e gerenciar o ciclo de vida completo de MLOps com ferramentas do SageMaker.',
-    teoria: [
-      'O Amazon Kendra é um serviço de busca corporativa inteligente em linguagem natural que possui mais de 40 conectores nativos para fontes de dados e respeita as permissões de acesso dos usuários, diferenciando-se do OpenSearch por focar em pesquisa empresarial pronta.',
-      'O ciclo de vida de Machine Learning segue quatro macroetapas: Definir -> Desenvolver -> Implantar -> Monitorar. Já o pipeline operacional detalha cinco fases: Coleta -> Preparação (que consome de 60% a 80% do tempo) -> Treinamento -> Avaliação -> Implantação.',
-      'Antes de treinar modelos, realiza-se coleta contínua e Análise Exploratória de Dados (EDA) com ferramentas como Pandas, Matplotlib, Seaborn e Data Wrangler para entender distribuições e anomalias.',
-      'O Amazon SageMaker Data Wrangler agiliza a preparação com mais de 300 transformações visuais. O Amazon SageMaker Feature Store armazena atributos em modos online e offline, garantindo consistência entre treinamento e inferência.',
-      'Após o deploy em produção, o Amazon SageMaker Model Monitor monitora continuamente o modelo contra uma linha de base (baseline), detectando desvio de dados (data drift) e degradação de qualidade.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Amazon Kendra é a busca corporativa em linguagem natural com mais de 40 conectores prontos que respeita automaticamente as permissões de acesso de cada usuário.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama do pipeline MLOps: Coleta → Preparação (60%–80%) → Treinamento → Avaliação → Implantação → Model Monitor.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Preparar dados é como cozinhar: lavar, cortar e temperar os ingredientes consome de 60% a 80% do tempo antes de colocar o prato no forno (treinamento).',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Análise Exploratória (EDA) usa Pandas/Seaborn. SageMaker Data Wrangler traz +300 transformações visuais; Feature Store garante os mesmos atributos no treino e na inferência.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Depois do deploy, o SageMaker Model Monitor compara os dados reais contra uma linha de base (baseline) para alertar sobre data drift e queda de precisão.',
+      },
     ],
     resumo: [
       'Amazon Kendra oferece busca corporativa em linguagem natural com mais de 40 conectores e controle de permissões.',
@@ -332,12 +539,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 11: Treinamento, Ajuste Fino e Hiperparâmetros',
     objetivo:
       'Dominar preparação de dados, aumento de dados, estratégias de adaptação de modelos e configuração de hiperparâmetros de treino e inferência.',
-    teoria: [
-      'O preparo antes do treino inclui pré-processamento, engenharia de atributos e Data Augmentation: SMOTE para dados tabulares, rotação e recorte para imagens, sinônimos e paráfrases para texto, e variação de ruído ou tom para áudio.',
-      'Datasets de benchmark públicos ajudam a avaliar modelos e vieses com menor esforço, como ImageNet (imagens), GLUE e MMLU (linguagem), COCO (visão/objetos) e LibriSpeech (áudio/fala).',
-      'As estratégias de adaptação incluem: pré-treino do zero, pré-treino continuado (com dados não rotulados do domínio para melhorar o desempenho ao longo do tempo), fine-tuning completo ou eficiente (LoRA e PEFT), Instruction tuning, RLHF (alinhamento com feedback humano) e Few-shot.',
-      'Os hiperparâmetros de treinamento incluem taxa de aprendizado, tamanho do batch, número de épocas e regularização, ajustados por busca em grade (Grid), aleatória (Random) ou Bayesiana. Poucas épocas causam underfitting; épocas demais geram overfitting, mitigado com early stopping, dropout, regularização e data augmentation.',
-      'Na inferência de LLMs, os hiperparâmetros controlam a geração: Temperatura (valores menores tornam as respostas mais determinísticas e uniformes; valores maiores aumentam a criatividade), Top-k, Top-p e Máximo de tokens.',
+    conteudo: [
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Data Augmentation equilibra dados: SMOTE (tabular), rotação/recorte (imagem), sinônimos/paráfrases (texto) e ruído/tom (áudio). Benchmarks públicos (ImageNet, GLUE, MMLU, COCO, LibriSpeech) avaliam modelos com menos esforço.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'Para adaptar modelos: Pré-treino continuado usa textos não rotulados do domínio; LoRA e PEFT barateiam o fine-tuning; RLHF alinha respostas com feedback humano.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o gráfico da curva de erro mostrando Underfitting (poucas épocas), ponto ótimo (Early Stopping) e Overfitting.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Temperatura na inferência funciona como um botão de criatividade: baixa = respostas uniformes e seguras; alta = respostas mais criativas e variadas. Top-k e Top-p limitam os tokens candidatos.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Poucas épocas geram underfitting; épocas demais geram overfitting — previna com early stopping, dropout, regularização e data augmentation.',
+      },
     ],
     resumo: [
       'Data Augmentation corrige classes desbalanceadas (como SMOTE em dados tabulares).',
@@ -364,11 +590,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 12: Amazon Bedrock, Consumo e Dívida Técnica',
     objetivo:
       'Avaliar dívida técnica em ML, utilizar os recursos do Amazon Bedrock e escolher entre modelos de cobrança sob demanda, lote e capacidade provisionada.',
-    teoria: [
-      'A dívida técnica em ML pode ser estratégica, acidental ou causada por evolução ao longo do tempo, manifestando-se no código, nos dados e nos modelos.',
-      'O Amazon Bedrock é o serviço totalmente gerenciado para construir aplicações de IA generativa com modelos como Claude, Llama, Amazon Titan e Amazon Nova. Ele oferece Guardrails, Agents, Knowledge Bases e um Playground para testes interativos (cujo uso também consome tokens).',
-      'No consumo Sob Demanda (On-Demand), paga-se por tokens processados de forma variável conforme o uso. Para tarefas sem urgência, a inferência em lote (Batch) custa cerca de 50% menos. Há ainda opções como Priority e Flex conforme prioridade de processamento.',
-      'Na Capacidade Provisionada (Provisioned Throughput), contratam-se unidades de modelo em compromissos de 1 ou 6 meses (ou por hora em modelos base suportados), com cobrança fixa mesmo sem uso. Ela é obrigatória para executar modelos customizados por fine-tuning e garante latência estável para altos volumes previsíveis.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'A dívida técnica em ML (estratégica, acidental ou por evolução) acumula atalhos no código, nos dados e nos modelos, cobrando juros de manutenção depois.',
+      },
+      {
+        tipo: 'conceito',
+        texto:
+          'O Amazon Bedrock reúne modelos como Claude, Llama, Titan e Nova em um só serviço gerenciado, com Guardrails, Agents, Knowledge Bases e Playground (que também consome tokens).',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria a tabela comparativa de cobrança do Amazon Bedrock: Sob Demanda vs. Lote (~50% menor) vs. Capacidade Provisionada.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Sob Demanda é pagar por corrida de táxi (por token). Capacidade Provisionada é alugar um carro mensalmente: você paga mesmo parado, mas tem disponibilidade e latência garantidas.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Inferência em lote (Batch) custa ~50% menos para tarefas sem urgência. Capacidade Provisionada é obrigatória para executar modelos customizados por fine-tuning.',
+      },
     ],
     resumo: [
       'Dívida técnica em ML abrange código, dados e modelos (estratégica, acidental ou por evolução).',
@@ -395,12 +641,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 13: IA Responsável, Viés e Explicabilidade',
     objetivo:
       'Reconhecer os pilares de IA Responsável, identificar tipos de viés e aplicar ferramentas como Amazon SageMaker Clarify, Model Cards e Amazon A2I.',
-    teoria: [
-      'A IA Responsável apoia-se em pilares essenciais: Imparcialidade (fairness), Inclusão, Robustez, Segurança, Veracidade (combate à alucinação), Explicabilidade e Transparência.',
-      'Diferentes vieses podem comprometer sistemas de IA: viés de amostragem (dados não representam a população), viés de medição (falha na coleta), viés do observador e viés de confirmação.',
-      'Práticas responsáveis exigem design centrado no ser humano e mitigação de riscos como plágio e toxicidade. Para fluxos sensíveis com baixa confiança do modelo, aplica-se Human-in-the-Loop (HITL) com o Amazon Augmented AI (Amazon A2I).',
-      'A explicabilidade usa técnicas como SHAP e LIME para mostrar quais atributos influenciaram uma decisão. Na AWS, o Amazon SageMaker Clarify atua durante o desenvolvimento (pré-treino e pós-treino) para detectar vieses e explicar previsões, enquanto o SageMaker Model Monitor vigia desvios em produção.',
-      'Os Amazon SageMaker Model Cards documentam finalidade, métricas, limitações e uso pretendido de um modelo em um registro centralizado para governança.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'IA Responsável apoia-se em Imparcialidade, Inclusão, Robustez, Segurança, Veracidade, Explicabilidade e Transparência, sempre com design centrado no ser humano.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Tipos de viés: Amostragem (dados não representam todos), Medição (erro na coleta), Observador e Confirmação. Para baixa confiança, o Amazon A2I aciona revisão humana (HITL).',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama separando SageMaker Clarify (pré/pós-treino) e SageMaker Model Monitor (produção).',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'SageMaker Model Cards funcionam como a "bula" oficial do modelo: registram para que ele serve, suas métricas, riscos e limitações para governança.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'SHAP e LIME explicam quais atributos pesaram na decisão. Na AWS, o SageMaker Clarify detecta viés e gera explicações no desenvolvimento.',
+      },
     ],
     resumo: [
       'Vieses de amostragem, medição, observador e confirmação distorcem previsões.',
@@ -427,12 +692,31 @@ export const MODULES: ModuleItem[] = [
     titulo: 'Módulo 14: Segurança, Guardrails, Privacidade e Governança',
     objetivo:
       'Diferenciar Safety de Security, proteger modelos contra ataques de prompt, configurar logs e isolamento de rede e alinhar sistemas a frameworks de governança.',
-    teoria: [
-      'Em IA, Safety trata de evitar danos não intencionais (como toxicidade e alucinações), enquanto Security protege contra ataques maliciosos, como envenenamento de dados, roubo de modelo e inferência de membros. A criptografia usa AWS KMS em repouso, TLS em trânsito e enclaves seguros quando necessário.',
-      'Ataques comuns incluem Prompt Injection (direta, no prompt do usuário, ou indireta, oculta em documentos externos lidos pelo modelo) e Jailbreak (tentativa de contornar regras de segurança do modelo). O Amazon Bedrock Guardrails bloqueia conteúdos indesejados na entrada e saída, mascara PII e verifica fundamentação (grounding).',
-      'Dados Pessoais Identificáveis (PII) dividem-se em diretos (CPF, nome completo, e-mail) e indiretos (combinação de atributos que identifica alguém), exigindo atenção à residência de dados.',
-      'Para auditoria, o Logging de invocação de modelos no Bedrock vem desligado por padrão e grava prompts e respostas no S3 ou CloudWatch; já o AWS CloudTrail registra quem chamou qual API. Deve-se aplicar IAM Roles personalizadas com menor privilégio, políticas de ciclo de vida no S3 e isolamento de rede com AWS PrivateLink e VPC Endpoints.',
-      'Na governança e conformidade, destacam-se frameworks como NIST AI RMF, ISO/IEC 42001, EU AI Act e o AWS Well-Architected Framework, além do AWS Artifact para acessar relatórios e certificações de conformidade sob demanda.',
+    conteudo: [
+      {
+        tipo: 'conceito',
+        texto:
+          'Safety evita danos não intencionais (toxicidade, alucinação). Security defende contra ataques maliciosos (envenenamento de dados, roubo de modelo, inferência de membros) usando KMS e TLS.',
+      },
+      {
+        tipo: 'analogia',
+        texto:
+          'Prompt Injection tenta "injetar" novas ordens no texto (direta ou escondida num documento); Jailbreak tenta burlar as regras éticas. Bedrock Guardrails age como um filtro de entrada/saída, mascarando PII e checando grounding.',
+      },
+      {
+        tipo: 'imagem',
+        texto: 'Aqui entraria o diagrama de arquitetura segura no Bedrock com VPC PrivateLink, KMS, Guardrails, CloudTrail e S3 Lifecycle.',
+      },
+      {
+        tipo: 'exemplo_visual',
+        texto:
+          'Auditoria em dupla: AWS CloudTrail registra QUEM chamou a API. O Logging de invocação do Bedrock (desligado por padrão) grava O CONTEÚDO dos prompts e respostas no S3 ou CloudWatch.',
+      },
+      {
+        tipo: 'resumo',
+        texto:
+          'Use IAM Roles com menor privilégio, PrivateLink para rede isolada, políticas de ciclo de vida no S3 e AWS Artifact para relatórios alinhados a NIST AI RMF, ISO/IEC 42001 e EU AI Act.',
+      },
     ],
     resumo: [
       'Prompt injection manipula instruções (direta ou indiretamente); Jailbreak tenta burlar restrições.',

@@ -1,4 +1,4 @@
-import { FiMenu } from 'react-icons/fi';
+import { FiMenu, FiUser } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { FocusModeToggle } from '../FocusModeToggle/FocusModeToggle';
 import { Logo } from '../Logo/Logo';
@@ -29,9 +29,16 @@ export function Header({ onToggleSidebar, isSidebarOpen }: HeaderProps) {
       </div>
 
       <div className="layout-header__right">
-        <span className="badge layout-header__badge">Foco &amp; TDAH</span>
         <FocusModeToggle />
         <ThemeToggle />
+        <Link
+          to="/perfil"
+          className="layout-header__profile-btn"
+          aria-label="Meu Perfil e Progresso"
+          title="Meu Perfil e Progresso"
+        >
+          <FiUser size={20} aria-hidden="true" />
+        </Link>
       </div>
     </header>
   );
