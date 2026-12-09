@@ -1,0 +1,206 @@
+.step-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border-top: 4px solid var(--aws-orange);
+}
+
+.step-diagram__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.step-diagram__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.step-diagram__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-bg);
+  color: var(--aws-orange-text);
+  flex-shrink: 0;
+}
+
+.step-diagram__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.step-diagram__counter {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.step-diagram__reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: var(--space-2);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.step-diagram__reset-btn:hover:not(:disabled) {
+  border-color: var(--aws-orange);
+  background-color: var(--bg-surface-hover);
+}
+
+.step-diagram__reset-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.step-diagram__canvas {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+}
+
+/* Custom Node */
+.step-node {
+  min-width: 165px;
+  max-width: 210px;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.step-node--active {
+  border-color: var(--aws-orange);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.24), var(--shadow-md);
+}
+
+.step-node--dimmed {
+  border-color: var(--border-color);
+}
+
+.step-node__label {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.step-node__sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.step-node__handle {
+  width: 8px;
+  height: 8px;
+  background-color: var(--aws-orange);
+  border: 2px solid var(--bg-surface);
+}
+
+/* Controles do React Flow adaptados ao tema */
+.step-diagram__canvas .react-flow__controls-button {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+
+.step-diagram__canvas .react-flow__controls-button:hover {
+  background-color: var(--bg-surface-hover);
+}
+
+.step-diagram__canvas .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+/* Painel explicativo do passo atual */
+.step-diagram__info {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--aws-orange);
+  background-color: var(--bg-secondary);
+}
+
+.step-diagram__step-title {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--aws-orange-text);
+  margin-bottom: var(--space-1);
+}
+
+.step-diagram__step-desc {
+  margin: 0;
+  color: var(--text-primary);
+  line-height: 1.75;
+}
+
+.step-diagram__dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.step-diagram__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-full);
+  background-color: var(--border-color);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.step-diagram__dot--done {
+  background-color: var(--aws-blue);
+}
+
+.step-diagram__dot--active {
+  background-color: var(--aws-orange);
+  transform: scale(1.25);
+}
+
+.step-diagram__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.step-diagram__btn {
+  flex: 1 1 180px;
+  min-height: 48px;
+}
+
+@media (max-width: 640px) {
+  .step-diagram__canvas {
+    height: 270px;
+  }
+
+  .step-diagram__controls {
+    flex-direction: column-reverse;
+  }
+
+  .step-diagram__btn {
+    width: 100%;
+  }
+}

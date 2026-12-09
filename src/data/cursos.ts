@@ -1,4 +1,9 @@
 import type { DragCategory, DragItem } from '../components/DragAndDrop/DragAndDrop';
+import type {
+  StepDiagramAresta,
+  StepDiagramNo,
+  StepDiagramPasso,
+} from '../components/exercicios/StepDiagram';
 import type { MatchPairItem } from '../components/MatchPairs/MatchPairs';
 import type { QuestionData } from '../components/MultipleChoiceQuestion/MultipleChoiceQuestion';
 
@@ -87,13 +92,22 @@ export interface BlocoExercicioVisual {
   exercicio: ExercicioVisualPayload;
 }
 
+export interface BlocoDiagramaInterativo {
+  tipo: 'diagrama_interativo';
+  titulo?: string;
+  nos: StepDiagramNo[];
+  arestas: StepDiagramAresta[];
+  passos: StepDiagramPasso[];
+}
+
 export type BlocoConteudo =
   | BlocoTexto
   | BlocoDestaque
   | BlocoAnalogia
   | BlocoImagemPlaceholder
   | BlocoTabelaDados
-  | BlocoExercicioVisual;
+  | BlocoExercicioVisual
+  | BlocoDiagramaInterativo;
 
 export interface Licao {
   id: string;
@@ -137,10 +151,120 @@ export const encontros: Encontro[] = [
               'A Inteligência Artificial é o campo amplo da computação que cria sistemas capazes de realizar tarefas que exigiriam inteligência humana — como percepção, raciocínio, aprendizado, decisão e linguagem.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Hierarquia Conceitual (Página 4)',
-            descricaoDiagrama:
-              'Caixas encaixadas mostrando que cada conceito está contido no anterior: IA → Machine Learning → Deep Learning → IA Generativa.',
+            tipo: 'diagrama_interativo',
+            titulo: 'Hierarquia Conceitual: Da IA à IA Generativa',
+            nos: [
+              {
+                id: 'ia',
+                label: 'Inteligência Artificial',
+                subtitulo: 'Campo amplo',
+                position: { x: 0, y: 80 },
+              },
+              {
+                id: 'ml',
+                label: 'Machine Learning',
+                subtitulo: 'Aprende padrões nos dados',
+                position: { x: 240, y: 80 },
+              },
+              {
+                id: 'dl',
+                label: 'Deep Learning',
+                subtitulo: 'Redes neurais profundas',
+                position: { x: 480, y: 80 },
+              },
+              {
+                id: 'genai',
+                label: 'IA Generativa',
+                subtitulo: 'Cria novos conteúdos',
+                position: { x: 720, y: 80 },
+              },
+            ],
+            arestas: [
+              { id: 'e-ia-ml', source: 'ia', target: 'ml', label: 'contém' },
+              { id: 'e-ml-dl', source: 'ml', target: 'dl', label: 'contém' },
+              { id: 'e-dl-gen', source: 'dl', target: 'genai', label: 'base de' },
+            ],
+            passos: [
+              {
+                id: 'h-1',
+                titulo: 'Inteligência Artificial (IA)',
+                descricao:
+                  'É o campo mais amplo: sistemas capazes de perceber, raciocinar, aprender, decidir e lidar com linguagem.',
+                elementosVisiveis: ['ia'],
+              },
+              {
+                id: 'h-2',
+                titulo: 'Machine Learning (ML)',
+                descricao:
+                  'Subárea da IA onde algoritmos aprendem padrões estatísticos direto dos dados, sem regras fixas programadas manualmente.',
+                elementosVisiveis: ['ia', 'ml', 'e-ia-ml'],
+              },
+              {
+                id: 'h-3',
+                titulo: 'Deep Learning (DL)',
+                descricao:
+                  'Ramo do ML baseado em redes neurais profundas com múltiplas camadas ocultas, ideal para imagens, áudio, vídeo e texto.',
+                elementosVisiveis: ['ia', 'ml', 'e-ia-ml', 'dl', 'e-ml-dl'],
+              },
+              {
+                id: 'h-4',
+                titulo: 'IA Generativa',
+                descricao:
+                  'Apoiando-se em Deep Learning de grande escala, cria conteúdos inéditos: texto, imagem, áudio, vídeo e código.',
+                elementosVisiveis: ['ia', 'ml', 'e-ia-ml', 'dl', 'e-ml-dl', 'genai', 'e-dl-gen'],
+              },
+            ],
+          },
+          {
+            tipo: 'diagrama_interativo',
+            titulo: 'Na Prática: Como uma Aplicação de IA Responde ao Usuário',
+            nos: [
+              {
+                id: 'usuario',
+                label: 'Usuário',
+                subtitulo: 'Envia pergunta ou imagem',
+                position: { x: 20, y: 90 },
+              },
+              {
+                id: 'api',
+                label: 'API / Modelo de IA',
+                subtitulo: 'Processa a requisição',
+                position: { x: 280, y: 90 },
+              },
+              {
+                id: 'banco',
+                label: 'Banco de Dados',
+                subtitulo: 'Fornece contexto e histórico',
+                position: { x: 540, y: 90 },
+              },
+            ],
+            arestas: [
+              { id: 'e-u-api', source: 'usuario', target: 'api', label: '1. Pedido' },
+              { id: 'e-api-db', source: 'api', target: 'banco', label: '2. Consulta' },
+            ],
+            passos: [
+              {
+                id: 'passo-1',
+                titulo: 'Usuário faz o pedido',
+                descricao:
+                  'O usuário interage com a aplicação (por exemplo, enviando um texto ou uma imagem) iniciando o fluxo de inferência.',
+                elementosVisiveis: ['usuario'],
+              },
+              {
+                id: 'passo-2',
+                titulo: 'API recebe e aciona o modelo',
+                descricao:
+                  'A API recebe o pedido do usuário e encaminha os dados para o modelo de IA processar e interpretar a solicitação.',
+                elementosVisiveis: ['usuario', 'api', 'e-u-api'],
+              },
+              {
+                id: 'passo-3',
+                titulo: 'API consulta o Banco de Dados',
+                descricao:
+                  'Para enriquecer a resposta ou registrar o resultado, a API consulta o Banco de Dados antes de devolver a saída final ao usuário.',
+                elementosVisiveis: ['usuario', 'api', 'e-u-api', 'banco', 'e-api-db'],
+              },
+            ],
           },
           {
             tipo: 'texto',
@@ -240,10 +364,55 @@ export const encontros: Encontro[] = [
               'Inspirada no funcionamento do cérebro humano, a rede neural é a estrutura matemática que viabiliza o Deep Learning. Ela é formada por neurônios artificiais organizados em camadas: Entrada, Ocultas e Saída.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Estrutura Básica da Rede Neural (Página 10)',
-            descricaoDiagrama:
-              'Esquema em 3 colunas de nós conectados: Camada de Entrada (3 neurônios) → Camada Oculta (4 neurônios) → Camada de Saída (2 neurônios), com pesos ajustáveis em cada conexão.',
+            tipo: 'diagrama_interativo',
+            titulo: 'Estrutura Básica de uma Rede Neural',
+            nos: [
+              {
+                id: 'entrada',
+                label: 'Camada de Entrada',
+                subtitulo: 'Recebe os dados brutos',
+                position: { x: 20, y: 90 },
+              },
+              {
+                id: 'oculta',
+                label: 'Camadas Ocultas',
+                subtitulo: 'Ajusta pesos e padrões',
+                position: { x: 280, y: 90 },
+              },
+              {
+                id: 'saida',
+                label: 'Camada de Saída',
+                subtitulo: 'Gera a previsão final',
+                position: { x: 540, y: 90 },
+              },
+            ],
+            arestas: [
+              { id: 'e-in-hid', source: 'entrada', target: 'oculta', label: 'pesos' },
+              { id: 'e-hid-out', source: 'oculta', target: 'saida', label: 'previsão' },
+            ],
+            passos: [
+              {
+                id: 'rn-1',
+                titulo: 'Camada de Entrada',
+                descricao:
+                  'As entradas (pixels, palavras ou números) chegam pelos neurônios da primeira camada da rede.',
+                elementosVisiveis: ['entrada'],
+              },
+              {
+                id: 'rn-2',
+                titulo: 'Camadas Ocultas e Pesos',
+                descricao:
+                  'A informação atravessa camadas intermediárias onde cada conexão possui um peso ajustável durante o treinamento.',
+                elementosVisiveis: ['entrada', 'oculta', 'e-in-hid'],
+              },
+              {
+                id: 'rn-3',
+                titulo: 'Camada de Saída e Ajuste',
+                descricao:
+                  'A rede produz uma previsão, compara com o valor esperado e ajusta os pesos para reduzir o erro nas próximas rodadas.',
+                elementosVisiveis: ['entrada', 'oculta', 'e-in-hid', 'saida', 'e-hid-out'],
+              },
+            ],
           },
           {
             tipo: 'destaque',
@@ -400,10 +569,55 @@ export const encontros: Encontro[] = [
               'LLMs estão na base de assistentes virtuais, mecanismos de busca conversacionais e ferramentas de produtividade, sendo geralmente construídos sobre a arquitetura Transformer.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Visão Geral dos LLMs (Página 19)',
-            descricaoDiagrama:
-              'Fluxo simplificado: Volumes massivos de texto → Arquitetura Transformer → LLM fluente alimentando assistentes virtuais, buscas conversacionais e ferramentas de produtividade.',
+            tipo: 'diagrama_interativo',
+            titulo: 'Como os LLMs Alimentam Produtos Modernos',
+            nos: [
+              {
+                id: 'textos',
+                label: 'Volumes Massivos de Texto',
+                subtitulo: 'Base de treinamento',
+                position: { x: 20, y: 90 },
+              },
+              {
+                id: 'transformer',
+                label: 'LLM (Transformer)',
+                subtitulo: 'Entende e gera linguagem',
+                position: { x: 290, y: 90 },
+              },
+              {
+                id: 'apps',
+                label: 'Assistentes e Buscas',
+                subtitulo: 'Produtividade no dia a dia',
+                position: { x: 560, y: 90 },
+              },
+            ],
+            arestas: [
+              { id: 'e-t-tr', source: 'textos', target: 'transformer', label: 'treina' },
+              { id: 'e-tr-app', source: 'transformer', target: 'apps', label: 'alimenta' },
+            ],
+            passos: [
+              {
+                id: 'llm-1',
+                titulo: 'Treinamento em larga escala',
+                descricao:
+                  'LLMs são treinados em volumes massivos de texto para aprender padrões profundos da linguagem natural.',
+                elementosVisiveis: ['textos'],
+              },
+              {
+                id: 'llm-2',
+                titulo: 'Arquitetura Transformer',
+                descricao:
+                  'Com base na arquitetura Transformer, o modelo compreende contexto e gera respostas fluentes.',
+                elementosVisiveis: ['textos', 'transformer', 'e-t-tr'],
+              },
+              {
+                id: 'llm-3',
+                titulo: 'Aplicações reais',
+                descricao:
+                  'Esses modelos sustentam assistentes virtuais, buscas conversacionais e ferramentas de produtividade.',
+                elementosVisiveis: ['textos', 'transformer', 'e-t-tr', 'apps', 'e-tr-app'],
+              },
+            ],
           },
           {
             tipo: 'exercicio_visual',
@@ -457,10 +671,34 @@ export const encontros: Encontro[] = [
               'Embeddings são representações numéricas de dados (texto, imagem ou áudio) em um espaço vetorial. Conceitos semelhantes ficam próximos uns dos outros, enquanto conceitos diferentes ficam distantes — formando a base de busca semântica, recomendação e RAG.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Espaço Vetorial (Página 4)',
-            descricaoDiagrama:
-              'Gráfico de vizinhanças semânticas: "gato", "cão" e "leão" agrupados próximos entre si, e bem distantes do grupo "carro", "moto" e "caminhão".',
+            tipo: 'diagrama_interativo',
+            titulo: 'Espaço Vetorial: Vizinhanças de Significado',
+            nos: [
+              { id: 'gato', label: 'Gato', subtitulo: 'Grupo: Animais', position: { x: 30, y: 30 } },
+              { id: 'cao', label: 'Cão', subtitulo: 'Grupo: Animais', position: { x: 230, y: 110 } },
+              { id: 'carro', label: 'Carro', subtitulo: 'Grupo: Veículos', position: { x: 520, y: 30 } },
+              { id: 'moto', label: 'Moto', subtitulo: 'Grupo: Veículos', position: { x: 520, y: 160 } },
+            ],
+            arestas: [
+              { id: 'e-animais', source: 'gato', target: 'cao', label: 'próximos' },
+              { id: 'e-veiculos', source: 'carro', target: 'moto', label: 'próximos' },
+            ],
+            passos: [
+              {
+                id: 'ev-1',
+                titulo: 'Vizinhança de Animais',
+                descricao:
+                  'Conceitos semelhantes como "gato" e "cão" recebem vetores numéricos próximos no espaço vetorial.',
+                elementosVisiveis: ['gato', 'cao', 'e-animais'],
+              },
+              {
+                id: 'ev-2',
+                titulo: 'Vizinhança de Veículos (distante)',
+                descricao:
+                  'Já conceitos de outra categoria, como "carro" e "moto", agrupam-se juntos, mas bem distantes dos animais.',
+                elementosVisiveis: ['gato', 'cao', 'e-animais', 'carro', 'moto', 'e-veiculos'],
+              },
+            ],
           },
           {
             tipo: 'texto',
@@ -591,10 +829,44 @@ export const encontros: Encontro[] = [
               'Pense na janela de contexto como a memória de curto prazo do modelo: ela define o máximo de tokens (entrada do usuário + resposta gerada) que cabem de uma vez. Tokens excedentes são descartados ou truncados, e janelas maiores elevam o custo.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Documento Longo dividido em Intervalos (Página 15)',
-            descricaoDiagrama:
-              'Um documento longo sendo fatiado em Intervalo 1, Intervalo 2 e Intervalo 3 (chunks) para indexação e busca separada em pipelines de RAG.',
+            tipo: 'diagrama_interativo',
+            titulo: 'Documento Longo Fatiado em Intervalos (Chunks)',
+            nos: [
+              { id: 'doc', label: 'Documento Longo', subtitulo: 'Maior que a janela', position: { x: 20, y: 95 } },
+              { id: 'c1', label: 'Intervalo 1 (Chunk)', subtitulo: 'Trecho indexado', position: { x: 290, y: 20 } },
+              { id: 'c2', label: 'Intervalo 2 (Chunk)', subtitulo: 'Trecho indexado', position: { x: 290, y: 100 } },
+              { id: 'c3', label: 'Intervalo 3 (Chunk)', subtitulo: 'Trecho indexado', position: { x: 290, y: 180 } },
+              { id: 'rag', label: 'Janela de Contexto', subtitulo: 'Recebe só o relevante', position: { x: 560, y: 100 } },
+            ],
+            arestas: [
+              { id: 'e-d-1', source: 'doc', target: 'c1' },
+              { id: 'e-d-2', source: 'doc', target: 'c2' },
+              { id: 'e-d-3', source: 'doc', target: 'c3' },
+              { id: 'e-2-rag', source: 'c2', target: 'rag', label: 'RAG' },
+            ],
+            passos: [
+              {
+                id: 'ch-1',
+                titulo: 'Documento maior que a janela',
+                descricao:
+                  'Quando um PDF ou manual é grande demais, ele não cabe inteiro de uma vez na janela de contexto do modelo.',
+                elementosVisiveis: ['doc'],
+              },
+              {
+                id: 'ch-2',
+                titulo: 'Recorte em Intervalos (Chunks)',
+                descricao:
+                  'O texto é dividido em recortes menores com início e fim definidos para serem indexados separadamente.',
+                elementosVisiveis: ['doc', 'c1', 'c2', 'c3', 'e-d-1', 'e-d-2', 'e-d-3'],
+              },
+              {
+                id: 'ch-3',
+                titulo: 'Recuperação para a Janela (RAG)',
+                descricao:
+                  'Na hora da pergunta, o sistema busca apenas o chunk mais relevante e envia para a janela de contexto — economizando tokens.',
+                elementosVisiveis: ['doc', 'c1', 'c2', 'c3', 'e-d-1', 'e-d-2', 'e-d-3', 'rag', 'e-2-rag'],
+              },
+            ],
           },
           {
             tipo: 'destaque',
@@ -683,10 +955,40 @@ export const encontros: Encontro[] = [
               'São bancos especializados em armazenar e indexar embeddings em grande volume. Diferentes dos bancos relacionais clássicos, eles comparam vetores por proximidade no espaço vetorial para retornar os itens mais similares a uma consulta.',
           },
           {
-            tipo: 'imagem_placeholder',
-            legenda: 'Diagrama Ilustrativo — Consulta por Similaridade (Página 20)',
-            descricaoDiagrama:
-              'Um ponto de "Consulta" conectado por linhas tracejadas aos vetores vizinhos mais próximos no espaço vetorial, ignorando pontos distantes.',
+            tipo: 'diagrama_interativo',
+            titulo: 'Consulta por Similaridade no Banco Vetorial',
+            nos: [
+              { id: 'query', label: 'Consulta do Usuário', subtitulo: 'Convertida em vetor', position: { x: 20, y: 90 } },
+              { id: 'pgv', label: 'Aurora PostgreSQL + pgvector', subtitulo: 'Calcula proximidade', position: { x: 280, y: 90 } },
+              { id: 'res', label: 'Vetores Mais Próximos', subtitulo: 'Resultados similares', position: { x: 560, y: 90 } },
+            ],
+            arestas: [
+              { id: 'e-q-pg', source: 'query', target: 'pgv', label: 'embedding' },
+              { id: 'e-pg-r', source: 'pgv', target: 'res', label: 'similaridade' },
+            ],
+            passos: [
+              {
+                id: 'bv-1',
+                titulo: 'Consulta vira vetor',
+                descricao:
+                  'A pergunta do usuário é transformada em um embedding numérico antes de ser pesquisada.',
+                elementosVisiveis: ['query'],
+              },
+              {
+                id: 'bv-2',
+                titulo: 'Busca no Aurora PostgreSQL com pgvector',
+                descricao:
+                  'O banco vetorial compara a distância entre o vetor da consulta e os vetores indexados usando SQL.',
+                elementosVisiveis: ['query', 'pgv', 'e-q-pg'],
+              },
+              {
+                id: 'bv-3',
+                titulo: 'Retorno dos vizinhos mais próximos',
+                descricao:
+                  'Apenas os documentos semanticamente mais próximos retornam — ignorando conteúdos irrelevantes.',
+                elementosVisiveis: ['query', 'pgv', 'e-q-pg', 'res', 'e-pg-r'],
+              },
+            ],
           },
           {
             tipo: 'destaque',

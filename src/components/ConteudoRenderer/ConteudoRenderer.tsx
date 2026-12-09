@@ -1,7 +1,8 @@
 import { FaLightbulb } from 'react-icons/fa';
-import { FiAlertCircle, FiImage, FiTable } from 'react-icons/fi';
+import { FiAlertCircle, FiTable } from 'react-icons/fi';
 import type { BlocoConteudo } from '../../data/cursos';
 import { DragAndDrop } from '../DragAndDrop/DragAndDrop';
+import { StepDiagram } from '../exercicios/StepDiagram';
 import { FlashcardFlip } from '../FlashcardFlip/FlashcardFlip';
 import { MatchPairs } from '../MatchPairs/MatchPairs';
 import { MultipleChoiceQuestion } from '../MultipleChoiceQuestion/MultipleChoiceQuestion';
@@ -49,30 +50,20 @@ export function ConteudoRenderer({ blocos }: ConteudoRendererProps) {
             );
 
           case 'imagem_placeholder':
+            if (!bloco.urlImagem) return null;
             return (
               <figure
                 key={index}
                 className="bloco bloco--imagem"
                 aria-label={`${bloco.legenda}: ${bloco.descricaoDiagrama}`}
               >
-                {bloco.urlImagem ? (
-                  <img
-                    src={bloco.urlImagem}
-                    alt={bloco.descricaoDiagrama}
-                    className="bloco__img"
-                    loading="lazy"
-                  />
-                ) : (
-                  <div className="bloco__placeholder">
-                    <span className="bloco__placeholder-icon" aria-hidden="true">
-                      <FiImage size={32} />
-                    </span>
-                    <strong className="bloco__placeholder-title">{bloco.legenda}</strong>
-                    <figcaption className="bloco__placeholder-desc">
-                      {bloco.descricaoDiagrama}
-                    </figcaption>
-                  </div>
-                )}
+                <img
+                  src={bloco.urlImagem}
+                  alt={bloco.descricaoDiagrama}
+                  className="bloco__img"
+                  loading="lazy"
+                />
+                <figcaption className="bloco__placeholder-desc">{bloco.legenda}</figcaption>
               </figure>
             );
 
@@ -160,6 +151,18 @@ export function ConteudoRenderer({ blocos }: ConteudoRendererProps) {
               </div>
             );
           }
+
+          case 'diagrama_interativo':
+            return (
+              <div key={index} className="bloco bloco--diagrama">
+                <StepDiagram
+                  titulo={bloco.titulo}
+                  nos={bloco.nos}
+                  arestas={bloco.arestas}
+                  passos={bloco.passos}
+                />
+              </div>
+            );
         }
       })}
     </div>
