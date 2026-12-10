@@ -1,3 +1,9 @@
+import type { IsometricCena } from '../components/diagramas/IsometricDiagram';
+import type {
+  SimulacaoAresta,
+  SimulacaoNo,
+  SimulacaoPasso,
+} from '../components/diagramas/LessonViewer';
 import type { DragCategory, DragItem } from '../components/DragAndDrop/DragAndDrop';
 import type {
   StepDiagramAresta,
@@ -100,6 +106,21 @@ export interface BlocoDiagramaInterativo {
   passos: StepDiagramPasso[];
 }
 
+export interface BlocoDiagramaPassoAPasso {
+  tipo: 'diagrama_passo_a_passo';
+  titulo?: string;
+  cenas: IsometricCena[];
+}
+
+export interface BlocoSimulacaoVisual {
+  tipo: 'simulacao_visual';
+  titulo: string;
+  subtitulo?: string;
+  nos: SimulacaoNo[];
+  arestas: SimulacaoAresta[];
+  passos: SimulacaoPasso[];
+}
+
 export type BlocoConteudo =
   | BlocoTexto
   | BlocoDestaque
@@ -107,7 +128,9 @@ export type BlocoConteudo =
   | BlocoImagemPlaceholder
   | BlocoTabelaDados
   | BlocoExercicioVisual
-  | BlocoDiagramaInterativo;
+  | BlocoDiagramaInterativo
+  | BlocoDiagramaPassoAPasso
+  | BlocoSimulacaoVisual;
 
 export interface Licao {
   id: string;
@@ -1764,12 +1787,295 @@ export const encontros: Encontro[] = [
               'Antes de ir para produção, o modelo precisa ser avaliado em três frentes: Classificação (acertou a classe?), Regressão (quanto se afasta do valor real?) e Negócio (gera ROI e impacto real?).',
           },
           {
-            tipo: 'tabela_dados',
-            titulo: 'Matriz de Confusão 2×2 — Onde o modelo acerta e erra (Página 13)',
-            colunas: ['Real \\ Previsto', 'Previsto: Positivo', 'Previsto: Negativo'],
-            linhas: [
-              ['Real: Positivo', 'VP (Verdadeiro Positivo)', 'FN (Falso Negativo)'],
-              ['Real: Negativo', 'FP (Falso Positivo)', 'VN (Verdadeiro Negativo)'],
+            tipo: 'simulacao_visual',
+            titulo: 'Simulação Imersiva: Matriz de Confusão na Prática',
+            subtitulo:
+              'Abra em tela cheia para ver os blocos 3D surgirem passo a passo com o terminal AWS simulado.',
+            nos: [
+              {
+                id: 'modelo',
+                label: 'Modelo de Classificação',
+                subtitulo: 'Endpoint SageMaker',
+                position: { x: 260, y: 120 },
+                cor: 'laranja',
+              },
+              {
+                id: 'prev-pos',
+                label: 'Previsto Positivo',
+                subtitulo: 'Classe = 1 (Fraude)',
+                position: { x: 540, y: 30 },
+                cor: 'azul',
+              },
+              {
+                id: 'prev-neg',
+                label: 'Previsto Negativo',
+                subtitulo: 'Classe = 0 (Legítima)',
+                position: { x: 540, y: 210 },
+                cor: 'aws',
+              },
+              {
+                id: 'real-pos',
+                label: 'Real Positivo',
+                subtitulo: 'Gabarito = 1',
+                position: { x: 10, y: 30 },
+                cor: 'azul',
+              },
+              {
+                id: 'real-neg',
+                label: 'Real Negativo',
+                subtitulo: 'Gabarito = 0',
+                position: { x: 10, y: 210 },
+                cor: 'aws',
+              },
+              {
+                id: 'vp',
+                label: 'VP (Verdadeiro Positivo)',
+                subtitulo: 'Real 1 · Previsto 1',
+                position: { x: 830, y: -25 },
+                cor: 'verde',
+              },
+              {
+                id: 'fp',
+                label: 'FP (Falso Positivo)',
+                subtitulo: 'Real 0 · Previsto 1',
+                position: { x: 830, y: 75 },
+                cor: 'erro',
+              },
+              {
+                id: 'fn',
+                label: 'FN (Falso Negativo)',
+                subtitulo: 'Real 1 · Previsto 0',
+                position: { x: 830, y: 175 },
+                cor: 'erro',
+              },
+              {
+                id: 'vn',
+                label: 'VN (Verdadeiro Negativo)',
+                subtitulo: 'Real 0 · Previsto 0',
+                position: { x: 830, y: 275 },
+                cor: 'verde',
+              },
+            ],
+            arestas: [
+              { id: 'e-m-pp', source: 'modelo', target: 'prev-pos', label: 'prevê 1' },
+              { id: 'e-m-pn', source: 'modelo', target: 'prev-neg', label: 'prevê 0' },
+              { id: 'e-rp-m', source: 'real-pos', target: 'modelo', label: 'dado real 1' },
+              { id: 'e-rn-m', source: 'real-neg', target: 'modelo', label: 'dado real 0' },
+              { id: 'e-pp-vp', source: 'prev-pos', target: 'vp', label: 'acertou' },
+              { id: 'e-pp-fp', source: 'prev-pos', target: 'fp', label: 'alarme falso' },
+              { id: 'e-pn-fn', source: 'prev-neg', target: 'fn', label: 'deixou passar' },
+              { id: 'e-pn-vn', source: 'prev-neg', target: 'vn', label: 'acertou' },
+            ],
+            passos: [
+              {
+                id: 'sim-p1',
+                titulo: 'O modelo recebe um dado',
+                textoExplicativo:
+                  'O modelo de classificação implantado no Amazon SageMaker recebe uma nova transação para avaliar se existe fraude.',
+                nosVisiveis: ['modelo'],
+                arestasVisiveis: [],
+                comandoTerminal:
+                  'aws sagemaker-runtime invoke-endpoint --endpoint-name fraud-detector-prod --body \'{"valor": 4890.00}\' out.json',
+                saidaTerminal: 'HTTP 200 OK · Endpoint ativo (~18 ms)',
+              },
+              {
+                id: 'sim-p2',
+                titulo: 'O modelo emite uma previsão binária',
+                textoExplicativo:
+                  'A partir do limiar de decisão, o modelo classifica o evento em uma de duas saídas: Previsto Positivo (alerta) ou Previsto Negativo (normal).',
+                nosVisiveis: ['modelo', 'prev-pos', 'prev-neg'],
+                arestasVisiveis: ['e-m-pp', 'e-m-pn'],
+                comandoTerminal: 'cat out.json',
+                saidaTerminal: '{"probabilidade_fraude": 0.87, "classe_prevista": "POSITIVO"}',
+              },
+              {
+                id: 'sim-p3',
+                titulo: 'Cruzamento Real × Previsto forma a Matriz de Confusão',
+                textoExplicativo:
+                  'Comparando o valor real (Real Positivo e Real Negativo) com as previsões, obtemos os 4 quadrantes: VP e VN (acertos), FP (alarme falso) e FN (fraude real não detectada).',
+                nosVisiveis: [
+                  'real-pos',
+                  'real-neg',
+                  'modelo',
+                  'prev-pos',
+                  'prev-neg',
+                  'vp',
+                  'fp',
+                  'fn',
+                  'vn',
+                ],
+                arestasVisiveis: [
+                  'e-rp-m',
+                  'e-rn-m',
+                  'e-m-pp',
+                  'e-m-pn',
+                  'e-pp-vp',
+                  'e-pp-fp',
+                  'e-pn-fn',
+                  'e-pn-vn',
+                ],
+                comandoTerminal:
+                  'aws sagemaker describe-model-quality-job-definition --job-definition-name matriz-confusao-eval',
+                saidaTerminal: 'VP: 92 | FP: 4 | FN: 8 | VN: 896 → Precisão: 95.8% · Recall: 92.0%',
+              },
+            ],
+          },
+          {
+            tipo: 'diagrama_passo_a_passo',
+            titulo: 'Matriz de Confusão, Precisão e Recall — Passo a Passo',
+            cenas: [
+              {
+                id: 'mc-cena-1',
+                titulo: 'As saídas do Modelo de Classificação',
+                descricao:
+                  'Todo classificador binário recebe um dado e decide entre duas saídas: Previsto Positivo (ex.: fraude/doença) ou Previsto Negativo (normal).',
+                nos: [
+                  {
+                    id: 'modelo',
+                    label: 'Modelo de Classificação',
+                    subtitulo: 'Decisão binária',
+                    position: { x: 40, y: 115 },
+                    variante: 'laranja',
+                    destaque: true,
+                  },
+                  {
+                    id: 'prev-pos',
+                    label: 'Previsto Positivo',
+                    subtitulo: 'Alerta disparado',
+                    position: { x: 340, y: 40 },
+                    variante: 'azul',
+                    destaque: true,
+                  },
+                  {
+                    id: 'prev-neg',
+                    label: 'Previsto Negativo',
+                    subtitulo: 'Sem alerta',
+                    position: { x: 340, y: 190 },
+                    variante: 'padrao',
+                    destaque: true,
+                  },
+                ],
+                arestas: [
+                  { id: 'e-m-pp', source: 'modelo', target: 'prev-pos', label: 'Positivo', destaque: true },
+                  { id: 'e-m-pn', source: 'modelo', target: 'prev-neg', label: 'Negativo', destaque: true },
+                ],
+              },
+              {
+                id: 'mc-cena-2',
+                titulo: 'Cruzando Real × Previsto: a Matriz de Confusão',
+                descricao:
+                  'Ao comparar a realidade (Real Positivo e Real Negativo) com a previsão do modelo, nascem os 4 quadrantes: VP e VN (acertos), FP (alarme falso) e FN (caso real que passou batido).',
+                nos: [
+                  {
+                    id: 'real-pos',
+                    label: 'Real Positivo',
+                    subtitulo: 'Caso verdadeiro',
+                    position: { x: 10, y: 55 },
+                    variante: 'azul',
+                    destaque: false,
+                  },
+                  {
+                    id: 'real-neg',
+                    label: 'Real Negativo',
+                    subtitulo: 'Caso normal',
+                    position: { x: 10, y: 205 },
+                    variante: 'padrao',
+                    destaque: false,
+                  },
+                  {
+                    id: 'vp',
+                    label: 'VP — Verdadeiro Positivo',
+                    subtitulo: 'Real Pos · Previsto Pos',
+                    position: { x: 265, y: 15 },
+                    variante: 'verde',
+                    destaque: true,
+                  },
+                  {
+                    id: 'fn',
+                    label: 'FN — Falso Negativo',
+                    subtitulo: 'Real Pos · Previsto Neg',
+                    position: { x: 265, y: 105 },
+                    variante: 'erro',
+                    destaque: true,
+                  },
+                  {
+                    id: 'fp',
+                    label: 'FP — Falso Positivo',
+                    subtitulo: 'Real Neg · Previsto Pos',
+                    position: { x: 265, y: 195 },
+                    variante: 'erro',
+                    destaque: true,
+                  },
+                  {
+                    id: 'vn',
+                    label: 'VN — Verdadeiro Negativo',
+                    subtitulo: 'Real Neg · Previsto Neg',
+                    position: { x: 265, y: 285 },
+                    variante: 'verde',
+                    destaque: true,
+                  },
+                ],
+                arestas: [
+                  { id: 'e-rp-vp', source: 'real-pos', target: 'vp', label: 'acertou', destaque: true },
+                  { id: 'e-rp-fn', source: 'real-pos', target: 'fn', label: 'errou', destaque: true },
+                  { id: 'e-rn-fp', source: 'real-neg', target: 'fp', label: 'alarme falso', destaque: true },
+                  { id: 'e-rn-vn', source: 'real-neg', target: 'vn', label: 'acertou', destaque: true },
+                ],
+              },
+              {
+                id: 'mc-cena-3',
+                titulo: 'Precisão e Recall nascem direto da Matriz',
+                descricao:
+                  'A Precisão usa VP e FP para medir quantos alertas eram reais (reduz falsos positivos). O Recall usa VP e FN para medir quantos casos reais o modelo capturou (reduz falsos negativos).',
+                nos: [
+                  {
+                    id: 'vp',
+                    label: 'VP — Verdadeiro Positivo',
+                    subtitulo: 'Acertos positivos',
+                    position: { x: 20, y: 115 },
+                    variante: 'verde',
+                    destaque: false,
+                  },
+                  {
+                    id: 'fp',
+                    label: 'FP — Falso Positivo',
+                    subtitulo: 'Alarmes falsos',
+                    position: { x: 20, y: 20 },
+                    variante: 'erro',
+                    destaque: false,
+                  },
+                  {
+                    id: 'fn',
+                    label: 'FN — Falso Negativo',
+                    subtitulo: 'Casos perdidos',
+                    position: { x: 20, y: 210 },
+                    variante: 'erro',
+                    destaque: false,
+                  },
+                  {
+                    id: 'precisao',
+                    label: 'Precisão = VP ÷ (VP + FP)',
+                    subtitulo: 'Foco: reduzir Falsos Positivos',
+                    position: { x: 340, y: 55 },
+                    variante: 'laranja',
+                    destaque: true,
+                  },
+                  {
+                    id: 'recall',
+                    label: 'Recall = VP ÷ (VP + FN)',
+                    subtitulo: 'Foco: reduzir Falsos Negativos',
+                    position: { x: 340, y: 185 },
+                    variante: 'azul',
+                    destaque: true,
+                  },
+                ],
+                arestas: [
+                  { id: 'e-vp-pr', source: 'vp', target: 'precisao', destaque: true },
+                  { id: 'e-fp-pr', source: 'fp', target: 'precisao', destaque: true },
+                  { id: 'e-vp-rc', source: 'vp', target: 'recall', destaque: true },
+                  { id: 'e-fn-rc', source: 'fn', target: 'recall', destaque: true },
+                ],
+              },
             ],
           },
           {

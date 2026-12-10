@@ -13,9 +13,12 @@ export function Home() {
     <div className="page home-showcase">
       <section className="card home-hero">
         <span className="badge">CloudXP · Estudo Visual &amp; Foco</span>
-        <h1>CloudXP</h1>
+        <h1 className="home-hero__title">CloudXP</h1>
+
         <p className="home-hero__subtitle">
-          Domine IA, Machine Learning e AWS um módulo por vez — no seu ritmo, sem distrações.
+          Transforme a preparação para a certificação AWS de IA Generativa em uma jornada visual,
+          prática e sem sobrecarga: módulos curtos, diagramas interativos e simulados com
+          feedback imediato.
         </p>
 
         <div className="home-hero__actions">

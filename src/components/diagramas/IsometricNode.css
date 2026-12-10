@@ -1,0 +1,87 @@
+.iso3d-node {
+  min-width: 170px;
+  max-width: 230px;
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  color: #F8FAFC;
+  text-align: center;
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  transition: filter 220ms ease;
+}
+
+.iso3d-node__top-face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.iso3d-node__label {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+.iso3d-node__sub {
+  font-size: 0.76rem;
+  color: rgba(248, 250, 252, 0.85);
+}
+
+/* Blocos 3D com profundidade (sombras empilhadas + gradientes AWS) */
+.iso3d-node--aws {
+  background: linear-gradient(145deg, #2E3D50 0%, #232F3E 100%);
+  border-color: #475569;
+  box-shadow:
+    -3px 4px 0 #16202C,
+    -6px 8px 0 #0F172A,
+    -10px 14px 20px rgba(0, 0, 0, 0.45);
+}
+
+.iso3d-node--laranja {
+  background: linear-gradient(145deg, #EA8C1A 0%, #C26606 100%);
+  border-color: #FCD34D;
+  box-shadow:
+    -3px 4px 0 #92400E,
+    -6px 8px 0 #78350F,
+    -10px 14px 22px rgba(217, 119, 6, 0.38);
+}
+
+.iso3d-node--azul {
+  background: linear-gradient(145deg, #2563EB 0%, #1D4ED8 100%);
+  border-color: #93C5FD;
+  box-shadow:
+    -3px 4px 0 #1E40AF,
+    -6px 8px 0 #1E3A8A,
+    -10px 14px 20px rgba(26, 115, 232, 0.35);
+}
+
+.iso3d-node--verde {
+  background: linear-gradient(145deg, #22C55E 0%, #15803D 100%);
+  border-color: #86EFAC;
+  box-shadow:
+    -3px 4px 0 #166534,
+    -6px 8px 0 #14532D,
+    -10px 14px 20px rgba(30, 142, 62, 0.35);
+}
+
+.iso3d-node--erro {
+  background: linear-gradient(145deg, #EF4444 0%, #B91C1C 100%);
+  border-color: #FCA5A5;
+  box-shadow:
+    -3px 4px 0 #991B1B,
+    -6px 8px 0 #7F1D1D,
+    -10px 14px 20px rgba(217, 48, 37, 0.35);
+}
+
+.iso3d-node--active {
+  filter: drop-shadow(0 0 12px rgba(217, 119, 6, 0.45));
+}
+
+.iso3d-node__handle {
+  width: 8px;
+  height: 8px;
+  background-color: #F59E0B;
+  border: 2px solid #0F172A;
+}

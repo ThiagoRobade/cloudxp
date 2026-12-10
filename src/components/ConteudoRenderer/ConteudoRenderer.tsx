@@ -1,6 +1,8 @@
 import { FaLightbulb } from 'react-icons/fa';
 import { FiAlertCircle, FiTable } from 'react-icons/fi';
 import type { BlocoConteudo } from '../../data/cursos';
+import { IsometricDiagram } from '../diagramas/IsometricDiagram';
+import { LessonViewer } from '../diagramas/LessonViewer';
 import { DragAndDrop } from '../DragAndDrop/DragAndDrop';
 import { StepDiagram } from '../exercicios/StepDiagram';
 import { FlashcardFlip } from '../FlashcardFlip/FlashcardFlip';
@@ -157,6 +159,26 @@ export function ConteudoRenderer({ blocos }: ConteudoRendererProps) {
               <div key={index} className="bloco bloco--diagrama">
                 <StepDiagram
                   titulo={bloco.titulo}
+                  nos={bloco.nos}
+                  arestas={bloco.arestas}
+                  passos={bloco.passos}
+                />
+              </div>
+            );
+
+          case 'diagrama_passo_a_passo':
+            return (
+              <div key={index} className="bloco bloco--diagrama">
+                <IsometricDiagram titulo={bloco.titulo} cenas={bloco.cenas} />
+              </div>
+            );
+
+          case 'simulacao_visual':
+            return (
+              <div key={index} className="bloco bloco--diagrama">
+                <LessonViewer
+                  titulo={bloco.titulo}
+                  subtitulo={bloco.subtitulo}
                   nos={bloco.nos}
                   arestas={bloco.arestas}
                   passos={bloco.passos}

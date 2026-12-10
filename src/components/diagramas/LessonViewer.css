@@ -1,0 +1,308 @@
+/* Card de lançamento dentro da página da lição */
+.lv-launcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 4px solid var(--aws-orange);
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-secondary) 100%);
+}
+
+.lv-launcher__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 280px;
+}
+
+.lv-launcher__title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.lv-launcher__desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.lv-launcher__btn {
+  flex-shrink: 0;
+}
+
+/* Container Fullscreen 100vw x 100vh */
+.lv-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  background-color: #0B1320;
+  color: #F2F3F3;
+  overflow: hidden;
+}
+
+/* Barra superior fina */
+.lv-topbar {
+  position: relative;
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0 var(--space-4);
+  background-color: #111C2D;
+  border-bottom: 1px solid #24344D;
+}
+
+.lv-topbar__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: #F2F3F3;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: background-color var(--transition-fast);
+}
+
+.lv-topbar__back:hover {
+  background-color: #1E2E45;
+}
+
+.lv-topbar__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lv-topbar__counter {
+  flex-shrink: 0;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #F59E0B;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(217, 119, 6, 0.16);
+  border: 1px solid rgba(217, 119, 6, 0.4);
+}
+
+.lv-topbar__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: #1E2E45;
+}
+
+.lv-topbar__progress div {
+  height: 100%;
+  background-color: #D97706;
+  transition: width 250ms ease-out;
+}
+
+/* Palco central com grid 3D isométrico */
+.lv-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #142238 0%, #0B1320 75%);
+}
+
+.lv-iso-backdrop {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lv-iso-grid {
+  width: 160vmax;
+  height: 160vmax;
+  transform: perspective(900px) rotateX(60deg) rotateZ(-45deg);
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85) 15%, transparent 70%);
+}
+
+.lv-stage .react-flow__controls-button {
+  background-color: #162336;
+  color: #F2F3F3;
+  border-color: #2B3D54;
+}
+
+.lv-stage .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+/* Terminal AWS Simulado */
+.lv-terminal {
+  flex-shrink: 0;
+  background-color: #070B10;
+  border-top: 1px solid #1E293B;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.lv-terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0.35rem var(--space-4);
+  background-color: #0F172A;
+  border-bottom: 1px solid #1E293B;
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+.lv-terminal__dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lv-terminal__dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.lv-terminal__dots i:nth-child(1) {
+  background-color: #EF4444;
+}
+.lv-terminal__dots i:nth-child(2) {
+  background-color: #F59E0B;
+}
+.lv-terminal__dots i:nth-child(3) {
+  background-color: #22C55E;
+}
+
+.lv-terminal__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lv-terminal__body {
+  padding: 0.65rem var(--space-4);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #34D399;
+  min-height: 58px;
+}
+
+.lv-terminal__line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  word-break: break-word;
+}
+
+.lv-terminal__prompt {
+  color: #F59E0B;
+  font-weight: 700;
+}
+
+.lv-terminal__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background-color: #34D399;
+}
+
+.lv-terminal__output {
+  margin-top: 0.25rem;
+  color: #94A3B8;
+  font-size: 0.8rem;
+}
+
+/* Caixa de diálogo inferior estilo Visual Novel */
+.lv-dialogue {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background-color: #132033;
+  border-top: 2px solid #D97706;
+}
+
+.lv-dialogue__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.lv-dialogue__tag {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #F59E0B;
+  margin-bottom: 0.25rem;
+}
+
+.lv-dialogue__body {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #F2F3F3;
+  max-width: 78ch;
+}
+
+.lv-dialogue__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
+
+.lv-dialogue__btn {
+  min-height: 48px;
+}
+
+.lv-dialogue .btn--secondary {
+  color: #F2F3F3;
+  border-color: #334155;
+}
+
+.lv-dialogue .btn--secondary:hover:not(:disabled) {
+  background-color: #1E293B;
+  border-color: #F59E0B;
+}
+
+@media (max-width: 768px) {
+  .lv-topbar__title {
+    display: none;
+  }
+
+  .lv-dialogue {
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .lv-dialogue__actions {
+    width: 100%;
+  }
+
+  .lv-dialogue__btn {
+    flex: 1;
+  }
+}
