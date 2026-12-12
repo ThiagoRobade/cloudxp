@@ -7,7 +7,7 @@ export const modulo1: Encontro = {
     'Domine a hierarquia da IA e as 3 camadas da pilha de IA da AWS, redes neurais profundas, treino vs. inferência com AWS Trainium/Inferentia e a arquitetura Transformer por trás de LLMs e SLMs no Amazon Bedrock.',
   icone: 'FiCpu',
   corDestaque: '#D97706',
-  totalLicoes: 4,
+  totalLicoes: 6,
   licoes: [
     {
       id: 'e1-licao-1',
@@ -27,6 +27,24 @@ export const modulo1: Encontro = {
           titulo: 'De Machine Learning aos Modelos Fundacionais (Foundation Models)',
           conteudo:
             'O Machine Learning (ML) substitui regras escritas à mão por algoritmos estatísticos que aprendem padrões a partir de dados históricos. Dentro do ML, o Deep Learning utiliza redes neurais artificiais com múltiplas camadas ocultas para extrair representações hierárquicas sem engenharia manual de atributos. No núcleo mais recente, a IA Generativa utiliza Foundation Models (FMs) pré-treinados em escala massiva de dados não rotulados (aprendizado autossupersionado) capazes de gerar texto, código, imagens, áudio e vídeo inéditos.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'As Bonecas Russas (Matrioskas) da IA',
+          conteudo:
+            'Pense em 4 bonecas uma dentro da outra: a maior é a IA (ex.: filtro de spam por regras); dentro dela está o ML (ex.: prever cancelamento de clientes); dentro do ML está o Deep Learning (ex.: reconhecimento facial); e no centro está a IA Generativa (ex.: resumir um contrato com um LLM). Atenção à regra de ouro: toda IA Generativa é Deep Learning, ML e IA — mas o contrário não vale! Um sistema só de regras é IA, mas não é ML.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Diagrama das Bonecas Russas: IA > ML > Deep Learning > IA Generativa',
+          descricaoDiagrama:
+            'Aqui deve entrar o diagrama de círculos concêntricos do Encontro 1 (pág. 2) mostrando a hierarquia IA > Machine Learning > Deep Learning > IA Generativa, com um exemplo prático em cada camada.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'A Analogia da Cozinha: Regras vs. ML vs. DL vs. IA Generativa',
+          conteudo:
+            'Na cozinha: IA por Regras segue o livro de receitas passo a passo sem improvisar; Machine Learning aprende provando pratos para estimar o ponto certo; Deep Learning descobre sozinho quais ingredientes realmente importam no sabor; e a IA Generativa inventa um prato totalmente inédito combinando o que aprendeu.',
         },
         {
           tipo: 'diagrama_interativo',
@@ -104,6 +122,12 @@ export const modulo1: Encontro = {
           titulo: 'Os 4 Paradigmas de Aprendizado em Exames de Certificação AWS',
           conteudo:
             'Além da tríade clássica — Supervisionado (dados rotulados com par entrada/alvo), Não Supervisionado (dados sem rótulo para agrupamento e detecção de anomalias) e Por Reforço (agente que maximiza recompensa acumulada por tentativa e erro) — os Foundation Models introduzem o Aprendizado Autossupersionado (Self-Supervised Learning) no pré-treinamento: o próprio texto bruto fornece o rótulo oculto ao mascarar ou prever o próximo token, eliminando a rotulagem humana manual de trilhões de palavras.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Tabela Visual: Os 3 Tipos de Aprendizado de Máquina (+ Autossupersionado)',
+          descricaoDiagrama:
+            'Aqui deve entrar a tabela do Encontro 1 (pág. 4) comparando Supervisionado (estudar com gabarito), Não Supervisionado (organizar gaveta juntando o parecido), Por Reforço (adestrar cachorro com petisco) e Autossupersionado (o próprio texto gera o rótulo).',
         },
         {
           tipo: 'tabela_dados',
@@ -220,6 +244,63 @@ export const modulo1: Encontro = {
             },
           },
         },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'drag_and_drop',
+            titulo: 'Exercício 4: Hierarquia das Bonecas Russas (IA > ML > DL > GenAI)',
+            instrucao:
+              'Arraste cada caso de uso real para a "boneca russa" mais específica que o representa corretamente.',
+            categorias: [
+              { id: 'ia-regras', titulo: 'IA por Regras (IA, mas não ML)' },
+              { id: 'ml-classico', titulo: 'Machine Learning Clássico' },
+              { id: 'dl', titulo: 'Deep Learning (Percepção)' },
+              { id: 'genai', titulo: 'IA Generativa (Criação Inédita)' },
+            ],
+            itens: [
+              {
+                id: 'br-1',
+                texto: 'Filtro de spam baseado exclusivamente em lista fixa de palavras proibidas ("se contém X, bloqueie")',
+                categoriaCorretaId: 'ia-regras',
+              },
+              {
+                id: 'br-2',
+                texto: 'Prever cancelamento de clientes (churn) analisando histórico tabular de faturas',
+                categoriaCorretaId: 'ml-classico',
+              },
+              {
+                id: 'br-3',
+                texto: 'Reconhecimento facial em câmeras de segurança usando camadas profundas de visão',
+                categoriaCorretaId: 'dl',
+              },
+              {
+                id: 'br-4',
+                texto: 'Resumir um contrato jurídico longo e redigir resposta inédita usando um LLM',
+                categoriaCorretaId: 'genai',
+              },
+            ],
+          },
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'quiz',
+            questao: {
+              id: 'e1-l1-q2',
+              prompt:
+                'Sobre os 3 Tipos Clássicos de Aprendizado (Supervisionado, Não Supervisionado e Por Reforço), uma equipe precisa descobrir grupos naturais de comportamento entre 2 milhões de usuários sem possuir nenhum rótulo prévio de categoria. Qual tipo de aprendizado deve ser utilizado?',
+              options: [
+                { id: 'a', text: 'Aprendizado Supervisionado (como estudar com gabarito)' },
+                { id: 'b', text: 'Aprendizado Não Supervisionado (agrupar o que é parecido sem rótulos)' },
+                { id: 'c', text: 'Aprendizado por Reforço (ganhar pontos e perder pontos por tentativa e erro)' },
+                { id: 'd', text: 'Sistema determinístico baseado apenas em regras fixas' },
+              ],
+              correctOptionId: 'b',
+              explanation:
+                'Quando não há rótulos nem gabarito prévio e o objetivo é descobrir grupos ou padrões ocultos nos dados, usa-se Aprendizado Não Supervisionado — como organizar uma gaveta juntando peças parecidas.',
+            },
+          },
+        },
       ],
     },
     {
@@ -234,6 +315,18 @@ export const modulo1: Encontro = {
           titulo: 'Anatomia Matemática de um Neurônio Artificial',
           conteudo:
             'Cada neurônio artificial recebe um vetor de entradas numéricas (x₁, x₂, ..., xₙ), multiplica cada entrada por um peso sináptico ajustável (w₁, w₂, ..., wₙ), soma um termo de viés (bias, b) e aplica uma função de ativação não linear — como ReLU em camadas ocultas, Sigmoid para probabilidades binárias ou Softmax para distribuição de probabilidade entre múltiplas classes ou tokens.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'A Mesa de Som com Milhões de Botões',
+          conteudo:
+            'Imagine uma rede neural profunda como uma mesa de som gigantesca com milhões de botões giratórios (os pesos sinápticos). A cada teste de treinamento, o algoritmo mede o erro da música e gira levemente os botões certos até o som final sair limpo e afinado.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Tabela Comparativa de Arquiteturas de Redes Neurais (Feedforward, CNN, RNN, Transformer)',
+          descricaoDiagrama:
+            'Aqui deve entrar a tabela comparativa de arquiteturas do Encontro 1 (pág. 5): Feedforward, CNN, RNN e Transformer, com as colunas "Melhor para" e "Para lembrar".',
         },
         {
           tipo: 'destaque',
@@ -497,6 +590,12 @@ export const modulo1: Encontro = {
             'O algoritmo é a receita detalhada com tempo de forno e proporções; os dados no Amazon S3 são os ingredientes; o Training Job é o forno industrial em alta potência; e o modelo final (model.tar.gz) é o bolo pronto que vai para a vitrine (endpoint de inferência) servir milhares de clientes rapidamente.',
         },
         {
+          tipo: 'imagem_placeholder',
+          legenda: 'Cards Conceituais: Algoritmo, Treinamento, Modelo e Inferência',
+          descricaoDiagrama:
+            'Aqui devem entrar os 4 cards do Encontro 1 (pág. 6) ligando: Algoritmo (como você estuda) → Treinamento (o semestre) → Modelo (o conhecimento que ficou) → Inferência (a prova — pesos não mudam).',
+        },
+        {
           tipo: 'texto',
           titulo: 'Assimetria Econômica entre Treinamento e Inferência em Escala',
           conteudo:
@@ -665,6 +764,39 @@ export const modulo1: Encontro = {
             },
           },
         },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'flashcards',
+            titulo: 'Exercício 4: Treinamento vs. Inferência (Estudar vs. Fazer a Prova)',
+            cards: [
+              {
+                tag: 'Treinamento',
+                frontTitle: 'Na analogia da faculdade, o que representa o Treinamento (O Semestre)?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'Estudar para a prova — Pesos em ajuste contínuo',
+                backContent:
+                  'Durante o treinamento (o semestre), o modelo erra, compara com o gabarito e ajusta seus pesos a cada iteração. É caro e demorado, mas acontece antes de ir para produção.',
+              },
+              {
+                tag: 'Inferência',
+                frontTitle: 'O que acontece com os pesos durante a Inferência (Fazer a Prova)?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'Pesos Congelados — Ninguém estuda durante a prova!',
+                backContent:
+                  'Na inferência, o modelo já treinado recebe dados inéditos e responde rapidamente. Os pesos NÃO mudam durante a inferência (a menos que haja um ciclo posterior de retreino).',
+              },
+              {
+                tag: 'Algoritmo vs. Modelo',
+                frontTitle: 'Qual a diferença entre Algoritmo e Modelo?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'Método de estudo vs. Conhecimento consolidado',
+                backContent:
+                  'O algoritmo é o método (como você estuda, ex.: XGBoost). O modelo é o artefato resultante após treinar nos dados (o conhecimento que ficou guardado nos pesos).',
+              },
+            ],
+          },
+        },
       ],
     },
     {
@@ -679,6 +811,24 @@ export const modulo1: Encontro = {
           titulo: 'A Revolução Transformer (2017): Paralelismo e Self-Attention',
           conteudo:
             'Introduzida no artigo "Attention Is All You Need", a arquitetura Transformer eliminou a leitura estritamente sequencial das antigas RNNs. Em vez de processar palavra por palavra em fila, o Transformer converte todos os tokens de entrada em vetores (embeddings) somados a uma codificação posicional (Positional Encoding) e calcula simultaneamente em paralelo, via matrizes Query, Key e Value, o mecanismo de Autoatenção (Self-Attention).',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'A RNN lê com lanterna; o Transformer acende a luz da sala',
+          conteudo:
+            'Uma RNN lê a frase palavra por palavra com uma lanterna estreita, correndo o risco de esquecer o início de um parágrafo longo. Já o Transformer acende a luz da sala inteira de uma vez: todos os tokens enxergam todos os outros ao mesmo tempo via Self-Attention. E o que são os Embeddings? Pense na ficha de um vinho, com notas numéricas de doçura, acidez e corpo — palavras com significados parecidos ficam próximas nesse espaço numérico.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'Autocompletar de Biblioteca (LLM) e Caminhão vs. Moto (LLM vs. SLM)',
+          conteudo:
+            'Um LLM é como o autocompletar do celular treinado em uma biblioteca inteira. Ao escolher o tamanho, lembre-se: o LLM é o caminhão de carga pesada (raciocínio complexo e múltiplas tarefas), enquanto o SLM é a moto de entrega rápida (menor custo, menor latência e ideal para rodar até sem internet na borda).',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Comparativo Visual: LLM (Caminhão) vs. SLM (Moto) + Mecanismo Self-Attention',
+          descricaoDiagrama:
+            'Aqui devem entrar os esquemas visuais do Encontro 1 (págs. 7 e 8) ilustrando LLM vs. SLM (caminhão vs. moto de entrega) e o mapa de atenção paralela do Transformer vs. leitura sequencial da RNN.',
         },
         {
           tipo: 'destaque',
@@ -871,6 +1021,212 @@ export const modulo1: Encontro = {
         },
       ],
     },
+    {
+      id: 'e1-licao-5',
+      titulo: 'A Bússola da Prova: Palavras-chave que entregam a resposta',
+      objetivo:
+        'Ao final desta lição, você reconhecerá imediatamente os gatilhos de texto ("Se o enunciado diz... pense em...") das provas AIF-C01 para eliminar distratores com segurança.',
+      xpRecompensa: 160,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Como Ler Cenários da Certificação AWS AIF-C01',
+          conteudo:
+            'As questões de cenário da AWS seguem um padrão claro: cada problema traz palavras-chave que apontam diretamente para o paradigma de aprendizado, a arquitetura neural ou a etapa do ciclo de ML correta. Memorize os três mapas de gatilhos abaixo para ganhar velocidade e precisão na prova.',
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 1 — Fundamentos e Tipos de Aprendizado (Pág. 9)',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['Regras fixas, lista de palavras, fórmula determinística', 'IA baseada em regras (NÃO é ML)'],
+            ['Aprende a partir de exemplos históricos / dados rotulados', 'Aprendizado Supervisionado'],
+            ['Prever um valor numérico (preço, demanda, temperatura)', 'Regressão (Supervisionado)'],
+            ['Escolher uma categoria (fraude/não fraude, spam, classe)', 'Classificação (Supervisionado)'],
+            ['Descobrir grupos naturais sem rótulos prévios', 'Aprendizado Não Supervisionado (Clustering)'],
+            ['Aprender por tentativa e erro com recompensas e penalidades', 'Aprendizado por Reforço'],
+            ['Pré-treino usando o próprio texto para prever o próximo token', 'Aprendizado Autossupersionado'],
+            ['Criar texto, imagem, áudio ou código novo sob demanda', 'IA Generativa / Foundation Model'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 2 — Arquiteturas e Redes Neurais (Pág. 10)',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['Dados em tabela / planilha (colunas numéricas e categóricas)', 'ML Clássico ou Rede Feedforward (MLP)'],
+            ['Imagens, fotos, vídeos, raio-X, detecção visual', 'CNN (Rede Neural Convolucional)'],
+            ['Sequência passo a passo, séries temporais simples', 'RNN (Rede Neural Recorrente)'],
+            ['Processar texto longo em paralelo com contexto distante', 'Transformer (Self-Attention)'],
+            ['Representar significado semântico em vetor numérico', 'Embeddings'],
+            ['Buscar por sentido/similaridade (não por palavra exata)', 'Busca Semântica com Embeddings'],
+            ['Gerar imagens inéditas refinando ruído aleatório', 'Modelos de Difusão'],
+            ['Dois modelos competindo (Gerador vs. Discriminador)', 'GAN (Rede Adversarial Generativa)'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 3 — Treinamento, Inferência e Tamanho de Modelo (Pág. 11)',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['Código/método matemático antes de receber dados', 'Algoritmo'],
+            ['Artefato salvo com pesos prontos após rodar nos dados', 'Modelo (ex.: model.tar.gz)'],
+            ['Ajustar pesos com dados históricos usando alta computação', 'Treinamento'],
+            ['Usar modelo já treinado em produção (pesos congelados)', 'Inferência'],
+            ['Raciocínio complexo, múltiplas tarefas e corpus amplo', 'LLM (Large Language Model)'],
+            ['Baixa latência, menor custo, dispositivo de borda / offline', 'SLM (Small Language Model)'],
+            ['Modelo pré-treinado em larga escala adaptável a várias tarefas', 'Foundation Model (FM)'],
+          ],
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'flashcards',
+            titulo: 'Exercício 1: Flashcards — Gatilhos Rápidos de Prova',
+            cards: [
+              {
+                tag: 'Gatilho 1',
+                frontTitle: 'Enunciado diz: "regras fixas" ou "fórmula exata sem histórico". O que marcar?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'IA por Regras / Sistema Determinístico (NÃO é ML)',
+                backContent:
+                  'Se não há aprendizado a partir de dados, não é Machine Learning — mesmo que automatize uma decisão inteligente.',
+              },
+              {
+                tag: 'Gatilho 2',
+                frontTitle: 'Enunciado diz: "modelo já treinado" respondendo usuários em produção. O que é?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'Inferência (Pesos Congelados)',
+                backContent:
+                  'Durante a inferência, os pesos não se alteram. Não confunda implantação (subir o endpoint) com inferência (executar a previsão).',
+              },
+              {
+                tag: 'Gatilho 3',
+                frontTitle: 'Enunciado diz: "sem internet / dispositivo de borda / menor custo". Qual modelo?',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'SLM (Small Language Model)',
+                backContent:
+                  'Modelos compactos (como a moto de entrega) entregam menor latência, menor custo por token e cabem em ambientes com recursos limitados.',
+              },
+              {
+                tag: 'Gatilho 4',
+                frontTitle: 'Enunciado diz: "buscar por significado / similaridade" em vez de palavra exata.',
+                frontSubtitle: 'Clique para virar',
+                backTitle: 'Embeddings (Representação Vetorial)',
+                backContent:
+                  'Embeddings convertem texto ou mídia em vetores numéricos onde conceitos semanticamente próximos ficam vizinhos no espaço vetorial.',
+              },
+            ],
+          },
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'match_pairs',
+            titulo: 'Exercício 2: Conecte o Gatilho do Enunciado à Resposta Certa',
+            pares: [
+              {
+                id: 'kw-1',
+                left: '"Descobrir grupos naturais sem rótulos prévios"',
+                right: 'Aprendizado Não Supervisionado',
+              },
+              {
+                id: 'kw-2',
+                left: '"Ganha pontos ao acertar e perde pontos ao errar"',
+                right: 'Aprendizado por Reforço',
+              },
+              {
+                id: 'kw-3',
+                left: '"Analisar fotos de peças ou radiografias médicas"',
+                right: 'CNN (Rede Neural Convolucional)',
+              },
+              {
+                id: 'kw-4',
+                left: '"Pré-treinado em escala e adaptável a várias tarefas"',
+                right: 'Foundation Model (FM)',
+              },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'e1-licao-6',
+      titulo: 'As 5 Pegadinhas que mais derrubam na AIF-C01',
+      objetivo:
+        'Ao final desta lição, você identificará e evitará as 5 armadilhas conceituais clássicas cobradas nas questões de cenário do Encontro 1.',
+      xpRecompensa: 140,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Atenção Redobrada aos Distratores da Prova',
+          conteudo:
+            'Mesmo quem domina a teoria perde pontos na certificação quando cai em falsas equivalências. Revise cada um dos 5 alertas abaixo antes de encarar o simulado do módulo.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 1: "Toda IA é ML" é FALSO',
+          conteudo:
+            'Sistemas baseados exclusivamente em regras fixas ("se atraso > 30 dias, bloquear") fazem parte da Inteligência Artificial clássica, mas NÃO são Machine Learning, pois não aprendem padrões a partir de dados. Lembre-se das Bonecas Russas: todo ML é IA, mas nem toda IA é ML.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 2: Implantação ≠ Inferência',
+          conteudo:
+            'Implantar (deploy) um modelo é colocá-lo disponível em um servidor ou endpoint; inferência é o ato de o modelo já implantado receber novos dados de entrada e gerar uma previsão ou resposta.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 3: Algoritmo é o método; Modelo é o resultado',
+          conteudo:
+            'Você NÃO implanta um "algoritmo vazio" para responder clientes finais — você executa o algoritmo sobre dados durante o treinamento e implanta o MODELO resultante (o conjunto de pesos aprendidos, como model.tar.gz).',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 4: Modelo menor (SLM) não é sempre pior',
+          conteudo:
+            'Na arquitetura AWS, escolher o maior LLM possível para tarefas simples (como classificar intenções ou extrair campos) desperdiça orçamento e aumenta a latência. Um SLM bem escolhido ou destilado é frequentemente a resposta mais arquiteturalmente correta.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 5: Dimensão do Embedding ≠ Número de Camadas da Rede',
+          conteudo:
+            'A dimensão de um embedding (ex.: 1.024 ou 1.536 números) mede o tamanho do vetor que representa o significado de um token ou texto — NÃO tem relação direta com a quantidade de camadas ocultas da rede neural.',
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'quiz',
+            questao: {
+              id: 'e1-l6-q1',
+              prompt:
+                'Um analista afirma: "Como nosso novo sistema de aprovação de crédito usa 40 regras fixas escritas em código (if/else) sem treinar em dados históricos, ele é um exemplo de Machine Learning clássico". Essa afirmação está correta?',
+              options: [
+                {
+                  id: 'a',
+                  text: 'Sim, pois qualquer código complexo de tomada de decisão é Machine Learning',
+                },
+                {
+                  id: 'b',
+                  text: 'Não: regras determinísticas fixas são IA simbólica/baseada em regras, mas não são Machine Learning',
+                },
+                {
+                  id: 'c',
+                  text: 'Sim, desde que as 40 regras rodem dentro do Amazon SageMaker AI',
+                },
+                {
+                  id: 'd',
+                  text: 'Não, porque regras fixas pertencem exclusivamente ao Deep Learning',
+                },
+              ],
+              correctOptionId: 'b',
+              explanation:
+                'Pegadinha clássica: nem toda IA é ML. Sistemas baseados apenas em regras fixas sem aprendizado por dados não são Machine Learning.',
+            },
+          },
+        },
+      ],
+    },
   ],
   simulado: [
     {
@@ -1022,6 +1378,186 @@ export const modulo1: Encontro = {
       correta: 0,
       explicacao:
         'SLMs (como Amazon Nova Micro ou modelos destilados de poucos bilhões de parâmetros) reduzem drasticamente latência, consumo de memória e custo por token, mantendo excelente precisão em tarefas bem delimitadas.',
+    },
+    {
+      id: 'e1-s11',
+      cenario:
+        'Uma operadora de saúde quer usar o histórico de atendimentos dos últimos 5 anos para estimar quanto tempo cada paciente ficará internado ao dar entrada no hospital.',
+      pergunta: 'Qual abordagem de Machine Learning melhor descreve esse problema?',
+      alternativas: [
+        'Aprendizado por reforço, pois o sistema aprende por tentativa e erro',
+        'Aprendizado supervisionado de regressão, pois há histórico rotulado e a saída é um número',
+        'Aprendizado não supervisionado, pois os dados não possuem alvo conhecido',
+        'Sistema baseado em regras determinísticas sem necessidade de dados históricos',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: o sistema aprende com histórico rotulado (tempo real de internação passado) para prever um valor numérico contínuo. Palavra-chave: "histórico", "estimar quanto".',
+    },
+    {
+      id: 'e1-s12',
+      cenario:
+        'Uma plataforma de streaming quer descobrir automaticamente grupos de usuários com gostos parecidos, sem definir categorias antecipadamente.',
+      pergunta: 'Que tipo de aprendizado atende a essa necessidade?',
+      alternativas: [
+        'Aprendizado supervisionado de classificação binária',
+        'Aprendizado autossupersionado para geração de vídeo',
+        'Aprendizado por reforço com recompensa financeira',
+        'Aprendizado não supervisionado (clustering)',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: não há rótulos ou categorias definidas antes da análise; o objetivo é agrupar usuários semelhantes naturalmente. Palavra-chave: "descobrir grupos".',
+    },
+    {
+      id: 'e1-s13',
+      cenario:
+        'Um robô de armazém aprende a desviar de obstáculos: ganha pontos quando chega ao destino sem colidir e perde pontos quando bate em uma prateleira.',
+      pergunta: 'Qual paradigma de aprendizado está sendo aplicado?',
+      alternativas: [
+        'Aprendizado supervisionado por regressão linear',
+        'Aprendizado não supervisionado por agrupamento',
+        'Aprendizado por reforço (Reinforcement Learning)',
+        'Sistema especialista baseado em regras fixas',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: um agente interage com o ambiente recebendo recompensas positivas e penalidades por tentativa e erro. Palavra-chave: "ganha pontos", "perde pontos".',
+    },
+    {
+      id: 'e1-s14',
+      cenario:
+        'Um escritório de advocacia utiliza um modelo já treinado em produção para analisar e resumir cada novo contrato enviado pelos clientes em tempo real.',
+      pergunta: 'Qual etapa do ciclo de vida do modelo está acontecendo no momento em que o contrato é resumido?',
+      alternativas: [
+        'Inferência — o modelo já treinado gera respostas com seus pesos congelados',
+        'Pré-treinamento autossupersionado em larga escala',
+        'Backpropagation com atualização contínua dos pesos',
+        'Seleção de algoritmo antes da coleta de dados',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: o modelo já está treinado e recebe dados inéditos (cada novo contrato) para gerar saída sem alterar os pesos. Palavra-chave: "já treinado", "cada contrato".',
+    },
+    {
+      id: 'e1-s15',
+      cenario:
+        'Após executar um treinamento no Amazon SageMaker com um algoritmo de classificação, a equipe de engenharia gera um arquivo contendo os pesos aprendidos para publicar em produção.',
+      pergunta: 'Como é chamado esse resultado final que será implantado no endpoint?',
+      alternativas: [
+        'Hiperparâmetro de taxa de aprendizado',
+        'Função de ativação ReLU',
+        'Modelo (artefato com os pesos aprendidos)',
+        'Corpus de pré-treinamento bruto',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: o algoritmo é o método aplicado durante o treino; o resultado salvo com os pesos prontos para implantar é o Modelo. Palavra-chave: "resultado", "implantar".',
+    },
+    {
+      id: 'e1-s16',
+      cenario:
+        'Uma empresa precisa rodar um assistente de texto em tablets de campo que operam frequentemente sem acesso à internet e com orçamento de computação bastante restrito.',
+      pergunta: 'Entre um LLM de centenas de bilhões de parâmetros e um SLM, qual escolha é mais adequada?',
+      alternativas: [
+        'Um LLM gigante na nuvem acessado apenas por chamadas síncronas',
+        'Substituir o assistente por um modelo K-Means de clustering',
+        'Um modelo de Difusão Latente para gerar imagens offline',
+        'Um Small Language Model (SLM), otimizado para menor custo e execução local/borda',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: SLMs têm menos parâmetros, consomem pouca memória e oferecem menor custo e viabilidade para operar offline em dispositivos de borda. Palavra-chave: "sem internet", "menor custo".',
+    },
+    {
+      id: 'e1-s17',
+      cenario:
+        'Uma equipe precisa resumir relatórios médicos longos em que palavras do início do documento influenciam diretamente a interpretação de termos no último parágrafo.',
+      pergunta: 'Por que a arquitetura Transformer supera uma RNN tradicional nesse cenário?',
+      alternativas: [
+        'Porque o Transformer usa Self-Attention para relacionar todas as palavras em paralelo, preservando contexto distante',
+        'Porque o Transformer lê uma palavra de cada vez sem usar embeddings',
+        'Porque o Transformer elimina completamente o uso de redes neurais e pesos',
+        'Porque o Transformer só aceita tabelas numéricas em colunas fixas',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: o mecanismo de Self-Attention conecta tokens distantes simultaneamente ("acende a luz da sala"), evitando o esquecimento sequencial das RNNs. Palavra-chave: "relação entre palavras".',
+    },
+    {
+      id: 'e1-s18',
+      cenario:
+        'Um portal de suporte técnico quer que o buscador encontre artigos relevantes mesmo quando o cliente digita "meu aparelho não liga" e o artigo oficial usa "falha na inicialização elétrica".',
+      pergunta: 'Qual conceito permite comparar o significado entre frases diferentes em vez de depender da palavra exata?',
+      alternativas: [
+        'Regressão logística binária',
+        'Filtro determinístico por regex',
+        'Embeddings (vetores numéricos de significado semântico)',
+        'Aprendizado por reforço em tempo real',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: Embeddings representam o significado de textos em vetores numéricos, permitindo buscar por proximidade/similaridade semântica. Palavra-chave: "significado", "similaridade".',
+    },
+    {
+      id: 'e1-s19',
+      cenario:
+        'Durante testes internos, um chatbot baseado em LLM inventou com total convicção um número de lei trabalhista que nunca existiu.',
+      pergunta: 'Qual fenômeno típico de modelos generativos ocorreu nessa resposta?',
+      alternativas: [
+        'Alucinação (Hallucination)',
+        'Overfitting de regressão linear',
+        'Desaparecimento de gradiente em CNN',
+        'Falha de tokenização numérica de tabelas',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: alucinação ocorre quando o modelo generativo produz uma afirmação plausível e confiante, porém factualmente falsa ou inexistente. Palavra-chave: "com confiança", "não existe".',
+    },
+    {
+      id: 'e1-s20',
+      cenario:
+        'Uma empresa quer automatizar o cálculo exato do imposto devido usando uma fórmula fixa definida em lei, sem margem para erro estatístico ou aprendizado por exemplos.',
+      pergunta: 'Qual é a solução mais indicada para esse requisito?',
+      alternativas: [
+        'Treinar uma rede neural profunda (Deep Learning) no Amazon SageMaker',
+        'Consultar um Large Language Model (LLM) no Amazon Bedrock a cada nota fiscal',
+        'Aplicar um algoritmo de clustering não supervisionado',
+        'Implementar código tradicional com regras determinísticas (sem ML)',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: quando existe uma fórmula fixa e o resultado precisa ser 100% exato e determinístico, não se deve usar ML nem IA Generativa — código tradicional por regras resolve melhor. Palavra-chave: "fórmula fixa", "exato".',
+    },
+    {
+      id: 'e1-s21',
+      cenario:
+        'Uma organização deseja adotar um único modelo base pré-treinado em escala massiva que possa ser adaptado rapidamente para resumir textos, responder perguntas e extrair entidades.',
+      pergunta: 'Que tipo de modelo atende a essa descrição?',
+      alternativas: [
+        'Um classificador binário XGBoost treinado do zero para cada tarefa',
+        'Um Foundation Model (FM)',
+        'Uma CNN exclusiva para detecção de bordas em imagens',
+        'Um motor de regras estáticas if/else',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: Foundation Models são pré-treinados em grandes volumes de dados e servem como base versátil para múltiplas tarefas distintas. Palavra-chave: "pré-treinado", "várias tarefas".',
+    },
+    {
+      id: 'e1-s22',
+      cenario:
+        'Uma indústria instala câmeras na esteira para fotografar placas eletrônicas e identificar automaticamente soldas defeituosas em imagens.',
+      pergunta: 'Qual arquitetura de rede neural foi projetada especialmente para esse tipo de dado visual?',
+      alternativas: [
+        'Rede Neural Recorrente (RNN) unidimensional',
+        'Rede Neural Convolucional (CNN)',
+        'Agrupamento K-Means de texto',
+        'Regressão Linear simples',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: CNNs (Redes Neurais Convolucionais) utilizam filtros espaciais otimizados para extrair padrões em imagens e dados visuais. Palavra-chave: "fotografa", "imagens".',
     },
   ],
 };

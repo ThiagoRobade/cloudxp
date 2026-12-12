@@ -1,5 +1,5 @@
 import { FaLightbulb } from 'react-icons/fa';
-import { FiAlertCircle, FiTable } from 'react-icons/fi';
+import { FiAlertCircle, FiImage, FiTable } from 'react-icons/fi';
 import type { BlocoConteudo } from '../../data/cursos';
 import { IsometricDiagram } from '../diagramas/IsometricDiagram';
 import { LessonViewer } from '../diagramas/LessonViewer';
@@ -52,7 +52,23 @@ export function ConteudoRenderer({ blocos }: ConteudoRendererProps) {
             );
 
           case 'imagem_placeholder':
-            if (!bloco.urlImagem) return null;
+            if (!bloco.urlImagem) {
+              return (
+                <figure
+                  key={index}
+                  className="bloco bloco--imagem"
+                  aria-label={`${bloco.legenda}: ${bloco.descricaoDiagrama}`}
+                >
+                  <div className="bloco__placeholder">
+                    <span className="bloco__placeholder-icon" aria-hidden="true">
+                      <FiImage size={24} />
+                    </span>
+                    <strong className="bloco__placeholder-title">{bloco.legenda}</strong>
+                    <p className="bloco__placeholder-desc">{bloco.descricaoDiagrama}</p>
+                  </div>
+                </figure>
+              );
+            }
             return (
               <figure
                 key={index}
