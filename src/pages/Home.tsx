@@ -70,7 +70,11 @@ export function Home() {
 
                   <span className="encontro-card__meta">
                     {isAvailable ? (
-                      `${total} ${total === 1 ? 'lição' : 'lições'}`
+                      `${total} ${total === 1 ? 'lição' : 'lições'} · 10q`
+                    ) : encontro.simulado?.length ? (
+                      <>
+                        <FiAward size={14} aria-hidden="true" /> Simulado {encontro.simulado.length}q
+                      </>
                     ) : (
                       <>
                         <FiClock size={14} aria-hidden="true" /> Em breve

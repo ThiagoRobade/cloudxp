@@ -37,6 +37,8 @@ export function EncontroPage() {
 
   const totalLicoes = encontro.licoes.length;
   const concluidasCount = encontro.licoes.filter((l) => completedLessons.includes(l.id)).length;
+  const allLessonsDone = totalLicoes === 0 || concluidasCount === totalLicoes;
+  const bestSim = simProgress?.best;
 
   const getStatus = (index: number, licaoId: string): LessonStatus => {
     if (completedLessons.includes(licaoId)) return 'concluida';
@@ -90,14 +92,12 @@ export function EncontroPage() {
       {totalLicoes === 0 ? (
         <section className="card module-trail__empty" role="status">
           <FiClock size={32} aria-hidden="true" />
-          <h2>Conteúdo em preparação</h2>
+          <h2>Lições interativas em expansão</h2>
           <p>
-            As lições interativas deste módulo serão publicadas em breve. Você já pode explorar o
-            Módulo 1 ou treinar nos simulados.
+            A teoria aprofundada deste módulo será publicada no próximo lote, mas o{' '}
+            <strong>Simulado Oficial de 10 Questões</strong> abaixo já está 100% disponível para
+            você treinar cenários reais da certificação AWS!
           </p>
-          <Link to="/" className="btn btn--secondary">
-            <FiArrowLeft size={18} aria-hidden="true" /> Voltar aos módulos
-          </Link>
         </section>
       ) : (
         <section aria-labelledby="licoes-encontro-heading">
@@ -165,66 +165,49 @@ export function EncontroPage() {
               );
             })}
           </div>
+        </section>
+      )}
 
-          {encontro.simulado && encontro.simulado.length > 0 && (() => {
-            const allLessonsDone = totalLicoes > 0 && concluidasCount === totalLicoes;
-            const bestSim = simProgress?.best;
-
-            return (
-              <section
-                className={`card checkpoint-card ${
-                  allLessonsDone ? 'checkpoint-card--unlocked' : 'checkpoint-card--locked'
-                }`}
-                aria-labelledby="checkpoint-final-title"
-              >
-                <div className="checkpoint-card__info">
-                  <span className="checkpoint-card__icon" aria-hidden="true">
-                    {allLessonsDone ? <FiAward size={26} /> : <FiLock size={24} />}
-                  </span>
-                  <div>
-                    <span className="badge">
-                      {allLessonsDone ? 'Liberado' : `Conclua ${concluidasCount}/${totalLicoes} lições`}
-                    </span>
-                    <h3 id="checkpoint-final-title" className="checkpoint-card__title">
-                      Checkpoint Final: Simulado de {encontro.simulado.length} Questões
-                    </h3>
-                    <p className="checkpoint-card__desc">
-                      {allLessonsDone
-                        ? 'Teste seus conhecimentos com cenários práticos no estilo da certificação AWS.'
-                        : 'Conclua 100% das lições deste módulo para desbloquear o simulado final.'}
-                      {bestSim && (
-                        <>
-                          {' '}
-                          <strong>
-                            Melhor nota: {bestSim.correct}/{bestSim.total} ({bestSim.percentage}%).
-                          </strong>
-                        </>
-                      )}
-                    </p>
-                  </div>
-                </div>
-
-                {allLessonsDone ? (
-                  <Link
-                    to={`/encontro/${encontro.id}/simulado`}
-                    className="btn btn--primary btn--large checkpoint-card__btn"
-                  >
-                    {bestSim ? 'Refazer Simulado' : 'Iniciar Simulado'}
-                    <FiArrowRight size={20} aria-hidden="true" />
-                  </Link>
-                ) : (
-                  <button
-                    type="button"
-                    className="btn btn--secondary btn--large checkpoint-card__btn"
-                    disabled
-                    aria-label="Iniciar Simulado bloqueado até concluir todas as lições"
-                  >
-                    <FiLock size={18} aria-hidden="true" /> Iniciar Simulado
-                  </button>
+      {encontro.simulado && encontro.simulado.length > 0 && (
+        <section
+          className="card checkpoint-card checkpoint-card--unlocked"
+          aria-labelledby="checkpoint-final-title"
+        >
+          <div className="checkpoint-card__info">
+            <span className="checkpoint-card__icon" aria-hidden="true">
+              <FiAward size={26} />
+            </span>
+            <div>
+              <span className="badge">
+                {allLessonsDone
+                  ? 'Checkpoint Liberado'
+                  : `Prática Liberada · ${concluidasCount}/${totalLicoes} lições concluídas`}
+              </span>
+              <h3 id="checkpoint-final-title" className="checkpoint-card__title">
+                Checkpoint Final: Simulado de {encontro.simulado.length} Questões
+              </h3>
+              <p className="checkpoint-card__desc">
+                Teste seus conhecimentos com {encontro.simulado.length} cenários práticos baseados
+                na documentação oficial e no estilo da certificação AWS.
+                {bestSim && (
+                  <>
+                    {' '}
+                    <strong>
+                      Melhor nota: {bestSim.correct}/{bestSim.total} ({bestSim.percentage}%).
+                    </strong>
+                  </>
                 )}
-              </section>
-            );
-          })()}
+              </p>
+            </div>
+          </div>
+
+          <Link
+            to={`/encontro/${encontro.id}/simulado`}
+            className="btn btn--primary btn--large checkpoint-card__btn"
+          >
+            {bestSim ? 'Refazer Simulado' : 'Iniciar Simulado'}
+            <FiArrowRight size={20} aria-hidden="true" />
+          </Link>
         </section>
       )}
     </div>
