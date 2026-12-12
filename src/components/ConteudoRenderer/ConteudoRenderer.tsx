@@ -69,19 +69,25 @@ export function ConteudoRenderer({ blocos }: ConteudoRendererProps) {
                 </figure>
               );
             }
+            const resolvedSrc = bloco.urlImagem.startsWith('http')
+              ? bloco.urlImagem
+              : `${import.meta.env.BASE_URL}${bloco.urlImagem.replace(/^\/+/, '')}`;
             return (
               <figure
                 key={index}
-                className="bloco bloco--imagem"
+                className="bloco bloco--imagem bloco--imagem-loaded"
                 aria-label={`${bloco.legenda}: ${bloco.descricaoDiagrama}`}
               >
                 <img
-                  src={bloco.urlImagem}
+                  src={resolvedSrc}
                   alt={bloco.descricaoDiagrama}
                   className="bloco__img"
                   loading="lazy"
                 />
-                <figcaption className="bloco__placeholder-desc">{bloco.legenda}</figcaption>
+                <figcaption className="bloco__img-caption">
+                  <strong>{bloco.legenda}</strong>
+                  <span>{bloco.descricaoDiagrama}</span>
+                </figcaption>
               </figure>
             );
 

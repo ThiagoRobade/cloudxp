@@ -7,7 +7,7 @@ export const modulo3: Encontro = {
       'Domine as três famílias de Machine Learning — Regressão, Classificação e Clustering — e algoritmos como Regressão Linear, Árvores de Decisão, K-NN, XGBoost e K-means.',
     icone: 'FiSliders',
     corDestaque: '#1E8E3E',
-    totalLicoes: 4,
+    totalLicoes: 6,
     licoes: [
       {
         id: 'e3-licao-1',
@@ -20,7 +20,27 @@ export const modulo3: Encontro = {
             tipo: 'texto',
             titulo: 'Aprendizado a partir de dados',
             conteudo:
-              'Em vez de programar regras explícitas, o computador identifica padrões em dados históricos e aprende a tomar decisões — resolvendo problemas onde regras manuais seriam inviáveis.',
+              'Em vez de programar regras explícitas, o computador identifica padrões em dados históricos e aprende a tomar decisões — resolvendo problemas onde regras manuais seriam inviáveis. Na programação tradicional, fornecemos regras + dados para obter respostas; no Machine Learning, fornecemos dados + respostas para gerar um modelo. Ainda assim, lembre-se da diretriz arquitetural da AWS: se uma regra simples e exata resolve o problema, talvez você nem precise de ML.',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Mapa do Módulo 3: Três Perguntas, Três Famílias de Machine Learning',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 2): Regressão ("Quanto?"), Classificação ("Qual categoria?") e Clustering ("Quem se parece com quem?").',
+            urlImagem: 'slides/m3/slide-2.jpg',
+          },
+          {
+            tipo: 'analogia',
+            titulo: 'A Fruta Madura + Pão Pronto ou Massa na Pilha AWS',
+            conteudo:
+              'Ninguém lhe entregou uma fórmula matemática para saber se uma fruta está madura: você viu dezenas delas e aprendeu o padrão — isso é Machine Learning. Na AWS, quanto menos experiência em ML sua equipe tem, mais alto na pilha você escolhe: Serviços de IA prontos (Rekognition, Comprehend) são o pão pronto; o Amazon SageMaker Canvas (sem código, interface visual) é a mistura pronta; e o SageMaker AI com algoritmos integrados (Linear Learner, XGBoost, k-NN, K-Means) é fazer a massa sob medida.',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Técnicas de ML na Pilha AWS: Serviços de IA, SageMaker Canvas e SageMaker AI',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 8) comparando serviços pré-treinados, SageMaker Canvas (no-code) e algoritmos built-in do SageMaker AI.',
+            urlImagem: 'slides/m3/slide-8.jpg',
           },
           {
             tipo: 'diagrama_interativo',
@@ -168,9 +188,16 @@ export const modulo3: Encontro = {
           },
           {
             tipo: 'analogia',
-            titulo: 'Intuição da Regressão Linear: a reta que melhor resume os dados',
+            titulo: 'Régua × Fluxograma: Regressão Linear vs. Árvore de Decisão',
             conteudo:
-              'Imagine prever o preço de um imóvel pela área em m². A Regressão Linear traça a reta que passa o mais próximo possível de todos os pontos: ela resume quanto cada metro quadrado adiciona, em média, ao valor.',
+              'A Regressão Linear é uma régua: simples, rápida, interpretável e excelente quando a relação entre as variáveis acompanha uma reta (por exemplo, preço proporcional à área em m²). Já a Árvore de Decisão funciona como um fluxograma ("se for centro E tiver garagem..."), capturando curvas e regras condicionais — mas cuidado: uma árvore profunda demais decora o conjunto de treino e sofre Overfitting (99% no treino e 70% em dados novos).',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Regressão na Prática: Linear, Árvore de Decisão e Overfitting',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 4) contrastando Regressão Linear (régua) e Árvore de Decisão (fluxograma).',
+            urlImagem: 'slides/m3/slide-4.jpg',
           },
           {
             tipo: 'texto',
@@ -327,7 +354,27 @@ export const modulo3: Encontro = {
             tipo: 'destaque',
             titulo: 'O Limiar (Intervalo) de Decisão na Classificação Binária',
             conteudo:
-              'O limiar define a partir de qual probabilidade o modelo marca como positivo: limiar mais BAIXO = modelo mais sensível (gera mais alarmes falsos); limiar mais ALTO = modelo mais conservador (pode deixar passar casos importantes).',
+              'O limiar define a partir de qual probabilidade o modelo marca como positivo (0,5 por padrão): limiar mais BAIXO = modelo mais sensível (captura mais casos reais, mas gera mais alarmes falsos); limiar mais ALTO = modelo mais conservador (menos alarmes falsos, mas pode deixar passar casos críticos).',
+          },
+          {
+            tipo: 'analogia',
+            titulo: 'O Alarme de Casa e a Pescaria (Precisão × Recall)',
+            conteudo:
+              'Pense no limiar como a sensibilidade de um alarme residencial: limiar baixo dispara até com o gato (alarmes falsos); limiar alto deixa o ladrão passar. Para medir o resultado, pense numa pescaria: Precisão é quanto do que veio na rede realmente é peixe; Recall é quanto de todos os peixes do lago você conseguiu pescar.',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Classificação Binária, Multiclasse, K-NN, XGBoost e Limiar de Decisão',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 5) com a analogia do Alarme de Casa para o limiar de classificação.',
+            urlImagem: 'slides/m3/slide-5.jpg',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Como Medir um Modelo: MAE, RMSE, R², Precisão, Recall, F1 e Overfitting',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 7) resumindo métricas de regressão e classificação com a analogia da Pescaria.',
+            urlImagem: 'slides/m3/slide-7.jpg',
           },
           {
             tipo: 'diagrama_interativo',
@@ -442,9 +489,16 @@ export const modulo3: Encontro = {
           },
           {
             tipo: 'analogia',
-            titulo: 'K-means e o papel dos Centróides',
+            titulo: 'Rodinhas na Festa: K-means, Centróides e Normalização',
             conteudo:
-              'O K-means divide os dados em K grupos. Pense em cada centróide como o "ponto central" de uma mesa: cada observação senta junto ao centróide mais próximo, e você escolhe quantas mesas (K) deseja formar.',
+              'Em uma festa, as pessoas se juntam em rodinhas por afinidade sem ninguém mandar. O K-means descobre essas K rodinhas (cada uma com um centróide), mas os grupos não nascem com nome — o analista precisa interpretá-los! Antes de rodar, normalize sempre as variáveis: se renda vai de 1.000 a 50.000 e idade de 18 a 80, a renda dominará a distância euclidiana.',
+          },
+          {
+            tipo: 'imagem_placeholder',
+            legenda: 'Clustering e K-means: Centróides, Escolha do K e Normalização de Escala',
+            descricaoDiagrama:
+              'Slide oficial do Encontro 3 (pág. 6) explicando Clustering não supervisionado e a analogia das Rodinhas na Festa.',
+            urlImagem: 'slides/m3/slide-6.jpg',
           },
           {
             tipo: 'diagrama_interativo',
@@ -572,6 +626,145 @@ export const modulo3: Encontro = {
                 explanation:
                   'Como o K-means mede distâncias até os centróides, ele é sensível à escala das variáveis; além disso, funciona melhor com grupos regulares e requer interpretação dos grupos.',
               },
+            },
+          },
+        ],
+      },
+      {
+        id: 'e3-licao-5',
+        titulo: 'A Bússola da Prova: Palavras-chave de Técnicas de ML',
+        objetivo:
+          'Ao final desta lição, você reconhecerá instantaneamente os gatilhos de texto que apontam para Regressão, Classificação, K-NN, XGBoost, K-means, Métricas e SageMaker Canvas.',
+        xpRecompensa: 160,
+        blocos: [
+          {
+            tipo: 'texto',
+            titulo: 'Decodificando Enunciados de Machine Learning na AIF-C01',
+            conteudo:
+              'Primeiro olhe qual saída o cenário pede (número, categoria ou grupos sem rótulo); depois identifique restrições de interpretabilidade, escala ou experiência em código. As três tabelas oficiais abaixo cobrem os gatilhos mais cobrados do Encontro 3.',
+          },
+          {
+            tipo: 'tabela_dados',
+            titulo: 'Tabela 1 — Regressão, Classificação e Limiar',
+            colunas: ['Se o enunciado diz...', 'Pense em...'],
+            linhas: [
+              ['"prever quanto", "estimar o valor", "preço"', 'Regressão'],
+              ['"relação linear", "simples de explicar"', 'Regressão linear'],
+              ['"regras condicionais", "se... então", "fácil de visualizar"', 'Árvore de decisão'],
+              ['"sim ou não", "duas classes"', 'Classificação binária'],
+              ['"três ou mais categorias", "qual tipo"', 'Classificação multiclasse'],
+              ['"mais sensível", "não deixar passar"', 'Baixar o limiar'],
+              ['"menos alarmes falsos", "mais conservador"', 'Subir o limiar'],
+            ],
+          },
+          {
+            tipo: 'tabela_dados',
+            titulo: 'Tabela 2 — Algoritmos e Clustering',
+            colunas: ['Se o enunciado diz...', 'Pense em...'],
+            linhas: [
+              ['"vizinhos mais próximos", "rótulos" + K', 'K-NN'],
+              ['"dados tabulares", "alta precisão", "boosting"', 'XGBoost'],
+              ['"ordenar por relevância", "resultados de busca"', 'Ranking (XGBoost)'],
+              ['"sem rótulos", "segmentar", "descobrir grupos"', 'Clustering'],
+              ['"K grupos", "centróide"', 'K-means'],
+              ['"escalas diferentes", "uma variável domina"', 'Normalizar'],
+              ['"definido antes do treino"', 'Hiperparâmetro'],
+            ],
+          },
+          {
+            tipo: 'tabela_dados',
+            titulo: 'Tabela 3 — Avaliação e Ferramentas AWS',
+            colunas: ['Se o enunciado diz...', 'Pense em...'],
+            linhas: [
+              ['"erro médio em reais", "erro de previsão"', 'MAE / RMSE'],
+              ['"não pode deixar passar casos"', 'Recall'],
+              ['"não pode dar alarme falso"', 'Precisão'],
+              ['"classes desbalanceadas"', 'Não confiar só na acurácia'],
+              ['"ótimo no treino, ruim em produção"', 'Overfitting'],
+              ['"sem código", "interface visual", "analista"', 'Amazon SageMaker Canvas'],
+            ],
+          },
+          {
+            tipo: 'exercicio_visual',
+            exercicio: {
+              variante: 'match_pairs',
+              titulo: 'Exercício 1: Associe o Gatilho de Prova à Técnica Ideal',
+              pares: [
+                { id: 'e3kw-1', left: '"Ordenar produtos mais relevantes no topo da busca"', right: 'Ranking com XGBoost' },
+                { id: 'e3kw-2', left: '"Sem programação, interface visual para gerente de vendas"', right: 'Amazon SageMaker Canvas' },
+                { id: 'e3kw-3', left: '"Acerta 99% no treino e apenas 70% em dados novos"', right: 'Overfitting' },
+                { id: 'e3kw-4', left: '"Renda de 1.000–50.000 e idade de 18–80 antes do K-means"', right: 'Normalizar escalas' },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        id: 'e3-licao-6',
+        titulo: 'As 6 Pegadinhas que mais derrubam em Técnicas de ML',
+        objetivo:
+          'Ao final desta lição, você evitará os 6 erros clássicos entre K-NN vs. K-means, Regressão Logística, limiar de decisão, acurácia em classes raras e XGBoost.',
+        xpRecompensa: 140,
+        blocos: [
+          {
+            tipo: 'texto',
+            titulo: 'Armadilhas Clássicas que Dão Pontos Fáceis a Quem Conhece',
+            conteudo:
+              'Os nomes de alguns algoritmos clássicos induzem candidatos apressados ao erro. Fixe estes 6 alertas antes de fazer o simulado do Módulo 3.',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 1: K-NN é supervisionado; K-means é clustering. Os dois têm "K"!',
+            conteudo:
+              'K-NN exige dados rotulados para classificar novos pontos pelos K vizinhos mais próximos. K-means NÃO usa rótulos e descobre K agrupamentos em torno de centróides.',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 2: Regressão Logística é CLASSIFICAÇÃO, apesar do nome',
+            conteudo:
+              'Embora carregue a palavra "Regressão" no nome histórico, a Regressão Logística estima a probabilidade de pertinência a classes (ex.: fraude vs. legítima) — é um algoritmo de classificação.',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 3: Limiar mais baixo = mais positivos e mais alarmes falsos',
+            conteudo:
+              'Reduzir o threshold aumenta a sensibilidade (Recall), capturando mais casos reais ao custo de elevar Falsos Positivos.',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 4: Acurácia alta engana quando a classe positiva é rara',
+            conteudo:
+              'Em uma base com 0,5% de fraudes, um modelo inútil que sempre prevê "não fraude" atinge 99,5% de acurácia com Recall igual a 0%.',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 5: XGBoost faz classificação, regressão e ranking',
+            conteudo:
+              'Não limite o XGBoost apenas à classificação: ele é campeão em dados tabulares tanto para prever categorias quanto para prever valores numéricos e ordenar resultados (ranking).',
+          },
+          {
+            tipo: 'destaque',
+            titulo: 'Pegadinha 6: Os grupos do K-means não vêm com nome',
+            conteudo:
+              'O K-means devolve apenas "Cluster 0", "Cluster 1", etc. Cabe ao analista inspecionar as características de cada grupo para dar significado de negócio a eles.',
+          },
+          {
+            tipo: 'exercicio_visual',
+            exercicio: {
+              variante: 'drag_and_drop',
+              titulo: 'Exercício 1: Separe as Pegadinhas — K-NN vs. K-means vs. XGBoost',
+              instrucao: 'Arraste cada característica para o algoritmo correto.',
+              categorias: [
+                { id: 'knn', titulo: 'K-NN (Supervisionado)' },
+                { id: 'kmeans', titulo: 'K-means (Não Supervisionado)' },
+                { id: 'xgboost', titulo: 'XGBoost (Gradient Boosting)' },
+              ],
+              itens: [
+                { id: 'm3p-1', texto: 'Decide o rótulo pela maioria dos K vizinhos rotulados mais próximos', categoriaCorretaId: 'knn' },
+                { id: 'm3p-2', texto: 'Cria K grupos sem rótulos prévios ao redor de centróides', categoriaCorretaId: 'kmeans' },
+                { id: 'm3p-3', texto: 'Árvores em sequência onde cada nova árvore corrige erros da anterior', categoriaCorretaId: 'xgboost' },
+                { id: 'm3p-4', texto: 'Os clusters gerados exigem interpretação humana para receber nome', categoriaCorretaId: 'kmeans' },
+              ],
             },
           },
         ],
@@ -712,6 +905,186 @@ export const modulo3: Encontro = {
         correta: 0,
         explicacao:
           'O K-means segue 5 passos (definir K, posições iniciais, atribuir pontos, atualizar centróides e repetir até estabilizar) e é sensível à escolha de K e à escala das variáveis.',
+      },
+      {
+        id: 'e3-s11',
+        cenario:
+          'Uma imobiliária quer estimar o preço de venda de imóveis a partir de área, bairro e número de quartos, usando o histórico de vendas realizadas.',
+        pergunta: 'Qual técnica de Machine Learning deve ser utilizada?',
+        alternativas: [
+          'Classificação binária',
+          'Regressão',
+          'Clustering com K-means',
+          'Ranking',
+        ],
+        correta: 1,
+        explicacao:
+          'Por quê: a saída prevista é um valor numérico contínuo baseado em histórico rotulado. Palavra-chave: "estimar o preço".',
+      },
+      {
+        id: 'e3-s12',
+        cenario:
+          'Um banco prefere bloquear mais transações suspeitas de fraude, mesmo que isso gere alguns alarmes falsos para análise.',
+        pergunta: 'O que deve ser ajustado no classificador binário de fraude?',
+        alternativas: [
+          'Aumentar o K do K-means',
+          'Aumentar o limiar de decisão',
+          'Trocar por regressão linear',
+          'Diminuir o limiar de decisão',
+        ],
+        correta: 3,
+        explicacao:
+          'Por quê: diminuir o limiar torna o classificador mais sensível, bloqueando mais suspeitas mesmo elevando alarmes falsos. Palavra-chave: "bloquear mais".',
+      },
+      {
+        id: 'e3-s13',
+        cenario:
+          'Um help desk corporativo quer encaminhar automaticamente cada ticket recebido para financeiro, técnico ou comercial com base no texto.',
+        pergunta: 'Qual técnica de classificação resolve esse cenário?',
+        alternativas: [
+          'Classificação multiclasse',
+          'Classificação binária',
+          'Regressão',
+          'Clustering',
+        ],
+        correta: 0,
+        explicacao:
+          'Por quê: existem três categorias conhecidas e mutuamente exclusivas. Palavra-chave: "financeiro, técnico ou comercial".',
+      },
+      {
+        id: 'e3-s14',
+        cenario:
+          'Uma rede de lojas quer dividir seus clientes em cinco perfis de compra, mas não existe nenhuma categoria prévia nos dados.',
+        pergunta: 'Qual algoritmo atende corretamente a esse cenário?',
+        alternativas: [
+          'K-NN',
+          'XGBoost',
+          'K-means',
+          'Regressão linear',
+        ],
+        correta: 2,
+        explicacao:
+          'Por quê: sem rótulos e buscando K = 5 grupos, usa-se K-means (K-NN é a armadilha supervisionada). Palavra-chave: "nenhuma categoria prévia".',
+      },
+      {
+        id: 'e3-s15',
+        cenario:
+          'Uma operadora tem dados em tabela de 2 milhões de clientes, com a informação histórica de quem cancelou, e busca a maior precisão possível para prever cancelamentos.',
+        pergunta: 'Qual técnica é a mais indicada para dados tabulares com foco em máxima precisão?',
+        alternativas: [
+          'XGBoost',
+          'K-means',
+          'Regressão linear',
+          'Ranking',
+        ],
+        correta: 0,
+        explicacao:
+          'Por quê: dados tabulares rotulados que exigem alta precisão preditiva são o ponto forte do XGBoost. Palavra-chave: "maior precisão".',
+      },
+      {
+        id: 'e3-s16',
+        cenario:
+          'Um modelo de triagem hospitalar para uma doença grave não pode deixar pacientes doentes passarem sem alerta.',
+        pergunta: 'Qual métrica de classificação deve ser priorizada?',
+        alternativas: [
+          'Acurácia',
+          'Precisão',
+          'RMSE',
+          'Recall',
+        ],
+        correta: 3,
+        explicacao:
+          'Por quê: Recall mede quantos dos casos positivos reais o modelo conseguiu detectar. Palavra-chave: "não pode deixar passar".',
+      },
+      {
+        id: 'e3-s17',
+        cenario:
+          'Um analista quer prever o consumo de energia de amanhã com um modelo simples, rápido e fácil de explicar, sabendo que a relação com a temperatura é quase uma reta.',
+        pergunta: 'Qual técnica oferece a melhor combinação de simplicidade e aderência?',
+        alternativas: [
+          'Regressão linear',
+          'K-means',
+          'Classificação binária',
+          'Ranking com XGBoost',
+        ],
+        correta: 0,
+        explicacao:
+          'Por quê: saída numérica + relação linear + alta interpretabilidade apontam diretamente para Regressão Linear. Palavra-chave: "quase uma reta".',
+      },
+      {
+        id: 'e3-s18',
+        cenario:
+          'Um e-commerce quer garantir que os produtos mais relevantes para a intenção do usuário apareçam no topo dos resultados de busca.',
+        pergunta: 'Qual técnica de ML resolve esse problema?',
+        alternativas: [
+          'K-means',
+          'Ranking com XGBoost',
+          'Regressão linear',
+          'Classificação binária',
+        ],
+        correta: 1,
+        explicacao:
+          'Por quê: ordenar itens por relevância caracteriza um problema de Ranking, suportado pelo XGBoost. Palavra-chave: "no topo".',
+      },
+      {
+        id: 'e3-s19',
+        cenario:
+          'Um classificador K-NN configurado com K = 1 muda sua decisão por causa de um único ponto ruidoso isolado no conjunto de treino.',
+        pergunta: 'O que deve ser feito para estabilizar as previsões?',
+        alternativas: [
+          'Trocar por K-means',
+          'Reduzir os dados de treino',
+          'Aumentar o K para um valor equilibrado',
+          'Subir o limiar para 0,9',
+        ],
+        correta: 2,
+        explicacao:
+          'Por quê: K muito pequeno (como K = 1) torna o K-NN excessivamente sensível a ruído; aumentar K suaviza a fronteira de decisão. Palavra-chave: "K = 1", "ruidoso".',
+      },
+      {
+        id: 'e3-s20',
+        cenario:
+          'Uma árvore de decisão muito profunda acerta 99% dos exemplos no conjunto de treinamento, mas apenas 70% em dados novos.',
+        pergunta: 'Qual fenômeno está ocorrendo nesse modelo?',
+        alternativas: [
+          'Underfitting',
+          'Overfitting',
+          'Limiar alto demais',
+          'K grande demais',
+        ],
+        correta: 1,
+        explicacao:
+          'Por quê: desempenho excelente no treino e ruim em dados inéditos indica que a árvore decorou o treino (Overfitting). Palavra-chave: "muito profunda".',
+      },
+      {
+        id: 'e3-s21',
+        cenario:
+          'Uma gerente de vendas sem experiência em programação quer criar um modelo de previsão de vendas usando uma interface visual na AWS.',
+        pergunta: 'Qual serviço AWS foi projetado especificamente para esse perfil?',
+        alternativas: [
+          'Amazon Rekognition',
+          'Amazon Comprehend',
+          'Amazon SageMaker Canvas',
+          'Amazon Mechanical Turk',
+        ],
+        correta: 2,
+        explicacao:
+          'Por quê: o SageMaker Canvas permite criar modelos de ML tabular sem escrever código, por meio de interface visual. Palavra-chave: "sem programação", "interface visual".',
+      },
+      {
+        id: 'e3-s22',
+        cenario:
+          'Antes de executar o algoritmo K-means, a equipe nota que a renda varia de 1.000 a 50.000 enquanto a idade varia de 18 a 80.',
+        pergunta: 'Qual etapa de preparação de dados é indispensável antes do agrupamento?',
+        alternativas: [
+          'Aumentar o valor de K',
+          'Adicionar rótulos manuais aos clientes',
+          'Trocar o algoritmo por XGBoost',
+          'Colocar as variáveis na mesma escala (normalização)',
+        ],
+        correta: 3,
+        explicacao:
+          'Por quê: sem normalizar, a variável renda dominaria completamente o cálculo de distância euclidiana. Palavra-chave: escalas muito diferentes.',
       },
     ],
   };

@@ -1,15 +1,16 @@
 .flashcard {
-  perspective: 1000px;
+  perspective: 1200px;
   width: 100%;
-  min-height: 230px;
+  height: 100%;
   cursor: pointer;
   border-radius: var(--radius-lg);
 }
 
 .flashcard__inner {
-  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
   width: 100%;
-  min-height: 230px;
+  height: 100%;
   transform-style: preserve-3d;
   transition: transform 280ms ease;
 }
@@ -19,19 +20,22 @@
 }
 
 .flashcard__face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
+  gap: var(--space-3);
+  min-height: 240px;
   padding: var(--space-5);
   border-radius: var(--radius-lg);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   background-color: var(--bg-surface);
   box-shadow: var(--shadow-sm);
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .flashcard:hover .flashcard__face {
@@ -45,33 +49,42 @@
 }
 
 .flashcard__title {
-  margin: var(--space-2) 0;
-  font-size: 1.35rem;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .flashcard__subtitle {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
 }
 
 .flashcard__back-label {
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 700;
+  line-height: 1.35;
   color: var(--aws-blue);
 }
 
 .flashcard__content {
-  margin: var(--space-2) 0;
+  margin: 0;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.94rem;
+  line-height: 1.65;
 }
 
 .flashcard__hint {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.85rem;
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
 }

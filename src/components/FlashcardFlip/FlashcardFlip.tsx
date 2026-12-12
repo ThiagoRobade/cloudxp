@@ -42,9 +42,11 @@ export function FlashcardFlip({
         <div className="flashcard__face flashcard__face--front">
           <span className="badge">{tag}</span>
           <h3 className="flashcard__title">{frontTitle}</h3>
-          {frontSubtitle && <p className="flashcard__subtitle">{frontSubtitle}</p>}
+          {frontSubtitle && frontSubtitle.trim().toLowerCase() !== 'clique para virar' && (
+            <p className="flashcard__subtitle">{frontSubtitle}</p>
+          )}
           <span className="flashcard__hint">
-            <FiRotateCw size={16} aria-hidden="true" />
+            <FiRotateCw size={15} aria-hidden="true" />
             Clique para ver a resposta
           </span>
         </div>

@@ -38,7 +38,8 @@ export const modulo1: Encontro = {
           tipo: 'imagem_placeholder',
           legenda: 'Diagrama das Bonecas Russas: IA > ML > Deep Learning > IA Generativa',
           descricaoDiagrama:
-            'Aqui deve entrar o diagrama de círculos concêntricos do Encontro 1 (pág. 2) mostrando a hierarquia IA > Machine Learning > Deep Learning > IA Generativa, com um exemplo prático em cada camada.',
+            'Hierarquia concêntrica do Encontro 1 (pág. 2): IA > Machine Learning > Deep Learning > IA Generativa, com exemplos práticos em cada nível.',
+          urlImagem: 'slides/m1/slide-2.jpg',
         },
         {
           tipo: 'analogia',
@@ -127,7 +128,8 @@ export const modulo1: Encontro = {
           tipo: 'imagem_placeholder',
           legenda: 'Tabela Visual: Os 3 Tipos de Aprendizado de Máquina (+ Autossupersionado)',
           descricaoDiagrama:
-            'Aqui deve entrar a tabela do Encontro 1 (pág. 4) comparando Supervisionado (estudar com gabarito), Não Supervisionado (organizar gaveta juntando o parecido), Por Reforço (adestrar cachorro com petisco) e Autossupersionado (o próprio texto gera o rótulo).',
+            'Comparativo visual do Encontro 1 (pág. 4): Supervisionado, Não Supervisionado, Por Reforço e Autossupersionado.',
+          urlImagem: 'slides/m1/slide-4.jpg',
         },
         {
           tipo: 'tabela_dados',
@@ -326,7 +328,8 @@ export const modulo1: Encontro = {
           tipo: 'imagem_placeholder',
           legenda: 'Tabela Comparativa de Arquiteturas de Redes Neurais (Feedforward, CNN, RNN, Transformer)',
           descricaoDiagrama:
-            'Aqui deve entrar a tabela comparativa de arquiteturas do Encontro 1 (pág. 5): Feedforward, CNN, RNN e Transformer, com as colunas "Melhor para" e "Para lembrar".',
+            'Comparativo oficial do Encontro 1 (pág. 5): Feedforward, CNN, RNN e Transformer, com as colunas "Melhor para" e "Para lembrar".',
+          urlImagem: 'slides/m1/slide-5.jpg',
         },
         {
           tipo: 'destaque',
@@ -593,7 +596,8 @@ export const modulo1: Encontro = {
           tipo: 'imagem_placeholder',
           legenda: 'Cards Conceituais: Algoritmo, Treinamento, Modelo e Inferência',
           descricaoDiagrama:
-            'Aqui devem entrar os 4 cards do Encontro 1 (pág. 6) ligando: Algoritmo (como você estuda) → Treinamento (o semestre) → Modelo (o conhecimento que ficou) → Inferência (a prova — pesos não mudam).',
+            'Fluxo visual do Encontro 1 (pág. 6): Algoritmo (como você estuda) → Treinamento (o semestre) → Modelo (o conhecimento que ficou) → Inferência (a prova — pesos não mudam).',
+          urlImagem: 'slides/m1/slide-6.jpg',
         },
         {
           tipo: 'texto',
@@ -826,9 +830,17 @@ export const modulo1: Encontro = {
         },
         {
           tipo: 'imagem_placeholder',
-          legenda: 'Comparativo Visual: LLM (Caminhão) vs. SLM (Moto) + Mecanismo Self-Attention',
+          legenda: 'Comparativo Visual: LLMs vs. SLMs (Caminhão vs. Moto de Entrega)',
           descricaoDiagrama:
-            'Aqui devem entrar os esquemas visuais do Encontro 1 (págs. 7 e 8) ilustrando LLM vs. SLM (caminhão vs. moto de entrega) e o mapa de atenção paralela do Transformer vs. leitura sequencial da RNN.',
+            'Slide oficial do Encontro 1 (pág. 7) contrastando Large Language Models e Small Language Models em capacidade, latência e custo.',
+          urlImagem: 'slides/m1/slide-7.jpg',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Transformers, Self-Attention e Embeddings na Prática',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 1 (pág. 8) detalhando o paralelismo do Transformer ("acende a luz da sala") e vetores de significado (Embeddings).',
+          urlImagem: 'slides/m1/slide-8.jpg',
         },
         {
           tipo: 'destaque',

@@ -7,7 +7,7 @@ export const modulo2: Encontro = {
     'Domine Amazon Titan Embeddings (texto e multimodal), estratégias oficiais de chunking no Bedrock Knowledge Bases, rotulagem com SageMaker Ground Truth e bancos vetoriais (OpenSearch Serverless, Aurora pgvector e índices HNSW).',
   icone: 'FiLayers',
   corDestaque: '#1A73E8',
-  totalLicoes: 4,
+  totalLicoes: 6,
   licoes: [
     {
       id: 'e2-licao-1',
@@ -21,6 +21,26 @@ export const modulo2: Encontro = {
           titulo: 'O que são Embeddings e Por Que a Busca por Palavra-Chave Falha',
           conteudo:
             'Motores tradicionais de busca lexical comparam strings exatas: se o cliente pesquisa "notebook travando" e o artigo técnico usa "laptop com congelamento de sistema", a busca literal falha por falta de termos idênticos. Embeddings resolvem esse abismo convertendo palavras, frases, documentos ou imagens em vetores numéricos densos (arrays de números reais como [0.14, -0.82, 0.39, ...]) em um espaço multidimensional contínuo onde conceitos com significados próximos ficam geometricamente vizinhos.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Mapa do Módulo 2: O Caminho do Dado até o Modelo',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 2) mostrando o pipeline ponta a ponta: Dados → Pré-processamento → Embedding → Banco Vetorial → Aprendizado.',
+          urlImagem: 'slides/m2/slide-2.jpg',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'Bibliotecário × Escritor: Embedding Compara, Geração Cria',
+          conteudo:
+            'O modelo de Embedding é o bibliotecário experiente que encontra rapidamente o livro mais parecido com o que você pediu. A Geração Multimodal (como o Amazon Nova Canvas) é o escritor que escreve um livro ou cria uma ilustração inédita. Regra de ouro na prova: quer achar ou recomendar? Embedding. Quer criar conteúdo novo? Geração.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Embeddings vs. Geração Multimodal na Prática',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 3) contrastando Embedding de texto, imagem e multimodal com Geração multimodal.',
+          urlImagem: 'slides/m2/slide-3.jpg',
         },
         {
           tipo: 'destaque',
@@ -218,6 +238,19 @@ export const modulo2: Encontro = {
             'Antes dos Transformers, pipelines de NLP usavam representações esparsas: o Bag-of-Words contava a frequência bruta de cada palavra ignorando completamente a ordem ("o cão mordeu o homem" e "o homem mordeu o cão" geram exatamente o mesmo vetor!). O TF-IDF evoluiu ao penalizar palavras comuns ("de", "que") e destacar termos raros no corpus, sendo útil até hoje em busca híbrida (BM25), mas ainda incapaz de diferenciar polissemia — como a palavra "manga" (fruta) vs. "manga" (camisa).',
         },
         {
+          tipo: 'analogia',
+          titulo: 'O Pão Fatiado: Tokens, Janela de Contexto e Chunking',
+          conteudo:
+            'O modelo consome texto fatia por fatia (tokens). A janela de contexto é o tamanho do prato disponível. Se o pão inteiro (um manual de 500 páginas) não cabe no prato, você fatia em pedaços bem delimitados (chunking) e serve apenas as fatias relevantes para a pergunta.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Processamento de Texto: Token, Bag-of-Words, Janela de Contexto e Chunking',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 4) ilustrando os fundamentos de pré-processamento textual e a analogia do pão fatiado.',
+          urlImagem: 'slides/m2/slide-4.jpg',
+        },
+        {
           tipo: 'destaque',
           titulo: 'Janela de Contexto (Context Window) e o Fenômeno "Lost in the Middle"',
           conteudo:
@@ -364,6 +397,19 @@ export const modulo2: Encontro = {
             'Em projetos corporativos de IA, menos de 20% das informações residem em tabelas relacionais limpas. Dados Estruturados seguem esquemas rígidos de linhas e colunas (Amazon RDS, Aurora, Redshift — ideais para SQL e ML tabular como XGBoost). Dados Semiestruturados utilizam formatos autodescritivos flexíveis como JSON, Parquet, Avro e logs (Amazon DynamoDB e Data Lakes no Amazon S3 consultados via Athena). Já os Dados Não Estruturados — PDFs, e-mails, áudios de call center, radiografias e vídeos no Amazon S3 — são o combustível primário de Deep Learning e Foundation Models.',
         },
         {
+          tipo: 'analogia',
+          titulo: 'Armário Etiquetado × Caixa de Fotos Antigas',
+          conteudo:
+            'Dados estruturados são um armário com gavetas etiquetadas (fácil de consultar com SQL). Dados não estruturados são uma caixa de fotos antigas, cartas e gravações misturadas — exigem S3, embeddings ou modelos de Deep Learning para extrair sentido.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Tipos de Dados na AWS: Estruturados, Semiestruturados e Não Estruturados',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 5) mapeando os tipos de dados para os serviços AWS correspondentes.',
+          urlImagem: 'slides/m2/slide-5.jpg',
+        },
+        {
           tipo: 'tabela_dados',
           titulo: 'Mapeamento de Dados e Armazenamento na AWS para Cargas de IA',
           colunas: ['Categoria de Dado', 'Exemplos Reais', 'Serviços AWS de Armazenamento', 'Técnica Principal de IA'],
@@ -378,6 +424,26 @@ export const modulo2: Encontro = {
           titulo: 'Rotulagem Inteligente em Escala: Amazon SageMaker Ground Truth',
           conteudo:
             'Quando precisamos de aprendizado supervisionado ou fine-tuning, obter milhares de exemplos rotulados de alta qualidade é caro e demorado. O Amazon SageMaker Ground Truth gerencia fluxos de anotação (bounding boxes em imagens, segmentação semântica, classificação de texto e RLHF) oferecendo três opções de força de trabalho: pública global 24/7 via Amazon Mechanical Turk (apenas para dados não confidenciais), equipes internas privadas (dados sensíveis/PII) ou fornecedores terceirizados certificados do AWS Marketplace.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'A Gráfica e o Mutirão (Ground Truth × Mechanical Turk) + 5 Formas de Estudar',
+          conteudo:
+            'O SageMaker Ground Truth é a gráfica que organiza o fluxo, controla a qualidade e automatiza parte do trabalho com aprendizado ativo; o Mechanical Turk é o mutirão de pessoas que executa tarefas simples sob demanda; e o Amazon A2I faz a revisão humana de previsões já em produção. Quanto aos 5 tipos de aprendizado, pense em estudar com gabarito (Supervisionado), sozinho (Não Supervisionado), errando e acertando (Reforço/RLHF), em grupo sem tirar os dados do local (Federado) ou reaproveitando o que já sabe — de violão para guitarra (Transferência).',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Rotulagem de Dados: Ground Truth, Mechanical Turk e Amazon A2I',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 7) detalhando o papel de cada serviço de rotulagem e revisão humana na AWS.',
+          urlImagem: 'slides/m2/slide-7.jpg',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Os Cinco Tipos de Aprendizado na Certificação AIF-C01',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 8) sintetizando Supervisionado, Não Supervisionado, Reforço/RLHF, Federado e Transferência.',
+          urlImagem: 'slides/m2/slide-8.jpg',
         },
         {
           tipo: 'destaque',
@@ -503,6 +569,19 @@ export const modulo2: Encontro = {
           titulo: 'Por Que Bancos Vetoriais Usam Índices ANN (HNSW) em Vez de Busca Exata?',
           conteudo:
             'Comparar o vetor de uma pergunta contra 50 mil vetores por força bruta (Exact k-NN) leva poucos milissegundos. Porém, em bases corporativas com 50 milhões de chunks de 1.024 dimensões, calcular a distância exata contra cada linha causaria segundos de lentidão. Bancos vetoriais resolvem isso construindo índices Approximate Nearest Neighbor (ANN) — especialmente grafos multicamadas HNSW (Hierarchical Navigable Small World) ou partições IVFFlat — que navegam diretamente para a vizinhança semântica em poucos milissegundos com recall superior a 98%–99%.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'GPS de Restaurantes: Nome Exato vs. Proximidade Semântica',
+          conteudo:
+            'Um banco relacional tradicional procura pelo nome exato do restaurante ("Trattoria Bella"). Um banco vetorial funciona como um GPS semântico: ele calcula quais registros estão mais próximos da sua intenção atual no mapa multidimensional.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Bancos de Dados Vetoriais na AWS: pgvector, OpenSearch e Bedrock Knowledge Bases',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 2 (pág. 6) comparando Aurora/RDS PostgreSQL + pgvector, OpenSearch Service e Amazon Bedrock Knowledge Bases.',
+          urlImagem: 'slides/m2/slide-6.jpg',
         },
         {
           tipo: 'diagrama_passo_a_passo',
@@ -734,6 +813,149 @@ export const modulo2: Encontro = {
         },
       ],
     },
+    {
+      id: 'e2-licao-5',
+      titulo: 'A Bússola da Prova: Palavras-chave de Embeddings, Dados e Aprendizado',
+      objetivo:
+        'Ao final desta lição, você identificará de imediato os gatilhos de enunciado do Módulo 2 para escolher o serviço AWS ou a técnica de dados exata sem hesitar.',
+      xpRecompensa: 160,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Mapeando Pistas do Enunciado para Serviços e Técnicas AWS',
+          conteudo:
+            'Nas questões sobre preparação de dados, embeddings e rotulagem, pequenas expressões como "já usa PostgreSQL", "não pode compartilhar dados" ou "gerar imagem a partir de texto" definem a resposta correta de forma inequívoca. Revise as três tabelas oficiais do Encontro 2 abaixo.',
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 1 — Embeddings e Processamento de Texto',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"comparar", "buscar parecidos", "similaridade"', 'Embedding'],
+            ['"texto e imagem juntos" + recomendar', 'Embedding multimodal'],
+            ['"gerar imagem a partir de texto", "descrever foto"', 'Geração multimodal'],
+            ['"unidade básica de entrada e saída"', 'Token'],
+            ['"quantidade máxima de informação no prompt"', 'Janela de contexto'],
+            ['"documento grande demais", "dividir em partes"', 'Chunking'],
+            ['"contar palavras", "ignora a ordem"', 'Bag-of-words'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 2 — Tipos de Dados, Vetores e Rotulagem',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"planilha", "linhas e colunas", "SQL"', 'Dados estruturados'],
+            ['"e-mails, PDFs, áudios, imagens"', 'Dados não estruturados'],
+            ['"vizinhos mais próximos", "guardar embeddings"', 'Banco vetorial'],
+            ['"já usa PostgreSQL" + vetores', 'Aurora PostgreSQL + pgvector'],
+            ['"rotular", "serviço gerenciado", "aprendizado ativo"', 'SageMaker Ground Truth'],
+            ['"força de trabalho humana sob demanda"', 'Amazon Mechanical Turk'],
+            ['"revisão humana de previsões"', 'Amazon A2I (Augmented AI)'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 3 — Paradigmas de Aprendizado',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"dados rotulados", "prever"', 'Aprendizado Supervisionado'],
+            ['"não rotulados", "agrupar", "segmentar"', 'Aprendizado Não Supervisionado'],
+            ['"recompensa", "tentativa e erro"', 'Aprendizado por Reforço'],
+            ['"feedback humano", "avaliações dos usuários"', 'RLHF'],
+            ['"privacidade", "dados não saem do local"', 'Aprendizado Federado'],
+            ['"reaproveitar modelo", "não começar do zero"', 'Aprendizado por Transferência'],
+          ],
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'match_pairs',
+            titulo: 'Exercício 1: Conecte o Gatilho de Prova à Solução Correta',
+            pares: [
+              { id: 'e2kw-1', left: '"Já usa Aurora PostgreSQL e quer guardar vetores"', right: 'Extensão pgvector' },
+              { id: 'e2kw-2', left: '"Dados privados não podem sair dos hospitais"', right: 'Aprendizado Federado' },
+              { id: 'e2kw-3', left: '"Revisão humana de previsões com baixa confiança em produção"', right: 'Amazon A2I' },
+              { id: 'e2kw-4', left: '"Criar ilustração de capa a partir da sinopse"', right: 'Geração Multimodal' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'e2-licao-6',
+      titulo: 'As 6 Pegadinhas que mais derrubam sobre Embeddings e Dados',
+      objetivo:
+        'Ao final desta lição, você reconhecerá as 6 confusões mais exploradas pela banca AWS nos tópicos de embeddings, tokens, rotulagem e aprendizado distribuído.',
+      xpRecompensa: 140,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Neutralize os Distratores Mais Frequentes do Encontro 2',
+          conteudo:
+            'A prova AIF-C01 costuma trocar pares de conceitos próximos (como Embedding vs. Geração Multimodal ou Federado vs. Transferência). Leia cada alerta abaixo com atenção.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 1: Embedding multimodal compara; geração multimodal cria',
+          conteudo:
+            'Se o objetivo é buscar fotos parecidas a partir de texto (ou vice-versa), use Embedding Multimodal (ex.: Titan Multimodal Embeddings). Se o objetivo é criar uma nova imagem a partir de texto, use Geração Multimodal (ex.: Nova Canvas).',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 2: Token não é vetor, não é prompt e não são os pesos do modelo',
+          conteudo:
+            'Token é apenas a unidade básica de texto (palavra ou subpalavra) na entrada e saída do modelo — usada para medir custo e limite da janela de contexto.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 3: Temperatura controla criatividade, não o tamanho do prompt',
+          conteudo:
+            'Quando um documento não cabe no prompt, aumentar a temperatura não resolve nada! O problema é limite de Janela de Contexto, resolvido com Chunking + RAG.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 4: Épocas não reaproveitam modelo: apenas continuam treinando',
+          conteudo:
+            'Adaptar um modelo já treinado para um novo domínio com poucos dados é Aprendizado por Transferência (Transfer Learning), não simplesmente aumentar o número de épocas.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 5: Ground Truth organiza a rotulagem; Mechanical Turk executa',
+          conteudo:
+            'SageMaker Ground Truth é o serviço gerenciado completo (com aprendizado ativo e suporte a equipes privadas). Amazon Mechanical Turk é apenas a força de trabalho pública sob demanda — inadequada para dados confidenciais.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 6: Federado protege privacidade; Transferência reaproveita conhecimento',
+          conteudo:
+            'Não confunda os dois: Aprendizado Federado treina onde os dados residem sem movê-los; Aprendizado por Transferência reutiliza pesos de um modelo pronto em uma nova tarefa.',
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'flashcards',
+            titulo: 'Exercício 1: Flashcards Anti-Pegadinha do Módulo 2',
+            cards: [
+              {
+                tag: 'Pegadinha',
+                frontTitle: 'Aumentar a Temperature permite enviar um PDF de 500 páginas no prompt?',
+                backTitle: 'Não! Temperature só afeta aleatoriedade',
+                backContent:
+                  'Temperature ajusta a distribuição de probabilidade na escolha do próximo token. Documentos maiores que a janela de contexto exigem Chunking + busca vetorial (RAG).',
+              },
+              {
+                tag: 'Serviços AWS',
+                frontTitle: 'Quando escolher SageMaker Ground Truth em vez de Mechanical Turk puro?',
+                backTitle: 'Quando precisa de workflow gerenciado, dados sensíveis ou rotulagem automática',
+                backContent:
+                  'O Ground Truth oferece aprendizado ativo (reduzindo custos de anotação) e permite usar equipes privadas internas para dados regulados (como exames médicos).',
+              },
+            ],
+          },
+        },
+      ],
+    },
   ],
   simulado: [
     {
@@ -885,6 +1107,186 @@ export const modulo2: Encontro = {
       correta: 0,
       explicacao:
         'O Amazon OpenSearch Serverless oferece coleção Vector Search totalmente gerenciada e suporta Hybrid Search no Bedrock Knowledge Bases, unindo similaridade semântica ANN (HNSW) e precisão lexical (BM25).',
+    },
+    {
+      id: 'e2-s11',
+      cenario:
+        'Uma loja on-line quer que o cliente digite "tênis vermelho de corrida" e veja as fotos dos produtos mais parecidos do catálogo.',
+      pergunta: 'Qual tipo de modelo atende melhor a esse caso de uso?',
+      alternativas: [
+        'Embedding de texto',
+        'Geração multimodal',
+        'Embedding multimodal',
+        'Geração de imagens',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: texto precisa ser comparado diretamente com fotos no mesmo espaço vetorial. Palavra-chave: "digite" + "fotos parecidas".',
+    },
+    {
+      id: 'e2-s12',
+      cenario:
+        'Um chatbot de RH precisa responder perguntas com base em uma política corporativa de 500 páginas que não cabe na janela de contexto do modelo.',
+      pergunta: 'O que resolve esse problema de forma eficiente?',
+      alternativas: [
+        'Dividir em trechos (chunking) e buscar só os relevantes',
+        'Aumentar a temperatura do modelo',
+        'Converter o manual inteiro em bag-of-words',
+        'Aumentar o número de épocas de treinamento',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: dividir o documento em chunks e recuperar apenas os trechos relevantes evita estourar a janela de contexto. Palavra-chave: "não cabe na janela".',
+    },
+    {
+      id: 'e2-s13',
+      cenario:
+        'Uma editora quer criar automaticamente uma ilustração inédita de capa para cada livro a partir da sinopse escrita pelo autor.',
+      pergunta: 'Qual tipo de modelo deve ser utilizado?',
+      alternativas: [
+        'Embedding de texto',
+        'Embedding de imagem',
+        'Embedding multimodal',
+        'Geração multimodal',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: o objetivo é criar uma nova imagem a partir de texto, não buscar imagens existentes. Palavra-chave: "criar ilustração".',
+    },
+    {
+      id: 'e2-s14',
+      cenario:
+        'Uma empresa já usa Amazon Aurora PostgreSQL em produção e quer armazenar embeddings e buscar por similaridade sem adotar outro banco de dados.',
+      pergunta: 'Qual solução atende diretamente a esse requisito?',
+      alternativas: [
+        'Amazon Redshift',
+        'Aurora PostgreSQL com pgvector',
+        'Amazon S3 Glacier',
+        'DynamoDB com índice secundário',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: pgvector é a extensão que adiciona armazenamento e busca vetorial diretamente ao PostgreSQL. Palavra-chave: "já usa Aurora PostgreSQL".',
+    },
+    {
+      id: 'e2-s15',
+      cenario:
+        'Uma startup possui 200 mil raios-X sem rótulo e precisa de um serviço gerenciado com rotulagem automática para reduzir o custo de anotação.',
+      pergunta: 'Qual serviço da AWS deve ser escolhido?',
+      alternativas: [
+        'Mechanical Turk, sem outro serviço',
+        'Amazon SageMaker Ground Truth',
+        'Amazon A2I',
+        'Amazon Rekognition',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: o SageMaker Ground Truth oferece rotulagem gerenciada com aprendizado ativo (rotulagem automática). Palavra-chave: "gerenciado", "automática".',
+    },
+    {
+      id: 'e2-s16',
+      cenario:
+        'Uma rede de lojas tem cinco anos de histórico de vendas e quer prever o valor total de vendas do próximo mês.',
+      pergunta: 'Qual abordagem de Machine Learning corresponde a esse problema?',
+      alternativas: [
+        'Não supervisionado, agrupamento',
+        'Aprendizado por reforço',
+        'Aprendizado federado',
+        'Supervisionado, regressão',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: há histórico com resposta conhecida e a saída desejada é um valor numérico contínuo. Palavra-chave: "prever o valor".',
+    },
+    {
+      id: 'e2-s17',
+      cenario:
+        'Cinco bancos desejam treinar juntos um modelo de detecção de fraudes, mas nenhum deles pode compartilhar dados de clientes com os demais.',
+      pergunta: 'Qual abordagem de treinamento resolve essa restrição de privacidade?',
+      alternativas: [
+        'Aprendizado federado',
+        'Aprendizado por transferência',
+        'Aprendizado não supervisionado',
+        'RLHF',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: o aprendizado federado treina o modelo onde os dados já residem, sem transferir registros privados. Palavra-chave: "não pode compartilhar".',
+    },
+    {
+      id: 'e2-s18',
+      cenario:
+        'Um analista quer identificar os termos que melhor caracterizam cada um de 1.000 contratos, dando menos peso às palavras comuns presentes em quase todos os documentos.',
+      pergunta: 'Qual técnica de processamento de texto realiza exatamente esse cálculo?',
+      alternativas: [
+        'Bag-of-words simples',
+        'Aumentar a janela de contexto',
+        'TF-IDF',
+        'Embedding multimodal',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: TF-IDF atribui peso maior a termos distintivos e penaliza palavras frequentes em quase todos os documentos. Palavra-chave: "menos peso a palavras comuns".',
+    },
+    {
+      id: 'e2-s19',
+      cenario:
+        'Uma equipe precisa de muitas pessoas, sob demanda, para classificar rapidamente 50 mil frases simples e não sensíveis.',
+      pergunta: 'Qual serviço da AWS fornece essa força de trabalho humana sob demanda?',
+      alternativas: [
+        'Amazon Comprehend',
+        'Amazon A2I',
+        'Amazon Textract',
+        'Amazon Mechanical Turk',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: o Mechanical Turk conecta tarefas simples e não sensíveis a trabalhadores humanos sob demanda. Palavra-chave: "muitas pessoas, sob demanda".',
+    },
+    {
+      id: 'e2-s20',
+      cenario:
+        'Usuários avaliam cada resposta de um chatbot com polegar para cima ou para baixo, e a empresa quer usar esse feedback para melhorar o alinhamento das respostas.',
+      pergunta: 'Qual técnica utiliza essas avaliações humanas como sinal de recompensa?',
+      alternativas: [
+        'RLHF (Reinforcement Learning from Human Feedback)',
+        'Aprendizado supervisionado com conjunto fixo',
+        'Aprendizado não supervisionado',
+        'Aprendizado por transferência',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: no RLHF, a função de recompensa é treinada a partir de avaliações e preferências humanas. Palavra-chave: "polegar para cima ou baixo".',
+    },
+    {
+      id: 'e2-s21',
+      cenario:
+        'Registros de configuração armazenados em JSON possuem campos nomeados, mas cada registro pode apresentar um conjunto diferente de chaves.',
+      pergunta: 'Como esse tipo de dado é classificado?',
+      alternativas: [
+        'Estruturado',
+        'Não estruturado',
+        'Semiestruturado',
+        'Série temporal',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: dados semiestruturados (como JSON e XML) têm campos nomeados, porém sem esquema tabular rígido. Palavra-chave: "JSON", "campos diferentes".',
+    },
+    {
+      id: 'e2-s22',
+      cenario:
+        'Um hospital já possui um modelo treinado para raio-X de tórax e quer adaptá-lo para tomografias usando poucos exemplos, sem treinar do zero.',
+      pergunta: 'Qual abordagem de Machine Learning deve ser aplicada?',
+      alternativas: [
+        'Aprendizado federado',
+        'Aprendizado por transferência',
+        'Aprendizado não supervisionado',
+        'Aumentar o número de épocas',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: o aprendizado por transferência reaproveita representações de um modelo já treinado em uma tarefa relacionada. Palavra-chave: "adaptar", "sem treinar do zero".',
     },
   ],
 };

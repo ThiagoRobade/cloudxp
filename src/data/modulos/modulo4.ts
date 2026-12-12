@@ -7,7 +7,7 @@ export const modulo4: Encontro = {
     'Domine os limites técnicos de Real-Time (25 MB), Batch Transform, Asynchronous (1 GB) e Serverless (4 MB) no SageMaker, compare On-Demand vs. Provisioned Throughput no Bedrock e avalie modelos com Matriz de Confusão, F1, AUC, MAE, ROUGE/BLEU e ROI.',
   icone: 'FiActivity',
   corDestaque: '#7C3AED',
-  totalLicoes: 3,
+  totalLicoes: 5,
   licoes: [
     {
       id: 'e4-licao-1',
@@ -21,6 +21,26 @@ export const modulo4: Encontro = {
           titulo: 'Real-Time Inference vs. Batch Transform: Endpoint Persistente vs. Job Efêmero',
           conteudo:
             'No Amazon SageMaker AI, o modo Real-Time Inference provisiona um endpoint HTTPS persistente e totalmente gerenciado (em múltiplas Zonas de Disponibilidade com Application Auto Scaling), projetado para tráfego sustentado e baixa latência em milissegundos — suportando payloads de até 25 MB e timeout de processamento de até 60 segundos. É a escolha padrão para detecção de fraudes no checkout, recomendações online e assistentes interativos. Em contrapartida, o SageMaker Batch Transform processa datasets inteiros offline (dezenas de GBs ou TBs armazenados no Amazon S3) sem manter nenhum endpoint persistente: ele sobe o cluster temporariamente, grava as previsões de volta no S3 e desliga todas as instâncias ao terminar.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Mapa do Módulo 4: Quatro Jeitos de Servir um Modelo no SageMaker',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 2) comparando Lote (Batch Transform), Tempo Real, Assíncrona e Serverless com suas analogias.',
+          urlImagem: 'slides/m4/slide-2.jpg',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'A Analogia do Restaurante: Marmitas, À la Carte, Encomenda e Food Truck',
+          conteudo:
+            'Pense nos 4 modos de inferência como serviços de alimentação: Lote (Batch Transform) = preparar as marmitas da semana inteira de uma vez; Tempo Real = pedido à la carte servido em minutos com cozinha sempre aberta; Assíncrona = encomenda de bolo grande que avisa quando fica pronta; Serverless = food truck que só abre quando chega cliente (paga só o uso, mas pode ter um pequeno cold start ao ligar a chapa).',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Limites Oficiais dos 4 Modos de Inferência no Amazon SageMaker AI',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 3) detalhando limites de payload (25 MB, 1 GB, 4 MB), timeouts e a analogia do restaurante.',
+          urlImagem: 'slides/m4/slide-3.jpg',
         },
         {
           tipo: 'destaque',
@@ -475,7 +495,41 @@ export const modulo4: Encontro = {
           tipo: 'texto',
           titulo: 'Avaliando Classificadores: A Matriz de Confusão e a Armadilha da Acurácia',
           conteudo:
-            'Em problemas de classificação, comparar as previsões do modelo contra os rótulos reais gera os quatro quadrantes da Matriz de Confusão: Verdadeiro Positivo (VP), Verdadeiro Negativo (VN), Falso Positivo (FP — alarme falso) e Falso Negativo (FN — omissão crítica). Em datasets fortemente desbalanceados (ex.: 99,5% de transações legítimas e 0,5% de fraude), um modelo inútil que responde sempre "legítima" obtém 99,5% de Acurácia! Por isso, exames AWS exigem domínio cirúrgico de Precisão, Recall, F1-Score e AUC-ROC.',
+            'Em problemas de classificação, comparar as previsões do modelo contra os rótulos reais gera os quatro quadrantes da Matriz de Confusão: Verdadeiro Positivo (VP), Verdadeiro Negativo (VN), Falso Positivo (FP — alarme falso) e Falso Negativo (FN — omissão crítica). Em datasets fortemente desbalanceados (ex.: 1.000 transações com apenas 10 fraudes: VP = 8, FN = 2, FP = 20, VN = 970), um modelo pode exibir 97,8% de Acurácia, mas apenas 28,6% de Precisão e 80% de Recall! Por isso, exames AWS exigem domínio cirúrgico de Precisão, Recall, F1-Score e AUC-ROC.',
+        },
+        {
+          tipo: 'analogia',
+          titulo: 'Alarme de Incêndio (Matriz), Dois Relógios (MAE × RMSE) e Correção de Redação (ROUGE/BLEU/BERTScore)',
+          conteudo:
+            'Na Matriz de Confusão, pense em um alarme de incêndio: tocou com fogo (VP), tocou sem fogo (FP), ficou quieto com fogo (FN — o pior erro!) e quieto sem fogo (VN). Em Regressão, pense em dois relógios que atrasam 10 minutos em média (mesmo MAE): um atrasa sempre ~10 min, o outro às vezes atrasa meia hora (RMSE muito maior por punir erros grandes). Em IA Generativa, corrigir uma redação comparando palavras em comum é ROUGE (resumos) e BLEU (traduções); comparar o sentido em comum é BERTScore.',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Matriz de Confusão e Exemplo Numérico de Fraudes (VP, FP, FN, VN)',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 4) com a analogia do Alarme de Incêndio.',
+          urlImagem: 'slides/m4/slide-4.jpg',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Métricas de Classificação: Acurácia, Precisão, Recall, F1 e AUC',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 5) com cálculos práticos e analogia da Pescaria.',
+          urlImagem: 'slides/m4/slide-5.jpg',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Métricas de Regressão (MAE, RMSE, R²) e Negócio (ROI e Custo)',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 6) com a analogia dos Dois Relógios.',
+          urlImagem: 'slides/m4/slide-6.jpg',
+        },
+        {
+          tipo: 'imagem_placeholder',
+          legenda: 'Métricas de IA Generativa: ROUGE, BLEU, BERTScore e Bedrock Evaluations',
+          descricaoDiagrama:
+            'Slide oficial do Encontro 4 (pág. 7) comparando sobreposição lexical e equivalência semântica.',
+          urlImagem: 'slides/m4/slide-7.jpg',
         },
         {
           tipo: 'simulacao_visual',
@@ -732,6 +786,149 @@ export const modulo4: Encontro = {
         },
       ],
     },
+    {
+      id: 'e4-licao-4',
+      titulo: 'A Bússola da Prova: Palavras-chave de Inferência e Métricas',
+      objetivo:
+        'Ao final desta lição, você reconhecerá os gatilhos exatos de enunciado para escolher entre os 4 modos de inferência do SageMaker e todas as métricas técnicas e de negócio.',
+      xpRecompensa: 160,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Gatilhos de Prova para Inferência, Classificação, Regressão e GenAI',
+          conteudo:
+            'Em questões da AIF-C01 sobre serving e avaliação, um único número (como "800 MB", "200 ms" ou "0,5% de fraudes") elimina três alternativas de imediato. Use as três tabelas oficiais do Encontro 4 como referência rápida.',
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 1 — Modos de Inferência no Amazon SageMaker AI',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"não precisa imediatamente", "conjunto inteiro", "vários GB"', 'Lote (Batch Transform)'],
+            ['"milissegundos", "interativo", "tráfego constante"', 'Tempo real (Real-Time)'],
+            ['"até 1 GB", "até 1 hora", "quase em tempo real"', 'Inferência Assíncrona'],
+            ['"intermitente", "imprevisível", "paga só o uso"', 'Inferência Serverless'],
+            ['"atraso na primeira chamada"', 'Cold start (Serverless)'],
+            ['"escala até zero" + fila', 'Inferência Assíncrona'],
+            ['"sem endpoint permanente"', 'Batch Transform'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 2 — Matriz de Confusão e Métricas de Classificação',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"onde o modelo erra", "FP e FN"', 'Matriz de Confusão'],
+            ['"classes balanceadas", "visão geral"', 'Acurácia'],
+            ['"alarme falso custa caro"', 'Precisão'],
+            ['"não pode deixar passar", "sensibilidade"', 'Recall'],
+            ['"equilíbrio", "classes desbalanceadas"', 'F1-Score'],
+            ['"comparar modelos sem escolher limiar"', 'AUC-ROC'],
+            ['"AUC = 0,5"', 'Igual ao acaso'],
+          ],
+        },
+        {
+          tipo: 'tabela_dados',
+          titulo: 'Tabela 3 — Regressão, Negócio, Drift e IA Generativa',
+          colunas: ['Se o enunciado diz...', 'Pense em...'],
+          linhas: [
+            ['"erro médio na mesma unidade"', 'MAE'],
+            ['"penalizar erros grandes"', 'RMSE'],
+            ['"compensa o investimento?"', 'ROI'],
+            ['"qualidade caiu em produção"', 'SageMaker Model Monitor (drift)'],
+            ['"avaliar resumos gerados"', 'ROUGE'],
+            ['"avaliar traduções geradas"', 'BLEU'],
+          ],
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'match_pairs',
+            titulo: 'Exercício 1: Conecte o Cenário ao Modo de Inferência ou Métrica',
+            pares: [
+              { id: 'e4kw-1', left: '"Vídeos de 800 MB levando 20 minutos com aviso ao terminar"', right: 'Inferência Assíncrona' },
+              { id: 'e4kw-2', left: '"Comparar dois classificadores antes de escolher o limiar"', right: 'AUC-ROC' },
+              { id: 'e4kw-3', left: '"Qualidade caiu ao longo dos meses em produção"', right: 'SageMaker Model Monitor (drift)' },
+              { id: 'e4kw-4', left: '"Avaliar traduções automáticas frente a referências humanas"', right: 'BLEU' },
+            ],
+          },
+        },
+      ],
+    },
+    {
+      id: 'e4-licao-5',
+      titulo: 'As 6 Pegadinhas que mais derrubam em Inferência e Métricas',
+      objetivo:
+        'Ao final desta lição, você evitará as 6 confusões mais frequentes sobre inferência assíncrona vs. lote, acurácia em classes raras, F1, AUC = 0,5 e ROI.',
+      xpRecompensa: 145,
+      blocos: [
+        {
+          tipo: 'texto',
+          titulo: 'Seis Alertas Finais Antes do Simulado do Módulo 4',
+          conteudo:
+            'Muitas questões da prova misturam limites de payload com conceitos de avaliação. Revise cada pegadinha abaixo para garantir a pontuação máxima.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 1: "Quase em tempo real" com arquivo de 1 GB é Assíncrona, NÃO Tempo Real',
+          conteudo:
+            'O endpoint Real-Time suporta no máximo 25 MB e 60 segundos. Payloads grandes (até 1 GB) e processamento longo (até 1 hora) pertencem à Inferência Assíncrona.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 2: Assíncrona é por requisição; Lote processa o conjunto inteiro',
+          conteudo:
+            'Use Asynchronous Inference quando usuários enviam requisições avulsas pesadas para uma fila; use Batch Transform quando você tem um dataset inteiro de milhões de linhas parado no S3.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 3: Acurácia alta engana quando a classe positiva é rara',
+          conteudo:
+            'Se apenas 0,5% das transações são fraude, prever "não fraude" para tudo dá 99,5% de acurácia com 0% de Recall. Olhe sempre Matriz de Confusão, Precisão, Recall e F1.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 4: Precisão olha os alarmes; Recall olha os casos reais',
+          conteudo:
+            'Precisão = VP / (VP + FP) — entre os que o modelo acusou, quantos eram reais? Recall = VP / (VP + FN) — entre todos os casos reais, quantos o modelo encontrou?',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 5: F1 não é soma (nem média simples); AUC de 0,5 é acaso',
+          conteudo:
+            'O F1-Score é a média harmônica entre Precisão e Recall (pune desequilíbrios). Uma curva ROC com AUC = 0,5 equivale a jogar uma moeda para o alto.',
+        },
+        {
+          tipo: 'destaque',
+          titulo: 'Pegadinha 6: Métrica técnica boa não garante ROI',
+          conteudo:
+            'Um modelo com F1 de 0,95 pode ser inviável se o custo de GPU/inferência e manutenção superar o ganho financeiro de negócio (ROI negativo).',
+        },
+        {
+          tipo: 'exercicio_visual',
+          exercicio: {
+            variante: 'flashcards',
+            titulo: 'Exercício 1: Flashcards Anti-Pegadinha do Módulo 4',
+            cards: [
+              {
+                tag: 'Limites SageMaker',
+                frontTitle: 'Qual a diferença de payload máximo entre Serverless, Real-Time e Asynchronous?',
+                backTitle: '4 MB (Serverless) · 25 MB (Real-Time) · 1 GB (Asynchronous)',
+                backContent:
+                  'Decorar esses três limites resolve instantaneamente a maioria das questões de escolha de endpoint no SageMaker.',
+              },
+              {
+                tag: 'Métricas',
+                frontTitle: 'O que significa um classificador apresentar AUC-ROC igual a 0,5?',
+                backTitle: 'Desempenho equivalente ao acaso (cara ou coroa)',
+                backContent:
+                  'AUC-ROC varia de 0 a 1: 1,0 é separação perfeita; 0,5 significa que o modelo não separa positivos de negativos melhor do que um sorteio aleatório.',
+              },
+            ],
+          },
+        },
+      ],
+    },
   ],
   simulado: [
     {
@@ -883,6 +1080,186 @@ export const modulo4: Encontro = {
       correta: 0,
       explicacao:
         'ROUGE (recall de n-gramas em sumarização) e BERTScore (similaridade semântica) validam a qualidade textual, enquanto TCO e ROI confirmam a viabilidade econômica em produção.',
+    },
+    {
+      id: 'e4-s11',
+      cenario:
+        'Uma seguradora calcula todo domingo a nota de risco de 5 milhões de apólices armazenadas no S3. Ninguém espera a resposta na hora.',
+      pergunta: 'Qual opção de inferência do Amazon SageMaker usar?',
+      alternativas: [
+        'Inferência em tempo real',
+        'Inferência sem servidor',
+        'Transformação em lote (Batch Transform)',
+        'Inferência assíncrona',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: conjunto inteiro, agendado e sem ninguém esperando na hora. Palavra-chave: "todo domingo", "5 milhões".',
+    },
+    {
+      id: 'e4-s12',
+      cenario:
+        'O aplicativo de um banco precisa aprovar ou recusar cada pagamento em menos de 200 milissegundos, com tráfego constante durante o dia todo.',
+      pergunta: 'Qual opção de inferência do SageMaker atende a esse SLA?',
+      alternativas: [
+        'Inferência em tempo real',
+        'Transformação em lote',
+        'Inferência assíncrona',
+        'Inferência sem servidor',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: baixa latência estrita e tráfego constante; serverless teria risco de cold start. Palavra-chave: "200 milissegundos", "constante".',
+    },
+    {
+      id: 'e4-s13',
+      cenario:
+        'Uma ferramenta interna é usada poucas vezes por dia em horários imprevisíveis. A equipe quer pagar somente pelo uso e aceita um atraso ocasional na primeira chamada.',
+      pergunta: 'Qual modo de inferência oferece melhor custo-benefício?',
+      alternativas: [
+        'Inferência em tempo real',
+        'Transformação em lote',
+        'Inferência assíncrona',
+        'Inferência sem servidor (Serverless)',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: tráfego raro e imprevisível, cobrança por uso e tolerância a cold start. Palavra-chave: "imprevisíveis", "pagar só pelo uso".',
+    },
+    {
+      id: 'e4-s14',
+      cenario:
+        'Uma plataforma analisa vídeos de até 800 MB enviados por usuários; cada análise leva cerca de 20 minutos, e o usuário deve ser avisado quando terminar.',
+      pergunta: 'Qual opção de inferência do SageMaker suporta esse payload e tempo de execução?',
+      alternativas: [
+        'Inferência em tempo real',
+        'Inferência assíncrona',
+        'Inferência sem servidor',
+        'Transformação em lote',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: arquivo grande (até 1 GB), processamento longo (até 1 hora) e notificação ao terminar. Palavra-chave: "800 MB", "20 minutos", "avisado".',
+    },
+    {
+      id: 'e4-s15',
+      cenario:
+        'Em um conjunto de dados com apenas 0,5% de fraudes, um modelo atinge 99,5% de acurácia, mas na prática nunca detecta nenhuma fraude.',
+      pergunta: 'Qual métrica revela imediatamente essa falha crítica?',
+      alternativas: [
+        'Acurácia',
+        'Recall',
+        'MAE',
+        'Latência',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: o Recall será de 0%, revelando que nenhuma fraude real foi encontrada. Palavra-chave: "0,5% de fraudes", "nunca detecta".',
+    },
+    {
+      id: 'e4-s16',
+      cenario:
+        'Em um filtro de spam corporativo, mandar um e-mail importante de cliente para a lixeira (alarme falso) é inaceitável.',
+      pergunta: 'Qual métrica deve ser priorizada nesse cenário?',
+      alternativas: [
+        'Precisão',
+        'Recall',
+        'MAE',
+        'AUC',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: priorizar Precisão reduz os falsos positivos (e-mails legítimos classificados erroneamente como spam). Palavra-chave: "e-mail importante para a lixeira".',
+    },
+    {
+      id: 'e4-s17',
+      cenario:
+        'Uma equipe de ciência de dados deseja comparar dois classificadores binários antes mesmo de definir qual limiar de decisão será usado em produção.',
+      pergunta: 'Qual métrica avalia a capacidade de separação em todos os limiares possíveis?',
+      alternativas: [
+        'Acurácia',
+        'MAE',
+        'AUC-ROC',
+        'Precisão',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: a AUC-ROC mede o poder discriminativo do modelo ao longo de todos os limiares. Palavra-chave: "antes de escolher o limiar".',
+    },
+    {
+      id: 'e4-s18',
+      cenario:
+        'Um modelo prevê o tempo de entrega de pedidos. O gerente de logística quer saber, em minutos, quanto o modelo erra em média.',
+      pergunta: 'Qual métrica de regressão entrega essa interpretação direta na mesma unidade?',
+      alternativas: [
+        'F1',
+        'AUC',
+        'Recall',
+        'MAE (Erro Médio Absoluto)',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: o MAE expressa o erro médio diretamente na mesma unidade da variável prevista (minutos). Palavra-chave: "em minutos", "em média".',
+    },
+    {
+      id: 'e4-s19',
+      cenario:
+        'As classes do problema são desbalanceadas e a equipe precisa de uma única métrica consolidada que equilibre precisão e recall.',
+      pergunta: 'Qual métrica atende exatamente a esse objetivo?',
+      alternativas: [
+        'F1-Score',
+        'Acurácia',
+        'MAE',
+        'R²',
+      ],
+      correta: 0,
+      explicacao:
+        'Por quê: o F1-Score é a média harmônica entre Precisão e Recall, ideal para classes desbalanceadas. Palavra-chave: "única métrica", "equilibre".',
+    },
+    {
+      id: 'e4-s20',
+      cenario:
+        'A diretoria executiva quer saber se o projeto do modelo de prevenção de churn compensou financeiramente o que foi gasto para criá-lo e operá-lo.',
+      pergunta: 'Qual métrica de negócio responde diretamente a essa pergunta?',
+      alternativas: [
+        'Recall',
+        'AUC',
+        'ROI (Retorno sobre Investimento)',
+        'MAE',
+      ],
+      correta: 2,
+      explicacao:
+        'Por quê: o ROI compara o ganho financeiro gerado pelo modelo com seu custo total de criação e operação. Palavra-chave: "compensou o que foi gasto".',
+    },
+    {
+      id: 'e4-s21',
+      cenario:
+        'Um analista quer inspecionar exatamente quantos falsos positivos e falsos negativos o classificador produziu no conjunto de teste.',
+      pergunta: 'Qual ferramenta de avaliação organiza acertos e erros por tipo?',
+      alternativas: [
+        'MAE',
+        'Matriz de confusão',
+        'ROI',
+        'RMSE',
+      ],
+      correta: 1,
+      explicacao:
+        'Por quê: a Matriz de Confusão exibe os quatro quadrantes (VP, FP, FN e VN), mostrando onde o modelo acerta e onde erra. Palavra-chave: "falsos positivos e falsos negativos".',
+    },
+    {
+      id: 'e4-s22',
+      cenario:
+        'Uma empresa quer avaliar automaticamente a qualidade de resumos gerados por um LLM, comparando-os com resumos de referência escritos por especialistas.',
+      pergunta: 'Qual métrica clássica de NLP foi criada especificamente para avaliar sumarização?',
+      alternativas: [
+        'MAE',
+        'Acurácia',
+        'AUC',
+        'ROUGE',
+      ],
+      correta: 3,
+      explicacao:
+        'Por quê: ROUGE mede a sobreposição de n-gramas entre resumos gerados e resumos de referência. Palavra-chave: "resumos", "comparando".',
     },
   ],
 };
