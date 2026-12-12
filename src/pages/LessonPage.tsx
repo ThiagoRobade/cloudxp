@@ -94,10 +94,23 @@ export function LessonPage() {
           </p>
 
           <div className="celebration-card__actions">
+            {encontro.simulado && encontro.simulado.length > 0 && (
+              <Link
+                to={`/encontro/${encontro.id}/simulado`}
+                className="btn btn--primary btn--large celebration-card__cta"
+              >
+                <FiAward size={20} aria-hidden="true" /> Fazer Simulado de {encontro.simulado.length}{' '}
+                Questões
+                <FiArrowRight size={20} aria-hidden="true" />
+              </Link>
+            )}
+
             {nextEncontro ? (
               <Link
                 to={`/encontro/${nextEncontro.id}`}
-                className="btn btn--primary btn--large celebration-card__cta"
+                className={`btn ${
+                  encontro.simulado?.length ? 'btn--secondary' : 'btn--primary'
+                } btn--large celebration-card__cta`}
               >
                 Continuar para o Próximo Módulo
                 <FiArrowRight size={20} aria-hidden="true" />
@@ -105,9 +118,9 @@ export function LessonPage() {
             ) : (
               <Link
                 to="/simulados"
-                className="btn btn--primary btn--large celebration-card__cta"
+                className="btn btn--secondary btn--large celebration-card__cta"
               >
-                Ir para os Simulados
+                Ir para os Simulados Completos
                 <FiArrowRight size={20} aria-hidden="true" />
               </Link>
             )}

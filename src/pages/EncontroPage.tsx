@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import {
   FiArrowLeft,
   FiArrowRight,
+  FiAward,
   FiCheckCircle,
   FiClock,
   FiLock,
@@ -20,7 +21,8 @@ type LessonStatus = 'concluida' | 'disponivel' | 'bloqueada';
 export function EncontroPage() {
   const { id } = useParams<{ id: string }>();
   const encontro = getEncontroById(id);
-  const { completedLessons } = useProgress();
+  const { completedLessons, simulators } = useProgress();
+  const simProgress = encontro ? simulators[`modulo-${encontro.id}`] : undefined;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -163,6 +165,66 @@ export function EncontroPage() {
               );
             })}
           </div>
+
+          {encontro.simulado && encontro.simulado.length > 0 && (() => {
+            const allLessonsDone = totalLicoes > 0 && concluidasCount === totalLicoes;
+            const bestSim = simProgress?.best;
+
+            return (
+              <section
+                className={`card checkpoint-card ${
+                  allLessonsDone ? 'checkpoint-card--unlocked' : 'checkpoint-card--locked'
+                }`}
+                aria-labelledby="checkpoint-final-title"
+              >
+                <div className="checkpoint-card__info">
+                  <span className="checkpoint-card__icon" aria-hidden="true">
+                    {allLessonsDone ? <FiAward size={26} /> : <FiLock size={24} />}
+                  </span>
+                  <div>
+                    <span className="badge">
+                      {allLessonsDone ? 'Liberado' : `Conclua ${concluidasCount}/${totalLicoes} lições`}
+                    </span>
+                    <h3 id="checkpoint-final-title" className="checkpoint-card__title">
+                      Checkpoint Final: Simulado de {encontro.simulado.length} Questões
+                    </h3>
+                    <p className="checkpoint-card__desc">
+                      {allLessonsDone
+                        ? 'Teste seus conhecimentos com cenários práticos no estilo da certificação AWS.'
+                        : 'Conclua 100% das lições deste módulo para desbloquear o simulado final.'}
+                      {bestSim && (
+                        <>
+                          {' '}
+                          <strong>
+                            Melhor nota: {bestSim.correct}/{bestSim.total} ({bestSim.percentage}%).
+                          </strong>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                </div>
+
+                {allLessonsDone ? (
+                  <Link
+                    to={`/encontro/${encontro.id}/simulado`}
+                    className="btn btn--primary btn--large checkpoint-card__btn"
+                  >
+                    {bestSim ? 'Refazer Simulado' : 'Iniciar Simulado'}
+                    <FiArrowRight size={20} aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--large checkpoint-card__btn"
+                    disabled
+                    aria-label="Iniciar Simulado bloqueado até concluir todas as lições"
+                  >
+                    <FiLock size={18} aria-hidden="true" /> Iniciar Simulado
+                  </button>
+                )}
+              </section>
+            );
+          })()}
         </section>
       )}
     </div>

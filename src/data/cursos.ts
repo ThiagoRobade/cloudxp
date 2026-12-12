@@ -140,6 +140,15 @@ export interface Licao {
   blocos: BlocoConteudo[];
 }
 
+export interface SimuladoQuestao {
+  id: string;
+  cenario: string;
+  pergunta: string;
+  alternativas: [string, string, string, string];
+  correta: 0 | 1 | 2 | 3;
+  explicacao: string;
+}
+
 export interface Encontro {
   id: string;
   titulo: string;
@@ -148,6 +157,7 @@ export interface Encontro {
   corDestaque: string;
   totalLicoes: number;
   licoes: Licao[];
+  simulado?: SimuladoQuestao[];
 }
 
 export const encontros: Encontro[] = [
@@ -670,6 +680,153 @@ export const encontros: Encontro[] = [
         ],
       },
     ],
+    simulado: [
+      {
+        id: 'e1-s1',
+        cenario:
+          'Uma empresa lançou um sistema de visão computacional para monitoramento de segurança que analisa imagens de câmeras em tempo real após o modelo já ter sido treinado.',
+        pergunta: 'Qual etapa do processo de IA ocorre quando o sistema analisa essas novas imagens em produção?',
+        alternativas: ['Treinamento', 'Inferência', 'Implantação do modelo', 'Correção de viés'],
+        correta: 1,
+        explicacao:
+          'A inferência é a fase contínua em que o modelo já treinado recebe novas entradas para gerar previsões ou classificações para o usuário final.',
+      },
+      {
+        id: 'e1-s2',
+        cenario:
+          'Um engenheiro de software precisa automatizar o envio de e-mails promocionais usando uma ferramenta que cria textos inéditos e imagens ilustrativas a partir de descrições.',
+        pergunta: 'Qual subárea da Inteligência Artificial é responsável especificamente por criar esses novos conteúdos?',
+        alternativas: [
+          'IA Generativa',
+          'Aprendizado por reforço',
+          'Redes Feedforward simples',
+          'Análise estatística descritiva',
+        ],
+        correta: 0,
+        explicacao:
+          'A IA Generativa apoia-se em modelos de Deep Learning de grande escala para gerar texto, imagens, áudio, vídeo, código e dados sintéticos.',
+      },
+      {
+        id: 'e1-s3',
+        cenario:
+          'Uma equipe de análise de dados possui milhões de registros históricos de vendas devidamente rotulados com o valor final de compra e deseja treinar um modelo para prever vendas futuras.',
+        pergunta: 'Qual abordagem de Machine Learning utiliza exemplos rotulados com entrada e resposta correta?',
+        alternativas: [
+          'Aprendizagem não supervisionada',
+          'Aprendizagem por reforço',
+          'Aprendizagem supervisionada',
+          'Atenção seletiva paralela',
+        ],
+        correta: 2,
+        explicacao:
+          'Na aprendizagem supervisionada, o modelo aprende a partir de exemplos rotulados contendo a entrada e a resposta correta esperada.',
+      },
+      {
+        id: 'e1-s4',
+        cenario:
+          'Um time de pesquisa está treinando um robô em um ambiente simulado onde ele recebe pontos positivos ao completar uma tarefa e penalidades ao colidir com obstáculos.',
+        pergunta: 'Qual tipo de aprendizado de máquina descreve esse treinamento por tentativa e erro?',
+        alternativas: [
+          'Aprendizado supervisionado',
+          'Aprendizado por reforço',
+          'Redes Convolucionais (CNN)',
+          'Embeddings vetoriais',
+        ],
+        correta: 1,
+        explicacao:
+          'No aprendizado por reforço, o modelo aprende por tentativa e erro recebendo recompensas e penalidades ao interagir com o ambiente.',
+      },
+      {
+        id: 'e1-s5',
+        cenario:
+          'Durante uma revisão técnica, um arquiteto explica por que o Deep Learning se destaca no reconhecimento de fotos, áudios e vídeos sem extração manual de características.',
+        pergunta: 'A que se refere o termo "deep" (profundo) em Deep Learning?',
+        alternativas: [
+          'À quantidade de GPUs ligadas em paralelo na rede',
+          'Ao número de camadas escondidas na rede neural para capturar padrões abstratos',
+          'Ao tamanho máximo do prompt enviado pelo usuário',
+          'Ao custo recorrente da etapa de inferência',
+        ],
+        correta: 1,
+        explicacao:
+          'O termo "deep" refere-se às múltiplas camadas escondidas da rede neural: quanto mais camadas, maior a capacidade de capturar padrões abstratos.',
+      },
+      {
+        id: 'e1-s6',
+        cenario:
+          'Uma startup precisa analisar sequências de áudio e imagens médicas com estrutura espacial para detectar anomalias automaticamente.',
+        pergunta: 'Qual tipo de rede neural é especializado em imagens e dados com estrutura espacial?',
+        alternativas: [
+          'Redes Feedforward',
+          'Redes Recorrentes (RNN)',
+          'Redes Convolucionais (CNN)',
+          'Regressão Linear',
+        ],
+        correta: 2,
+        explicacao:
+          'As Redes Convolucionais (CNN) são especializadas em processar imagens e dados com estrutura espacial.',
+      },
+      {
+        id: 'e1-s7',
+        cenario:
+          'Um desenvolvedor júnior confunde os conceitos de "Algoritmo" e "Modelo" ao documentar um novo projeto de previsão de demanda.',
+        pergunta: 'Qual afirmação distingue corretamente esses dois conceitos?',
+        alternativas: [
+          'O modelo é o conjunto de passos lógicos; o algoritmo é o arquivo salvo no final',
+          'O algoritmo é o método de treino; o modelo é o resultado matemático aprendido',
+          'Ambos significam exatamente a mesma coisa durante a inferência',
+          'O algoritmo só existe na inferência e o modelo só existe no pré-treino',
+        ],
+        correta: 1,
+        explicacao:
+          'O algoritmo é o método (conjunto de passos para ajustar pesos), enquanto o modelo é o resultado obtido depois de aplicar o algoritmo aos dados.',
+      },
+      {
+        id: 'e1-s8',
+        cenario:
+          'Uma empresa precisa atualizar os pesos de um modelo massivo usando milhões de exemplos históricos antes de disponibilizá-lo aos clientes.',
+        pergunta: 'Qual característica descreve corretamente a etapa de Treinamento em comparação com a Inferência?',
+        alternativas: [
+          'Tem custo muito alto com GPUs e ocorre de forma pontual antes do uso',
+          'Tem custo baixo e ocorre continuamente a cada clique do usuário',
+          'Não utiliza dados históricos nem ajusta pesos das conexões',
+          'Dispensa hardware especializado e dura apenas milissegundos',
+        ],
+        correta: 0,
+        explicacao:
+          'O treinamento exige grande volume de dados, hardware especializado (GPUs) e alto custo, ocorrendo de forma pontual antes da entrada do modelo em uso.',
+      },
+      {
+        id: 'e1-s9',
+        cenario:
+          'Um aplicativo móvel precisa executar um assistente focado em uma tarefa específica localmente no aparelho do usuário, com baixíssima latência, privacidade dos dados e custo reduzido.',
+        pergunta: 'Qual categoria de modelo de linguagem atende melhor a essas restrições?',
+        alternativas: [
+          'LLM (Large Language Model) com centenas de bilhões de parâmetros',
+          'SLM (Small Language Model)',
+          'Rede Feedforward sem embeddings',
+          'Treinamento contínuo em tempo real',
+        ],
+        correta: 1,
+        explicacao:
+          'SLMs têm de milhões a poucos bilhões de parâmetros, são mais rápidos, baratos e ideais para tarefas focadas, baixa latência, privacidade e execução local ou em borda.',
+      },
+      {
+        id: 'e1-s10',
+        cenario:
+          'Um engenheiro estuda como a arquitetura Transformer (2017) superou limitações das RNNs em textos longos e passou a sustentar os LLMs modernos.',
+        pergunta: 'Qual mecanismo central permite ao Transformer ponderar todas as palavras anteriores para prever o próximo token?',
+        alternativas: [
+          'Mecanismo de atenção seletiva com processamento em paralelo',
+          'Execução sequencial sem memória de longo prazo',
+          'Eliminação completa de vetores de embedding',
+          'Rotulagem manual de cada frase em tempo real',
+        ],
+        correta: 0,
+        explicacao:
+          'A arquitetura Transformer trouxe o mecanismo de atenção seletiva (ponderando tokens anteriores relevantes) e o processamento paralelo sobre embeddings.',
+      },
+    ],
   },
   {
     id: 'encontro-2',
@@ -1043,6 +1200,153 @@ export const encontros: Encontro[] = [
             },
           },
         ],
+      },
+    ],
+    simulado: [
+      {
+        id: 'e2-s1',
+        cenario:
+          'Uma plataforma de e-commerce deseja recomendar produtos analisando simultaneamente a descrição textual e a foto de cada item no mesmo espaço vetorial.',
+        pergunta: 'Qual tipo de modelo é o mais adequado para essa comparação cruzada?',
+        alternativas: [
+          'Modelo de embedding de texto',
+          'Modelo de geração multimodal',
+          'Modelo de embedding multimodal',
+          'Modelo de contagem Bag-of-words',
+        ],
+        correta: 2,
+        explicacao:
+          'O modelo de embedding multimodal coloca diferentes modalidades (texto, imagem, áudio) no mesmo espaço vetorial para permitir comparação direta.',
+      },
+      {
+        id: 'e2-s2',
+        cenario:
+          'Um arquiteto precisa explicar à equipe a diferença entre usar um modelo de embedding multimodal e um modelo de geração multimodal no mesmo projeto.',
+        pergunta: 'Qual afirmação define corretamente essa diferença?',
+        alternativas: [
+          'Embedding multimodal compara conteúdos; geração multimodal cria conteúdos novos em outra modalidade',
+          'Embedding multimodal gera imagens novas; geração multimodal apenas armazena SQL',
+          'Ambos realizam exclusivamente tokenização sem vetores',
+          'Geração multimodal não aceita texto como entrada',
+        ],
+        correta: 0,
+        explicacao:
+          'Embedding multimodal representa e compara conteúdos no mesmo espaço vetorial, enquanto geração multimodal cria novas saídas em outra modalidade (ex.: texto vira imagem).',
+      },
+      {
+        id: 'e2-s3',
+        cenario:
+          'Durante um treinamento sobre modelos de linguagem, um analista pergunta o que são exatamente as unidades básicas nas quais o texto é quebrado na entrada e na saída.',
+        pergunta: 'Como são definidos os tokens no processamento de texto?',
+        alternativas: [
+          'Tabelas relacionais com esquema fixo em SQL',
+          'Unidades básicas de entrada e saída, como palavras, subpalavras ou caracteres',
+          'Pesos ajustáveis das camadas ocultas',
+          'Registros de auditoria salvos em data lakes',
+        ],
+        correta: 1,
+        explicacao:
+          'Tokens são as unidades menores em que o texto é quebrado na tokenização (palavras, partes de palavras ou caracteres), servindo como base de entrada e saída.',
+      },
+      {
+        id: 'e2-s4',
+        cenario:
+          'Um cientista de dados aplica a técnica clássica Bag-of-words em avaliações de clientes para montar rapidamente vetores de contagem de palavras.',
+        pergunta: 'Qual é a principal limitação dessa técnica clássica?',
+        alternativas: [
+          'Exige banco vetorial Aurora com pgvector',
+          'Ignora a ordem das palavras no texto e perde nuances de significado e contexto',
+          'Só funciona com arquivos de vídeo e áudio',
+          'Gera alucinações ao responder prompts em tempo real',
+        ],
+        correta: 1,
+        explicacao:
+          'O Bag-of-words considera apenas quais palavras aparecem e quantas vezes, ignorando a ordem das palavras e perdendo nuances de contexto.',
+      },
+      {
+        id: 'e2-s5',
+        cenario:
+          'Ao integrar um modelo fundacional no Amazon Bedrock, a equipe percebe que respostas muito longas cortam o início das instruções enviadas no prompt.',
+        pergunta: 'Qual conceito limita a soma máxima de tokens de entrada e saída que o modelo enxerga de uma vez?',
+        alternativas: ['Temperatura', 'Janela de contexto', 'Bag-of-words', 'pgvector'],
+        correta: 1,
+        explicacao:
+          'A janela de contexto atua como a memória de curto prazo do modelo, limitando o total de tokens entre entrada do usuário e resposta.',
+      },
+      {
+        id: 'e2-s6',
+        cenario:
+          'Uma empresa possui manuais técnicos em PDF com centenas de páginas que excedem facilmente a janela de contexto do modelo e quer usá-los em um pipeline de RAG.',
+        pergunta: 'Qual estratégia permite indexar e buscar partes específicas desses documentos sem processar tudo de uma vez?',
+        alternativas: [
+          'Dividir os documentos em intervalos (chunks) com início e fim definidos',
+          'Converter os PDFs em planilhas SQL de esquema fixo',
+          'Reduzir os textos usando apenas TF-IDF sem vetores',
+          'Aplicar aprendizado por reforço em cada página',
+        ],
+        correta: 0,
+        explicacao:
+          'Recortar documentos longos em intervalos (chunks) permite indexar e recuperar apenas os trechos relevantes para caber na janela de contexto.',
+      },
+      {
+        id: 'e2-s7',
+        cenario:
+          'Uma organização armazena planilhas financeiras em tabelas SQL e, paralelamente, acumula milhões de e-mails livres, áudios e fotos de produtos.',
+        pergunta: 'Como esses dois grupos de dados são respectivamente classificados e onde costumam ser guardados?',
+        alternativas: [
+          'Não estruturados (bancos relacionais) e Estruturados (data lakes)',
+          'Estruturados (bancos relacionais) e Não estruturados (data lakes / objetos)',
+          'Ambos exigem exclusivamente consultas SQL tradicionais',
+          'Ambos são sempre tabulares com esquema fixo',
+        ],
+        correta: 1,
+        explicacao:
+          'Dados estruturados têm esquema fixo e vão para bancos relacionais (SQL); dados não estruturados (texto livre, áudio, imagem) vão para data lakes e objetos e usam busca semântica via embeddings.',
+      },
+      {
+        id: 'e2-s8',
+        cenario:
+          'Uma equipe que já utiliza banco relacional gerenciado na AWS deseja armazenar embeddings e consultar similaridade usando SQL sem manter outro banco separado.',
+        pergunta: 'Qual solução da AWS atende diretamente a esse requisito?',
+        alternativas: [
+          'Amazon Aurora PostgreSQL com extensão pgvector',
+          'Amazon Mechanical Turk',
+          'Amazon SageMaker Ground Truth',
+          'Bag-of-words distribuído',
+        ],
+        correta: 0,
+        explicacao:
+          'O Amazon Aurora PostgreSQL com a extensão pgvector adiciona suporte a vetores, permitindo unir dados estruturados e busca por similaridade em SQL.',
+      },
+      {
+        id: 'e2-s9',
+        cenario:
+          'Um laboratório tem um grande volume de dados genéticos sem nenhum rótulo prévio e precisa descobrir agrupamentos naturais entre perfis.',
+        pergunta: 'Qual metodologia de aprendizado de máquina é mais indicada para dados sem rótulos?',
+        alternativas: [
+          'Aprendizado supervisionado',
+          'Aprendizado não supervisionado',
+          'Aprendizado por transferência com rótulos manuais',
+          'Rotulagem via SQL tradicional',
+        ],
+        correta: 1,
+        explicacao:
+          'O aprendizado não supervisionado trabalha sobre dados não rotulados para descobrir padrões ocultos e agrupamentos (clustering) por conta própria.',
+      },
+      {
+        id: 'e2-s10',
+        cenario:
+          'Vários hospitais querem treinar um modelo conjunto mantendo os prontuários nos servidores locais de cada instituição por exigência regulatória.',
+        pergunta: 'Qual abordagem distribui o treinamento enviando apenas atualizações sem mover os dados originais?',
+        alternativas: [
+          'Aprendizado por transferência',
+          'Aprendizado federado',
+          'Bag-of-words centralizado',
+          'Tokenização em lote',
+        ],
+        correta: 1,
+        explicacao:
+          'No aprendizado federado, os dados permanecem onde foram gerados e cada participante envia apenas atualizações de treino, preservando privacidade.',
       },
     ],
   },
@@ -1623,6 +1927,143 @@ export const encontros: Encontro[] = [
         ],
       },
     ],
+    simulado: [
+      {
+        id: 'e3-s1',
+        cenario:
+          'Uma rede de varejo precisa prever a quantidade exata de unidades vendidas de cada produto no próximo mês a partir do histórico de vendas.',
+        pergunta: 'Qual família de técnicas de Machine Learning resolve esse tipo de problema?',
+        alternativas: ['Classificação', 'Clustering', 'Regressão', 'Detecção de anomalias'],
+        correta: 2,
+        explicacao:
+          'A Regressão responde à pergunta "Quanto?", prevendo valores numéricos contínuos como demanda futura, preço ou tempo de entrega.',
+      },
+      {
+        id: 'e3-s2',
+        cenario:
+          'Um banco precisa decidir automaticamente se cada nova transação com cartão deve ser marcada como "Fraude" ou "Não-fraude".',
+        pergunta: 'Qual técnica de ML é indicada para escolher entre apenas duas categorias possíveis?',
+        alternativas: [
+          'Classificação binária',
+          'Clustering K-means',
+          'Regressão linear',
+          'Ranking por relevância',
+        ],
+        correta: 0,
+        explicacao:
+          'Classificação binária atribui cada observação a uma entre duas classes possíveis comparando a probabilidade prevista com um limiar de decisão.',
+      },
+      {
+        id: 'e3-s3',
+        cenario:
+          'Uma equipe de atendimento quer direcionar automaticamente cada ticket aberto pelos clientes para uma de quatro filas: financeiro, técnico, comercial ou ouvidoria.',
+        pergunta: 'Qual abordagem de classificação seleciona a fila com maior probabilidade entre três ou mais opções?',
+        alternativas: [
+          'Classificação binária',
+          'Classificação multiclasse',
+          'Regressão linear simples',
+          'K-means não supervisionado',
+        ],
+        correta: 1,
+        explicacao:
+          'Na classificação multiclasse (três ou mais categorias), o modelo calcula a probabilidade de cada classe e escolhe a de maior valor.',
+      },
+      {
+        id: 'e3-s4',
+        cenario:
+          'Em um sistema de detecção de fraudes com classificação binária, o time de segurança reduziu bastante o limiar de decisão para não deixar passar casos suspeitos.',
+        pergunta: 'Qual efeito ocorre ao baixar o limiar de decisão?',
+        alternativas: [
+          'O modelo fica mais conservador e aceita menos casos como positivos',
+          'O modelo fica mais sensível, mas tende a gerar mais alarmes falsos',
+          'O problema deixa de ser classificação e passa a ser clustering',
+          'O algoritmo elimina a necessidade de exemplos rotulados',
+        ],
+        correta: 1,
+        explicacao:
+          'Reduzir o limiar torna o modelo mais sensível para aceitar casos positivos, aumentando a chance de falsos positivos (alarmes falsos).',
+      },
+      {
+        id: 'e3-s5',
+        cenario:
+          'Um analista precisa prever o preço de imóveis considerando regras condicionais não lineares como "Área > 100m²?" e "Tem garagem?", e quer visualizar facilmente a decisão.',
+        pergunta: 'Qual técnica de regressão organiza perguntas em nós, ramos e folhas com previsões numéricas?',
+        alternativas: [
+          'Regressão Linear simples',
+          'Árvores de Decisão',
+          'K-means',
+          'Bag-of-words',
+        ],
+        correta: 1,
+        explicacao:
+          'Árvores de Decisão tomam decisões sucessivas em nós e ramos até entregar previsões numéricas nas folhas, capturando relações não lineares e condicionais.',
+      },
+      {
+        id: 'e3-s6',
+        cenario:
+          'Um time está avaliando o algoritmo K-NN e percebe que, com um valor de K muito alto, o modelo ignora padrões locais e tende a escolher sempre a classe majoritária.',
+        pergunta: 'O que acontece, por outro lado, se o analista escolher um valor de K muito pequeno (ex.: K = 1)?',
+        alternativas: [
+          'O modelo fica sensível a ruído e pequenas variações nos vizinhos mudam a decisão',
+          'O modelo constrói árvores em sequência para corrigir erros',
+          'O modelo deixa de depender de exemplos já rotulados',
+          'O algoritmo passa a agrupar dados sem rótulos via centróides',
+        ],
+        correta: 0,
+        explicacao:
+          'Um K muito pequeno torna o K-NN sensível a ruído local; um K bem ajustado equilibra vizinhança imediata e ignora pontos isolados.',
+      },
+      {
+        id: 'e3-s7',
+        cenario:
+          'Uma equipe de ciência de dados trabalha com um grande volume de dados tabulares heterogêneos e busca alta precisão para classificação.',
+        pergunta: 'Qual algoritmo treina árvores simples em sequência onde cada nova árvore foca em corrigir os erros das anteriores?',
+        alternativas: ['K-means', 'K-NN', 'XGBoost', 'Regressão Linear'],
+        correta: 2,
+        explicacao:
+          'O XGBoost combina árvores de decisão em sequência em que cada nova árvore corrige os erros das anteriores, sendo referência em dados tabulares.',
+      },
+      {
+        id: 'e3-s8',
+        cenario:
+          'Um portal de e-commerce quer usar o XGBoost não para prever uma classe fixa, mas para ordenar os produtos mais relevantes no topo de uma busca por "tênis para corrida".',
+        pergunta: 'Como é chamado esse tipo de tarefa em que o modelo aprende a ordenar itens por relevância dentro de um grupo?',
+        alternativas: ['Clustering', 'Ranking', 'Regressão Linear', 'Classificação binária'],
+        correta: 1,
+        explicacao:
+          'No Ranking, o modelo compara pares de itens e aprende a atribuir pontuações maiores aos mais relevantes para colocá-los no topo.',
+      },
+      {
+        id: 'e3-s9',
+        cenario:
+          'Uma equipe de marketing recebeu uma base de clientes sem rótulos prévios e quer responder "quem se parece com quem?" para criar segmentos comportamentais.',
+        pergunta: 'Qual técnica de ML deve ser aplicada para descobrir grupos naturais sem rótulos?',
+        alternativas: [
+          'Clustering (como K-means)',
+          'Classificação supervisionada',
+          'Regressão com Árvore de Decisão',
+          'Ranking com XGBoost',
+        ],
+        correta: 0,
+        explicacao:
+          'Clustering é uma técnica não supervisionada que agrupa observações semelhantes sem rótulos predefinidos.',
+      },
+      {
+        id: 'e3-s10',
+        cenario:
+          'Ao rodar o algoritmo K-means em dados com escalas muito diferentes (idade vs. renda), um analista obtém grupos distorcidos.',
+        pergunta: 'Qual sequência de passos descreve o K-means e qual cuidado deve ser tomado com os dados?',
+        alternativas: [
+          'Definir K, posicionar centróides, atribuir pontos, atualizar e estabilizar — preparando a escala das variáveis antes',
+          'Treinar árvores sequenciais sem definir K — ignorando a escala das variáveis',
+          'Usar exemplos rotulados e calcular limiar de 0,5 antes de criar centróides',
+          'Aplicar K-means apenas para prever valores contínuos sem normalização',
+        ],
+        correta: 0,
+        explicacao:
+          'O K-means segue 5 passos (definir K, posições iniciais, atribuir pontos, atualizar centróides e repetir até estabilizar) e é sensível à escolha de K e à escala das variáveis.',
+      },
+    ],
   },
   {
     id: 'encontro-4',
@@ -2157,6 +2598,148 @@ export const encontros: Encontro[] = [
             },
           },
         ],
+      },
+    ],
+    simulado: [
+      {
+        id: 'e4-s1',
+        cenario:
+          'Uma empresa precisa gerar um relatório mensal de pontuação de crédito analisando milhões de registros acumulados, sem necessidade de resposta imediata.',
+        pergunta: 'Qual abordagem de inferência oferece menor custo por previsão para esse volume agendado?',
+        alternativas: [
+          'Inferência em tempo real com endpoint 24/7',
+          'Inferência em lote (Batch)',
+          'Inferência Serverless síncrona',
+          'Inferência assíncrona por requisição individual',
+        ],
+        correta: 1,
+        explicacao:
+          'A inferência em lote (Batch) processa grandes volumes acumulados em janelas planejadas, alocando recursos apenas durante o job e reduzindo o custo por previsão.',
+      },
+      {
+        id: 'e4-s2',
+        cenario:
+          'Um aplicativo financeiro de pagamentos precisa detectar fraudes em milissegundos enquanto o cliente aguarda a aprovação da compra na tela.',
+        pergunta: 'Qual modo de inferência atende à exigência de latência em milissegundos com endpoint sempre disponível?',
+        alternativas: [
+          'Inferência em lote (Batch)',
+          'Inferência em tempo real',
+          'Inferência assíncrona em segundo plano',
+          'Job noturno agendado',
+        ],
+        correta: 1,
+        explicacao:
+          'A inferência em tempo real mantém um endpoint contínuo para responder cada requisição individual em milissegundos.',
+      },
+      {
+        id: 'e4-s3',
+        cenario:
+          'Uma plataforma educacional recebe arquivos de até 1 GB cujo processamento de ML dura cerca de 1 hora, e precisa notificar o sistema quando a previsão estiver pronta sem travar o usuário.',
+        pergunta: 'Qual modo de inferência do Amazon SageMaker é indicado para payloads grandes e longos tempos de processamento?',
+        alternativas: [
+          'Inferência assíncrona',
+          'Inferência em tempo real síncrona',
+          'Transformação em lote anual',
+          'Inferência Serverless com cold start',
+        ],
+        correta: 0,
+        explicacao:
+          'A inferência assíncrona processa requisições em segundo plano via fila sem bloquear o cliente, sendo ideal para payloads grandes e execuções longas.',
+      },
+      {
+        id: 'e4-s4',
+        cenario:
+          'Uma equipe está lançando um protótipo com tráfego intermitente e imprevisível e não quer pagar por instâncias ociosas nem gerenciar servidores.',
+        pergunta: 'Qual opção da AWS atende a esse cenário e qual limitação deve ser considerada?',
+        alternativas: [
+          'SageMaker Serverless Inference; pode ocorrer cold start na primeira requisição',
+          'Endpoint em tempo real 24/7; cobra apenas quando ocioso',
+          'Inferência em lote; exige resposta em milissegundos',
+          'Inferência assíncrona; não aceita payloads acima de 1 KB',
+        ],
+        correta: 0,
+        explicacao:
+          'O SageMaker Serverless Inference escala automaticamente, tem custo zero quando ocioso e não exige gerenciar servidores, mas pode apresentar cold start na primeira chamada.',
+      },
+      {
+        id: 'e4-s5',
+        cenario:
+          'Ao avaliar um classificador de e-mails em um conjunto onde 99% das mensagens são normais e apenas 1% é spam, o modelo atingiu 99% de Acurácia simplesmente prevendo tudo como normal.',
+        pergunta: 'Por que a Acurácia isolada pode ser enganosa nesse caso?',
+        alternativas: [
+          'Porque a Acurácia mede apenas erros em regressão linear',
+          'Porque em classes desbalanceadas a Acurácia alta esconde que o modelo errou a classe minoritária',
+          'Porque a Acurácia ignora os Verdadeiros Negativos (VN)',
+          'Porque a Matriz de Confusão não se aplica à classificação',
+        ],
+        correta: 1,
+        explicacao:
+          'A Acurácia = (VP + VN) ÷ total dá boa visão geral apenas em classes balanceadas; em dados desbalanceados, ela pode mascarar falhas graves na classe rara.',
+      },
+      {
+        id: 'e4-s6',
+        cenario:
+          'Um banco quer evitar ao máximo bloquear o cartão de clientes legítimos por falsos alertas de fraude (falsos positivos).',
+        pergunta: 'Qual métrica da Matriz de Confusão mede os acertos entre os casos previstos como positivos (VP ÷ (VP + FP))?',
+        alternativas: ['Recall (Sensibilidade)', 'Precisão', 'MAE', 'ROI'],
+        correta: 1,
+        explicacao:
+          'A Precisão = VP ÷ (VP + FP) avalia quantos dos previstos como positivos realmente eram positivos, sendo crucial quando o custo de um falso positivo é alto.',
+      },
+      {
+        id: 'e4-s7',
+        cenario:
+          'Em uma triagem médica automatizada para detectar uma doença grave, deixar passar um paciente doente (falso negativo) tem consequências críticas.',
+        pergunta: 'Qual métrica deve ser priorizada para minimizar especificamente os falsos negativos?',
+        alternativas: [
+          'Precisão = VP ÷ (VP + FP)',
+          'Recall = VP ÷ (VP + FN)',
+          'MAE (Mean Absolute Error)',
+          'Custo de infraestrutura',
+        ],
+        correta: 1,
+        explicacao:
+          'O Recall (Sensibilidade) = VP ÷ (VP + FN) mede quantos dos casos realmente positivos o modelo identificou, focando em reduzir falsos negativos.',
+      },
+      {
+        id: 'e4-s8',
+        cenario:
+          'Um cientista de dados trabalha com um dataset desbalanceado e precisa de uma única métrica que penalize desequilíbrios entre falsos positivos e falsos negativos.',
+        pergunta: 'Qual métrica calcula a média harmônica entre Precisão e Recall?',
+        alternativas: ['Acurácia', 'F1 Score', 'AUC', 'MAE'],
+        correta: 1,
+        explicacao:
+          'O F1 Score combina Precisão e Recall pela média harmônica, sendo especialmente recomendado para problemas com classes desbalanceadas.',
+      },
+      {
+        id: 'e4-s9',
+        cenario:
+          'Ao comparar dois classificadores binários independente de um limiar específico, o modelo A obteve AUC = 0,93 e o modelo B obteve AUC = 0,51.',
+        pergunta: 'Como interpretar corretamente esses dois valores de AUC?',
+        alternativas: [
+          'O modelo A tem excelente separação entre classes e o modelo B tem desempenho semelhante ao acaso',
+          'O modelo B é melhor porque está mais próximo de 0,50',
+          'Ambos os modelos são de regressão com erro absoluto baixo',
+          'AUC = 0,93 indica que o modelo sofreu cold start',
+        ],
+        correta: 0,
+        explicacao:
+          'Valores de AUC entre 0,90 e 1,00 indicam separação excelente entre classes, enquanto valores próximos de 0,50 indicam desempenho aleatório (ao acaso).',
+      },
+      {
+        id: 'e4-s10',
+        cenario:
+          'Um gerente de produto questiona se um modelo de previsão de demanda com MAE de 4 unidades realmente compensa o investimento para a empresa.',
+        pergunta: 'Quais métricas devem ser combinadas às métricas técnicas para validar o valor real entregue à organização?',
+        alternativas: [
+          'Apenas Acurácia e F1 Score',
+          'Métricas de negócio: ROI, Custo (operação/infraestrutura) e Impacto real (receita, conversão, churn)',
+          'Somente latência em milissegundos e cold start',
+          'Apenas a quantidade de camadas ocultas da rede neural',
+        ],
+        correta: 1,
+        explicacao:
+          'Métricas técnicas como MAE devem ser combinadas com métricas de negócio — ROI (retorno sobre investimento), Custo e Impacto — para confirmar se o modelo gera valor.',
       },
     ],
   },

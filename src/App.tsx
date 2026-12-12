@@ -11,8 +11,9 @@ import { Modulos } from './pages/Modulos';
 import { Perfil } from './pages/Perfil';
 import { SimulatorsList } from './pages/SimulatorsList';
 
-// Carregada sob demanda: mantém o Recharts fora do bundle inicial
+// Carregadas sob demanda: mantêm o Recharts fora do bundle inicial
 const SimulatorPage = lazy(() => import('./pages/SimulatorPage'));
+const ModuleSimuladoPage = lazy(() => import('./pages/ModuleSimuladoPage'));
 
 export function App() {
   return (
@@ -26,6 +27,7 @@ export function App() {
                   <Route path="/" element={<Home />} />
                   <Route path="/modulos" element={<Modulos />} />
                   <Route path="/encontro/:id" element={<EncontroPage />} />
+                  <Route path="/encontro/:id/simulado" element={<ModuleSimuladoPage />} />
                   <Route path="/encontro/:encontroId/licao/:licaoId" element={<LessonPage />} />
                   <Route path="/modulo/:id" element={<Navigate to="/" replace />} />
                   <Route path="/simulados" element={<SimulatorsList />} />

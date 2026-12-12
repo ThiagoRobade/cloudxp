@@ -1400,3 +1400,63 @@
   width: 100%;
   min-height: 48px;
 }
+
+/* ---------- Checkpoint Final na EncontroPage ---------- */
+.checkpoint-card {
+  margin-top: var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  border-top: 4px solid var(--aws-orange);
+}
+
+.checkpoint-card--locked {
+  border-top-color: var(--border-color);
+  background-color: var(--bg-secondary);
+}
+
+.checkpoint-card__info {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex: 1 1 320px;
+}
+
+.checkpoint-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-warning-bg);
+  color: var(--aws-orange-text);
+  flex-shrink: 0;
+}
+
+.checkpoint-card--locked .checkpoint-card__icon {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.checkpoint-card__title {
+  margin: var(--space-2) 0 var(--space-1);
+  font-size: 1.18rem;
+}
+
+.checkpoint-card__desc {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.checkpoint-card__btn {
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .checkpoint-card__btn {
+    width: 100%;
+  }
+}
